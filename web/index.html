@@ -1058,7 +1058,8 @@ function installerText(){
   const parts = [];
   const isSuki = !!(d.sukisu) || /sukisu/i.test(d.uname || '') || /sukisu/i.test(d.managers || '');
   if (d.magisk) parts.push('MAGISK ' + d.magisk);
-  if (isSuki) parts.push('SUKISU ' + (d.sukisu || d.ksu || '已安装'));
+  if (d.nova) parts.push('SUKISU NOVA ' + d.nova);
+  else if (isSuki) parts.push('SUKISU ' + (d.sukisu || d.ksu || '已安装'));
   else if (d.ksu) parts.push('KernelSU ' + d.ksu);
   if (d.apatch) parts.push('APatch ' + d.apatch);
   if (!parts.length) parts.push('未发现 root 模块管理器');
@@ -1305,41 +1306,72 @@ window.RVRestartDone = function(key, out){
 };
 function batchStart(){
   if (!NATIVE || !NATIVE.download || !NATIVE.installModule){ toast('要在 APK 里执行批量刷入'); return; }
-  state.batch = {ids: GAME_SET.slice(), i: 0, done: 0, fail: [], phase: 'download', cur: ''};
+  state.batch = {ids: GAME_SET.slice(), i: 0, paths: [], done: 0, fail: [], phase: 'download', cur: ''};
   paint();
-  toast('开始刷入 ' + GAME_SET.length + ' 个模板');
+  toast('开始下载 ' + GAME_SET.length + ' 个模板');
   batchNext();
 }
 function batchNext(){
   const b = state.batch;
   if (!b) return;
-  if (b.i >= b.ids.length){
-    b.phase = 'done'; b.cur = '';
-    paint();
-    toast(b.fail.length ? ('完成 ' + b.done + ' 个，失败 ' + b.fail.length + ' 个') : ('全部刷入成功，重启后生效'));
-    if (b.done > 0) scheduleRestart();
-    return;
-  }
+  if (b.i >= b.ids.length){ batchInstall(); return; }
   const it = byId(b.ids[b.i]);
   b.phase = 'download'; b.cur = it.name;
   paint();
   try { NATIVE.download(buildUrl(it), it.id + '-' + it.ver + '.zip', false); }
-  catch (e){ b.fail.push(it.id); b.i++; setTimeout(batchNext, 200); }
+  catch (e){ b.i++; setTimeout(batchNext, 150); }
 }
 function onBatchDownload(name, path){
   const b = state.batch;
   if (!b) return;
-  b.phase = 'install'; paint();
-  let out = '';
-  try {
-    const md = (typeof detectedMode === 'function' ? detectedMode() : 'magisk');
-    out = NATIVE.installModule(path, md);
-  } catch (e){ out = ''; }
-  if (!out || /fail|error|not found|denied/i.test(String(out))) b.fail.push(b.ids[b.i]);
-  else b.done++;
+  if (path) b.paths.push(path);
   b.i++;
-  setTimeout(batchNext, 260);
+  setTimeout(batchNext, 120);
 }
+function batchInstall(){
+  const b = state.batch;
+  b.phase = 'install'; b.cur = '';
+  paint();
+  if (!NATIVE.installMany){ fallbackInstall(); return; }
+  const md = (typeof detectedMode === 'function' ? detectedMode() : 'magisk');
+  try { NATIVE.installMany(JSON.stringify(b.paths), md, 'bm'); }
+  catch (e){ b.phase = 'done'; b.fail = b.ids.slice(); paint(); toast('批量安装调用失败'); }
+}
+function fallbackInstall(){
+  // 老版本桥接没有 installMany 时，退回逐个安装
+  const b = state.batch;
+  let i = 0;
+  const step = function(){
+    if (i >= b.paths.length){
+      b.phase = 'done'; paint();
+      toast('已安装 ' + b.done + ' 个'); if (b.done > 0) scheduleRestart(); return;
+    }
+    let out = '';
+    try { out = NATIVE.installModule(b.paths[i], (typeof detectedMode === 'function' ? detectedMode() : 'magisk')); } catch (e){}
+    if (!out || /fail|error|not found|denied/i.test(String(out))) b.fail.push(b.ids[i]); else b.done++;
+    i++;
+    setTimeout(step, 220);
+  };
+  step();
+}
+window.RVInstallManyDone = function(key, out){
+  const b = state.batch;
+  if (!b) return;
+  const t = String(out || '');
+  const blocks = t.split(/@@\d+@@/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
+  const bad = blocks.filter(function(x){ return /^ERR|fail|error|not found|denied|inaccessible/i.test(x); }).length;
+  if (/^ERR/.test(t) && !blocks.length){
+    b.fail = b.ids.slice(); b.done = 0;
+  } else {
+    b.done = Math.max(0, b.paths.length - bad);
+    b.fail = bad ? new Array(bad).fill('x') : [];
+  }
+  b.phase = 'done';
+  b.cur = '';
+  paint();
+  toast(b.done === b.paths.length ? ('全部刷入成功，重启后生效') : ('完成 ' + b.done + ' / ' + b.paths.length + '，其余看日志'));
+  if (b.done > 0) scheduleRestart();
+};
 function restoreAll(){
   if (!NATIVE || !NATIVE.runChecks){ toast('要在 APK 里才能执行'); return; }
   const list = ALL_MTK.join(' ');
@@ -1365,7 +1397,7 @@ function gameCard(){
     + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="batch-run"' + (b && b.phase !== 'done' ? ' disabled' : '') + '>一键刷入</button>'
     + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="restore-all">全部还原</button>'
     + '</span></div>'
-    + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-top:8px;padding:0 14px 10px">刷入是按顺序下载 + 安装，中途不用管；装完重启一次全部生效。还原可以随时点「全部还原」，不用卸载。</div>'
+    + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-top:8px;padding:0 14px 10px">先顺序下载，再<b>一次 su 会话</b>装完所有包——SukiSU Nova 的临时授权只弹一次。装完重启一次全部生效；「全部还原」随时可用，不用卸载。</div>'
     + prog;
 }
 let chkSeq = 0, chkMap = {};

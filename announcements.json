@@ -1,5 +1,12 @@
 [
  {
+  "id": "rv-2026-12-13-v117",
+  "level": "info",
+  "date": "2026-12-13",
+  "title": "1.0.17：适配 SukiSU Nova 的一次性授权",
+  "body": "SukiSU Nova 的「临时 Root 授权」是一次性授权——用一次就收回，不是重启后 root 消失。root 本身是内核级的，重启还在。\n\n这会带来一个体验问题：一次批量刷 4 个模块要申请 4 次 su。这版改成先下完 4 个 zip，再把 4 条安装命令写进同一个脚本，一次 su 执行完，只弹一次授权。\n\n检测侧补了 Nova：读 ro.sukisu.nova.version / ro.sukisu.ultra.version、ksud 实际路径、/data/adb/ksu 目录，环境页会显示 SUKISU NOVA 版本号。\n\n如果你确实是「重启后 root 消失」的那种临时 root（比如 Timer Root），继续用详情页的「就地执行」，那条路不依赖模块挂载。"
+ },
+ {
   "id": "rv-2026-12-13-v116",
   "level": "info",
   "date": "2026-12-13",
