@@ -1,15 +1,15 @@
 {
- "versionCode": 9,
- "versionName": "1.0.8",
+ "versionCode": 10,
+ "versionName": "1.0.9",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.8.apk",
- "size": "97 KB",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.9.apk",
+ "size": "101 KB",
  "notes": [
-  "详情 → 刷入 新增「本机模块」：显示模块目录、启用/停用/待重启状态",
-  "可以直接在 App 里停用或启用模块（写 / 删 disable 文件），管理器开关变灰时也能操作",
-  "支持排队卸载（写 remove 文件），重启后模块消失",
-  "刷入完成提示补充：重启前管理器可能只显示卸载"
+  "新增 12 个天玑 9300+ / Mali-G720 / HyperOS 3 专用模板（新分类「天玑调校」）",
+  "每个都带真实脚本：先探测节点再写，原值备份，卸载或 action.sh 还原",
+  "含固定性能模式、Mali OPP 锁频、温控放宽、24GB 内存策略、144Hz、Doze、旁路供电等",
+  "修复「今天」被算成「昨天」的日期误差"
  ]
 }

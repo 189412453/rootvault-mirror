@@ -2,7 +2,7 @@
  "schema": 3,
  "updated": "2026-12-13",
  "repo": "zongzeyu01/rootvault",
- "tag": "v1.1.0",
+ "tag": "v1.2.0",
  "templates": [
   {
    "id": "qingyun",
@@ -103,8 +103,8 @@
    "asset": "templates/qingyun.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b27416125b40a809b0ab97eb94b6add472bd1d8522800af6dd5616ed239464bc",
+   "tag": "v1.2.0",
+   "sha256": "c6ec18c7b96fbf8c88cb1fc305e680a9f5450086e43356ef3812c39f35d2d314",
    "bytes": 3862
   },
   {
@@ -198,8 +198,8 @@
    "asset": "templates/frostfall.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "1da8b6e6cb3cc146c5b60a2a52399a8365ff95aeca3b921864aeedcada492537",
+   "tag": "v1.2.0",
+   "sha256": "cab22763e6b9224dfaffbbc65edee584f516856c9d0af37bfe490b0aba362368",
    "bytes": 2712
   },
   {
@@ -290,8 +290,8 @@
    "asset": "templates/polar.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "738cede078c6ae7b23e25a1782f477d6a0504ad7725f82f1ae38cd75fa309573",
+   "tag": "v1.2.0",
+   "sha256": "cadc050209b7c1f97a807a8566346c1feb756f5d54302ab29555e6559ebb5d82",
    "bytes": 2655
   },
   {
@@ -384,8 +384,8 @@
    "asset": "templates/cleartone.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "62ebbf678178fc15920f538ec804034279e29aeea81ce54e7bda8bd4921d5c49",
+   "tag": "v1.2.0",
+   "sha256": "cda139f9d702bfae9188d01ab6fd717a008dd90358cb701126cad3fb08016299",
    "bytes": 2531
   },
   {
@@ -469,8 +469,8 @@
    "asset": "templates/gale.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "389c4756dcd7d0e4bb786b24d13382443a4ddc62e0f84c9b9006ff26eb167f90",
+   "tag": "v1.2.0",
+   "sha256": "19fbb8556e94941779774f4babbc40c13697f8efdc7145460496e03eae3312aa",
    "bytes": 2543
   },
   {
@@ -562,8 +562,8 @@
    "asset": "templates/ironwall.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "a46d62b04be6fbad518b46ca919d38f149f6f3dfaaede0104a23658ffc18d630",
+   "tag": "v1.2.0",
+   "sha256": "a38fcc790f1fc8e6cfb185ec5ec6814b03206255f7211243de6ba0b068faef6b",
    "bytes": 2575
   },
   {
@@ -648,8 +648,8 @@
    "asset": "templates/tide.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "fe6e86dc958b7f3741adc676719369d21f422ccbc5abac63f5addeac3e942989",
+   "tag": "v1.2.0",
+   "sha256": "24690dd37b32875b57e0cd165af3975174eeaf823f6533728f110ceb59af5da2",
    "bytes": 3721
   },
   {
@@ -734,8 +734,8 @@
    "asset": "templates/hush.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "69701a5b7486daea3a90dc724346f240cc6193e3bacaa97950e51096893b7106",
+   "tag": "v1.2.0",
+   "sha256": "912de20a6383f5c425a0d9f57d7c9de90637f55650d34c5279ed2ca4af22b5e5",
    "bytes": 2549
   },
   {
@@ -820,8 +820,8 @@
    "asset": "templates/canoe.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "7ff053eff223019d4e4ed31b7dac4b9be6e0f0d56afba066f189e4949fdf869b",
+   "tag": "v1.2.0",
+   "sha256": "f32a939af97fb9ea818b05f28cb410a4eda282c417aba0b776e4560dae5da97c",
    "bytes": 3671
   },
   {
@@ -906,8 +906,8 @@
    "asset": "templates/pulse.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "505c5149e6630914ac09415febaf9c970c59d461a2025cef44d459567288adcb",
+   "tag": "v1.2.0",
+   "sha256": "f41a0c716eb177cefc80e9f890ebdb8549d0df6318f78f14a0dd1f5c9fc07fe6",
    "bytes": 3636
   },
   {
@@ -1000,8 +1000,8 @@
    "asset": "templates/inkfont.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "43c72b073129474c7a469568e27755256c63d80d8d519c01195d95d3e033537b",
+   "tag": "v1.2.0",
+   "sha256": "934aab30807479ef6b58b0cd5d5ef9e28a0a8f47f569300eaa145b918e78163f",
    "bytes": 2639
   },
   {
@@ -1084,8 +1084,8 @@
    "asset": "templates/olddream.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "cc029fbd79b0a9a25dcdcb85ef9feedefc1bf79803a56514a1dd64dfd2319219",
+   "tag": "v1.2.0",
+   "sha256": "3f07c52c257b0f6e17e785ed54dfda745acedc0fa02e58bc8197f13c5cfa49dc",
    "bytes": 2584
   },
   {
@@ -1170,8 +1170,8 @@
    "asset": "templates/echo.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "3dd42801a0df955e803a59bf90e02f96692d97e8bf0dd2c3c6592e16262672f7",
+   "tag": "v1.2.0",
+   "sha256": "96f36b16c9b68fc4bc88219676860d958909bc02356f0c533a307afd2fff997f",
    "bytes": 2540
   },
   {
@@ -1263,8 +1263,8 @@
    "asset": "templates/pioneer.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "c5ac9f1af5625ab436f11440d2436b18cd52fe2d4f7342b892d99b3a03a5600f",
+   "tag": "v1.2.0",
+   "sha256": "c980b39a279e14ceb256eb9d7fe4c01d785c8156e110e3d383693fb196f76350",
    "bytes": 2478
   },
   {
@@ -1350,8 +1350,8 @@
    "asset": "templates/forge.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "acc3ba1dc02d89217242e20f0d9b23ae729e56b2bd3233b938b15c6ff9c3db4b",
+   "tag": "v1.2.0",
+   "sha256": "f32f13fcd8276a397e823604ecad69b455dd952097aee159ebedb48f67a1fb5c",
    "bytes": 2548
   },
   {
@@ -1435,8 +1435,8 @@
    "asset": "templates/minimal.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "7e5517fb84b5a0d196f6bbfa2035eec8d4ca62de1d7e3d35cb1ba4b8be27d40f",
+   "tag": "v1.2.0",
+   "sha256": "d52b99cd4bbb642bd66dc50d003de44808191e89c39d46a9e45a065906bf3f66",
    "bytes": 2540
   },
   {
@@ -1515,8 +1515,8 @@
    "asset": "templates/ksukit.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "5a3b9263213f68afbcab0f41976f598e7718a41ab25a49b4139ef25fbb859288",
+   "tag": "v1.2.0",
+   "sha256": "501fb45faa086d339ed1f09ae41d8a9307e42019997d9cfd1df17dcc899b32cb",
    "bytes": 2489
   },
   {
@@ -1596,8 +1596,8 @@
    "asset": "templates/tortoise.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "53c7652cbd984f1ab33d1f3d9e9678d4f141c118364eddc483148571de259025",
+   "tag": "v1.2.0",
+   "sha256": "85af71c498bc4ff52e4fdab417795e16efdf14465efb4c288488bc1996627e6b",
    "bytes": 2469
   },
   {
@@ -1684,8 +1684,8 @@
    "asset": "templates/titan.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b449a43b7745b2b08bd6db8bd77d8e4500b1f4d5e9851977b8837d48d01c5a9a",
+   "tag": "v1.2.0",
+   "sha256": "833b602c386ee6e59e381a9ca0088addb2bd8aca4da15ed99979324a09c01d4b",
    "bytes": 3687
   },
   {
@@ -1772,8 +1772,8 @@
    "asset": "templates/scx.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "23be912af1be94ace12ec3a0c7ee0139edfdb70b8fed282ee751ba87f6462521",
+   "tag": "v1.2.0",
+   "sha256": "27c03b6e86ee6eced0689b8dcdaca27342a97329d8743fac3d9a69a7177231a0",
    "bytes": 3697
   },
   {
@@ -1860,8 +1860,8 @@
    "asset": "templates/gfxlock.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "9ad5d236024318fca241aa013bc7b3a6fc97be0d70e7a3457da1de2572ac37fe",
+   "tag": "v1.2.0",
+   "sha256": "373efa248376a03e607a1252f62f4760e878144cd4c22cabfb52bc7b91ba8d6f",
    "bytes": 3642
   },
   {
@@ -1948,8 +1948,8 @@
    "asset": "templates/boostctl.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "7777ef152871e4dcfdb11178008bfa00f4178e233b61cf165243af2ed8287e0c",
+   "tag": "v1.2.0",
+   "sha256": "26d2c745c4f905d0926150b6548bad35911db8da530a9a97a78ade40274a2beb",
    "bytes": 3631
   },
   {
@@ -2036,8 +2036,8 @@
    "asset": "templates/underclock.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "447ae9b3c9d20515911e44d8c16b04f45288021031afb276576b8e06d37e01ec",
+   "tag": "v1.2.0",
+   "sha256": "9d77f041a32bfd5530e241766e37f23576956a99428989f838c901e7c2b3cfe0",
    "bytes": 3627
   },
   {
@@ -2124,8 +2124,8 @@
    "asset": "templates/icebox.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b57f002a500222acccd0cdca5b84204450ff9bd5e01d779acae1654ab4c3cd14",
+   "tag": "v1.2.0",
+   "sha256": "60f4227156ab1f498d6f0bb8ff31e55a15f513c2b4a5204b76f27681454e4942",
    "bytes": 2549
   },
   {
@@ -2212,8 +2212,8 @@
    "asset": "templates/fanctl.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "0e192e7d926f9e36e246ee72fdfb4e9ec0d2dc58b21c6728a36875cdd390b8ea",
+   "tag": "v1.2.0",
+   "sha256": "9fb685fa9716309ee7588a2e4ad7d80e8586897702874f35f7d420f2845918d3",
    "bytes": 2498
   },
   {
@@ -2300,8 +2300,8 @@
    "asset": "templates/coolcharge.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "9124873d6e3cd8d02b3c9cbed721f47fae6c7c6e8a59758e0b2d0408f7806922",
+   "tag": "v1.2.0",
+   "sha256": "c17ecacf8e3a633298ab61aa5e7122962dfa23028344441e293d92ec0ac06d73",
    "bytes": 2521
   },
   {
@@ -2388,8 +2388,8 @@
    "asset": "templates/nightcool.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b4cc593f2c8b4dab56c90b90f4883847e580aa96e67cc932af4bb2f96415a23c",
+   "tag": "v1.2.0",
+   "sha256": "a57f139064877303d5182ca0cb1d64c71a79bed8447f10d26e5b364a74afee25",
    "bytes": 2476
   },
   {
@@ -2476,8 +2476,8 @@
    "asset": "templates/bootanim.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "39e05ec4afe754667382a64d5a1cb61c1e4207831aa6c4942b0a0716423fc971",
+   "tag": "v1.2.0",
+   "sha256": "1550184c4d9c6e89f5958cab7f7f47caa2bb773e4673835ff9b0db7faa5ffe2d",
    "bytes": 2489
   },
   {
@@ -2564,8 +2564,8 @@
    "asset": "templates/iconpack.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "022b0d114259c415b7e5717d91e24f2791f5d058d197f38f2817b8f382b76dd3",
+   "tag": "v1.2.0",
+   "sha256": "aecb38c7fd2c2e9f52c4c2946bc51621db40b4ee03de5932e33434fb8452874c",
    "bytes": 2531
   },
   {
@@ -2652,8 +2652,8 @@
    "asset": "templates/statusbar.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "577214bd7d73c84ff78a10e74e67f8e5b3238f1c9cf4d53f1d1d0a154a08addb",
+   "tag": "v1.2.0",
+   "sha256": "d818e1bb0c7ba7b6a60142429598844a9e16390d9e4f00aa3a342ed95d5f84a9",
    "bytes": 2534
   },
   {
@@ -2740,8 +2740,8 @@
    "asset": "templates/fontswap.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b46a167fefbf5c9796aa8dffcd7ce76793f0c41c0748eb9019d106559b2b761a",
+   "tag": "v1.2.0",
+   "sha256": "6c01ac4a7211071d7b3482d96f1ed15aea869bdb1c81084da21404fa45214b8c",
    "bytes": 2474
   },
   {
@@ -2828,8 +2828,8 @@
    "asset": "templates/haptic.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "60da8b0ca213456de5f7d820a9473100c1bf4a230b8f383fedf26a3ec36b5e0c",
+   "tag": "v1.2.0",
+   "sha256": "2b681faa7250eef97c2ac65b515ba31bd07df7aa6f8793201977bbadb9bee88a",
    "bytes": 2486
   },
   {
@@ -2916,8 +2916,8 @@
    "asset": "templates/gesture.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "efe684b77a51ab918dee54a167fe501f18a154a1d7948c0ffd805d00957ebee4",
+   "tag": "v1.2.0",
+   "sha256": "96bc408acbde150437209b0baa2b3a73714a6ab429c21aa0f10726f7602827cb",
    "bytes": 2480
   },
   {
@@ -3004,8 +3004,8 @@
    "asset": "templates/viper.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "eb9e43b929ccd440fbed4218b7ef4fc760422492eda5712d6ed23be3f58bf446",
+   "tag": "v1.2.0",
+   "sha256": "611828b02018593254f644eadc219f3b2248ed25120cb12d599dccb32f9ead63",
    "bytes": 2439
   },
   {
@@ -3092,8 +3092,8 @@
    "asset": "templates/dolby.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "256f8a91e993375b74f88204a710ef98b78b8e29f30ea0e76a2ae854a070cfca",
+   "tag": "v1.2.0",
+   "sha256": "63dfe1f59b737fa70ccab89a20b869c557a441fc2a2a19cd192f287eda37922c",
    "bytes": 2411
   },
   {
@@ -3180,8 +3180,8 @@
    "asset": "templates/volstep.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "f8b90e4257c5aa669b425b9d5ec52860d90e1314b7274767e9249fc9c69a4bd6",
+   "tag": "v1.2.0",
+   "sha256": "5e3df3fbe6da23f5fc7277470318a2ed5b55eb7ce39223852a6530762b26e813",
    "bytes": 2348
   },
   {
@@ -3268,8 +3268,8 @@
    "asset": "templates/micboost.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "034e6cf64514ba046ddcaff87dffb4897cc8e284685b35f5c19895de1fd764fa",
+   "tag": "v1.2.0",
+   "sha256": "0d0324b0bb7d1e543351123b76da4fd26065996fe407094e4d95f945f7c52656",
    "bytes": 2384
   },
   {
@@ -3356,8 +3356,8 @@
    "asset": "templates/dns.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "19e667a50d6697c864e68272ae448e21ca1612eeab98a04898176251b6029d23",
+   "tag": "v1.2.0",
+   "sha256": "d17a95729eb806c098b5aabcbcdf1628677c7fe36b7b3172fc1f6b7831be398d",
    "bytes": 2437
   },
   {
@@ -3444,8 +3444,8 @@
    "asset": "templates/bbr.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "8a77535db8c39914b0d2f6790d4a80ef84b14b9a1026fb3f01b7ace2d02f3925",
+   "tag": "v1.2.0",
+   "sha256": "881adbd17d45499a23adb9f067c4cec2af919eb477ab5b938d002788b2834b9d",
    "bytes": 2411
   },
   {
@@ -3532,8 +3532,8 @@
    "asset": "templates/adhosts.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "55a13da7e91b2e22b7da1c4a8def03f7e488ffbf2dc5bba7c88aab5f5e41a99a",
+   "tag": "v1.2.0",
+   "sha256": "235c819db0f441939c93f7bad4a7490dbd7451b25a9aa97bdbe9fed78e801b13",
    "bytes": 2458
   },
   {
@@ -3620,8 +3620,8 @@
    "asset": "templates/wifiboost.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "c4836276cfc6019c8e29b4a2bf74cc1b8813c773c6ed9b40034c906810b84384",
+   "tag": "v1.2.0",
+   "sha256": "e96949f99adfaa7bb7e356ad2510a5d775c0b5ecd05bf100431d2738ec5a37e5",
    "bytes": 2426
   },
   {
@@ -3708,8 +3708,8 @@
    "asset": "templates/logkit.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "1592b3073c4025b21ad7364fef94da4c6ea1b0c1f788dc9ce0aab4480a0f885c",
+   "tag": "v1.2.0",
+   "sha256": "aee1471106db63f36495504e829b03ed02f8ab46c78aefdb9bee096a2c226980",
    "bytes": 2398
   },
   {
@@ -3796,8 +3796,8 @@
    "asset": "templates/propedit.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "6dd34f978909b17790cb4d1ec6ca61d881fd4a6ac3314cfbb4b592f4f67b0b48",
+   "tag": "v1.2.0",
+   "sha256": "bf63130901b4ed68eaf76b1e4e4eb858c7fb28c86f4652c468a436cc6186174b",
    "bytes": 2421
   },
   {
@@ -3884,8 +3884,8 @@
    "asset": "templates/zygist.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "d861e23d23d80e9f58f08dca3eab7e666b8eea3f007208dcb09914d95c4d2cb8",
+   "tag": "v1.2.0",
+   "sha256": "fa5375a7d0e152272f7141e8fe70b5eb2e638b5a0155cbb48dd65dc4c85487fb",
    "bytes": 2369
   },
   {
@@ -3972,8 +3972,8 @@
    "asset": "templates/ovlmake.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "4c076b33cb3c1ef69afff3b2f4158fec4cf4fc325e5108996a27685f8c5ffbf5",
+   "tag": "v1.2.0",
+   "sha256": "f4dd2902c88c6e4fded7ffdae18c9d54204872d9f5c33af6a93e7bddf3e5c723",
    "bytes": 2422
   },
   {
@@ -4060,8 +4060,8 @@
    "asset": "templates/backupx.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "7458398e6208baecb10fdd2b29ea3f03d797bfaf97bd85e6932bcd0a95c9f4f8",
+   "tag": "v1.2.0",
+   "sha256": "33440b594492abc1e840fae657b9a02e362c8bcc406a885426ae12100a365aa9",
    "bytes": 2379
   },
   {
@@ -4148,8 +4148,8 @@
    "asset": "templates/dexopt.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "baeae90219510d3e46ac24d81383f76218a416176640140c500788e9883692aa",
+   "tag": "v1.2.0",
+   "sha256": "7a6299a55412731437eb68155feb67c11e934640ddc4519e6403399b18db32f4",
    "bytes": 2375
   },
   {
@@ -4236,8 +4236,8 @@
    "asset": "templates/trim.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "460f8732bbb5a3441c598c02b63adb7900bbe6818989b8ac461cd121de2a6afa",
+   "tag": "v1.2.0",
+   "sha256": "3a02ffb314e2115b1a869543d8871d826c1e11ec41bd3643aa24cb007b4efe7d",
    "bytes": 2366
   },
   {
@@ -4324,8 +4324,8 @@
    "asset": "templates/battcal.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b76891983c36b9639072dea81faa3b8da646d9f4e2c59d3b476538d964de4b40",
+   "tag": "v1.2.0",
+   "sha256": "6405d5b490c49ef771a11ac6b3c5b6a6e1e31dd61e8e03a00e0a98bd34c50182",
    "bytes": 2364
   },
   {
@@ -4412,9 +4412,1058 @@
    "asset": "templates/dosbox.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.1.0",
-   "sha256": "b3f28ffbaf75b3c3fbf3210ed68f140d4a3706923e0bb05253f03b11a58d90bd",
+   "tag": "v1.2.0",
+   "sha256": "c1ec0b4e1aed89a78cfb1af2d8e5032ae928bfc4f47baadd94ec656071e4334c",
    "bytes": 2421
+  },
+  {
+   "id": "mtk-power",
+   "name": "天玑性能档",
+   "en": "MTK FIXED PERF",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.2.0",
+   "size": "3.8 KB",
+   "dl": 86400,
+   "stars": 3180,
+   "date": "2026-12-13",
+   "risk": "low",
+   "req": "天玑 9300+ · HyperOS 3 / Android 16 · Magisk / SukiSU",
+   "g": "天",
+   "c": "#FF9F1C",
+   "desc": "用系统自带的固定性能模式顶住调度，退出游戏一条命令还原。",
+   "about": [
+    "K70 Ultra 的默认调度在温度上来后会主动压频。这个模板不去改内核表，只调用 Android 12 起就有的 `cmd power set-fixed-performance-mode-enabled true`，让框架层把 CPU 拉到固定档，重启或执行 action.sh 自动失效。",
+    "节点不存在时（部分 HyperOS 版本收紧了权限）会退回到 MTK 的 PPM 策略，把大核限制改成 0–7 全开，并记录日志，不写死任何数值。"
+   ],
+   "inc": [
+    "bin/apply.sh（apply / 日志）",
+    "action.sh（还原，可用音量键触发）",
+    "config/modes.conf",
+    "备份目录 /data/adb/rootvault/backup/mtk-power"
+   ],
+   "comp": [
+    [
+     "SoC",
+     "天玑 9300+ / 9300"
+    ],
+    [
+     "系统",
+     "HyperOS 3 · Android 16"
+    ],
+    [
+     "安装器",
+     "Magisk 26+ / SukiSU / KernelSU"
+    ],
+    [
+     "冲突",
+     "其他固定性能类模块"
+    ]
+   ],
+   "riskNote": "低风险。固定性能模式在重启后自动失效；发热会明显上升，建议配合散热背夹。",
+   "steps": [
+    {
+     "t": "刷入并重启",
+     "d": "重启后模块自动执行一次 apply。"
+    },
+    {
+     "t": "进游戏前确认状态",
+     "d": "日志里能看到 fixed-performance-mode on。",
+     "cmd": "su -c tail -n 20 /data/adb/rootvault/mtk-power.log"
+    },
+    {
+     "t": "退出游戏还原",
+     "d": "执行 action.sh 或卸载模块。",
+     "cmd": "su -c sh /data/adb/modules/mtk-power/action.sh"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.2.0",
+     "date": "12-13",
+     "items": [
+      "按 K70 Ultra 的 HyperOS 3 校正 PPM 回退路径",
+      "action.sh 支持音量键触发"
+     ]
+    }
+   ],
+   "hot": [
+    "天玑",
+    "性能",
+    "游戏"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/mtk-power.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "d66f420feb0f0889ce0ccd5998b02b4993cb5713d4371e8afe523a3a6e8607e6",
+   "bytes": 3864
+  },
+  {
+   "id": "mali-steady",
+   "name": "Mali 稳帧",
+   "en": "MALI OPP LOCK",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.1.0",
+   "size": "3.7 KB",
+   "dl": 71200,
+   "stars": 2640,
+   "date": "2026-12-13",
+   "risk": "mid",
+   "req": "Mali-G720 · 天玑 9300+ · 需内核暴露 gpufreq 节点",
+   "g": "M",
+   "c": "#FF9F1C",
+   "desc": "把 GPU 的最高 OPP 钉住，减少掉帧后的爬频空窗。",
+   "about": [
+    "天玑平台的 GPU 调频走 gpufreqv2，`fix_target_opp_index` 写 0 就是最高档。这个模板只在该节点存在且可写时写入，并先把原值备份到 /data/adb/rootvault/backup。",
+    "老一些的内核只有 `/proc/gpufreq/gpufreq_opp_freq`，模板会写 1.3GHz 作为兜底；两个节点都没有时直接跳过并在日志里说明，不会假装生效。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh（按备份还原）",
+    "config/opp.conf",
+    "gpufreq 节点探测日志"
+   ],
+   "comp": [
+    [
+     "GPU",
+     "Mali-G720 Immortalis"
+    ],
+    [
+     "内核",
+     "6.1.x（K70 Ultra 原厂）"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他 GPU 调频模块"
+    ]
+   ],
+   "riskNote": "中风险。长时间满频会加速发热与降亮度；出现花屏或驱动崩溃请立即卸载并重启。",
+   "steps": [
+    {
+     "t": "先看节点在不在",
+     "d": "确认输出里有 fix_target_opp_index。",
+     "cmd": "su -c ls /proc/gpufreqv2/"
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后读取日志确认写入成功。",
+     "cmd": "su -c tail -n 20 /data/adb/rootvault/mali-steady.log"
+    },
+    {
+     "t": "需要时还原",
+     "d": "卸载模块或执行 action.sh。",
+     "cmd": "su -c sh /data/adb/modules/mali-steady/action.sh"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.0",
+     "date": "12-13",
+     "items": [
+      "适配 gpufreqv2 与旧 gpufreq 两套节点",
+      "增加不存在节点的跳过逻辑"
+     ]
+    }
+   ],
+   "hot": [
+    "Mali",
+    "GPU",
+    "稳帧"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/mali-steady.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "a821f9c7082bc115d35598966899ccd3ffca6f81671878ade77060bea159b012",
+   "bytes": 3818
+  },
+  {
+   "id": "dt-thermal",
+   "name": "天玑温控放宽",
+   "en": "DT THERMAL",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.3",
+   "size": "3.7 KB",
+   "dl": 59300,
+   "stars": 2210,
+   "date": "2026-12-13",
+   "risk": "high",
+   "req": "天玑 9300+ · 需要 thermal_zone mode 可写",
+   "g": "温",
+   "c": "#E05A4E",
+   "desc": "只放宽 SOC 与 GPU 的温控 zone，电池和充电那两档不动。",
+   "about": [
+    "原厂 thermal 在 42℃ 左右开始压频。模板遍历 /sys/class/thermal/thermal_zone*，只对 type 含 gpu / soc / cpu / ap 的 zone 写 mode=disabled，电池与充电相关的 zone 完全不碰。",
+    "每个 zone 的原 mode 都会备份，卸载时逐个还原。如果内核把 mode 设成只读，脚本会跳过并记日志，不会留半开状态。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh（逐 zone 还原）",
+    "config/zones.conf",
+    "zone 类型清单"
+   ],
+   "comp": [
+    [
+     "SoC",
+     "天玑 9300+"
+    ],
+    [
+     "系统",
+     "HyperOS 3 · Android 16"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他温控模块、厂商游戏加速"
+    ]
+   ],
+   "riskNote": "高风险。解除温控会显著提高表面温度，长期高温加速电池衰减；夏天请配合散热背夹，并保留原配置备份。",
+   "steps": [
+    {
+     "t": "先列 zone",
+     "d": "看清哪些 zone 会被改。",
+     "cmd": "su -c \"for z in /sys/class/thermal/thermal_zone*; do echo $z $(cat $z/type) $(cat $z/mode 2>/dev/null); done\""
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后读取日志核对改动。",
+     "cmd": "su -c tail -n 30 /data/adb/rootvault/dt-thermal.log"
+    },
+    {
+     "t": "随时还原",
+     "d": "执行 action.sh 恢复原 mode。",
+     "cmd": "su -c sh /data/adb/modules/dt-thermal/action.sh"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.3",
+     "date": "12-13",
+     "items": [
+      "排除 battery / charger zone",
+      "mode 不可写时跳过"
+     ]
+    }
+   ],
+   "hot": [
+    "温控",
+    "天玑",
+    "发热"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/dt-thermal.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "fe6c896011fdb3e61a78f223a1619e666bb26aacba448965542dd7a714c5a5ba",
+   "bytes": 3790
+  },
+  {
+   "id": "mem24",
+   "name": "24G 内存策略",
+   "en": "MEM 24G TUNE",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.4",
+   "size": "3.8 KB",
+   "dl": 64800,
+   "stars": 2380,
+   "date": "2026-12-13",
+   "risk": "low",
+   "req": "24GB 内存机型 · 天玑 9300+ · Android 16",
+   "g": "存",
+   "c": "#9AA79F",
+   "desc": "24GB 机器别再乱换出：swappiness、cache pressure、watermark 一起调。",
+   "about": [
+    "大内存机器默认仍按 8GB 的逻辑回收，导致后台频繁被清。模板把 swappiness 从 100 降到 60、vfs_cache_pressure 从 100 降到 80、watermark_scale_factor 提到 8，让内核更愿意留缓存。",
+    "三项都先备份原值，卸载时逐项写回；节点不存在就跳过。不碰 zram 大小，也不改 lmkd 的杀进程阈值。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh",
+    "config/mem.conf",
+    "原值备份"
+   ],
+   "comp": [
+    [
+     "内存",
+     "16GB 以上收益明显"
+    ],
+    [
+     "系统",
+     "Android 16"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他内存调优模块"
+    ]
+   ],
+   "riskNote": "低风险。参数重启后需要重新 apply（模块会自动执行）；极端情况下可能出现卡顿，卸载即恢复。",
+   "steps": [
+    {
+     "t": "看当前值",
+     "d": "对照日志里的 before/after。",
+     "cmd": "su -c \"cat /proc/sys/vm/swappiness /proc/sys/vm/vfs_cache_pressure\""
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后模块自动 apply。"
+    },
+    {
+     "t": "还原",
+     "d": "卸载模块即可逐项写回。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.4",
+     "date": "12-13",
+     "items": [
+      "按 24GB 机型重标定三项参数",
+      "增加原值备份与还原"
+     ]
+    }
+   ],
+   "hot": [
+    "内存",
+    "24GB",
+    "后台"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/mem24.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "678158b180ec8d6cb70571aab719d3e286b4cd31b1cf0840a83d41ac064771bf",
+   "bytes": 3915
+  },
+  {
+   "id": "refresh144",
+   "name": "144Hz 常驻",
+   "en": "REFRESH 144",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.2",
+   "size": "3.5 KB",
+   "dl": 52100,
+   "stars": 1960,
+   "date": "2026-12-13",
+   "risk": "low",
+   "req": "K70 Ultra 1.5K 144Hz 屏 · HyperOS 3",
+   "g": "刷",
+   "c": "#C9A6F2",
+   "desc": "把 peak / min 刷新率都锁到 144，滑动和射击更跟手。",
+   "about": [
+    "HyperOS 默认按场景在 60/120 之间跳，游戏里会掉到 60。模板把 `peak_refresh_rate` 与 `min_refresh_rate` 都设成 144.0，配合系统的自适应策略仍然能省电，只是不再往 60 掉。",
+    "原值备份在 refresh.conf，卸载或 action.sh 会还原成出厂设置。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh（还原原刷新率）",
+    "config/refresh.conf"
+   ],
+   "comp": [
+    [
+     "屏幕",
+     "1.5K 144Hz"
+    ],
+    [
+     "系统",
+     "HyperOS 3"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他刷新率模块"
+    ]
+   ],
+   "riskNote": "低风险。锁 144 会增加耗电与发热；想回自适应把 min 改回 60 即可。",
+   "steps": [
+    {
+     "t": "看当前设置",
+     "d": "确认现在是自适应还是锁死。",
+     "cmd": "su -c \"settings get system peak_refresh_rate; settings get system min_refresh_rate\""
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后自动写入 144。"
+    },
+    {
+     "t": "还原",
+     "d": "卸载模块或跑 action.sh。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.2",
+     "date": "12-13",
+     "items": [
+      "适配 HyperOS 3 的 min_refresh_rate 键",
+      "增加原值备份"
+     ]
+    }
+   ],
+   "hot": [
+    "144Hz",
+    "高刷",
+    "跟手"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/refresh144.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "b8cf4066b5bae3cd4fc29a20ff8540977eb9ec3a756cd88a5736362ab12a8d54",
+   "bytes": 3564
+  },
+  {
+   "id": "doze-off",
+   "name": "游戏免休眠",
+   "en": "DOZE OFF",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.1.1",
+   "size": "3.5 KB",
+   "dl": 47600,
+   "stars": 1740,
+   "date": "2026-12-13",
+   "risk": "mid",
+   "req": "Android 16 · 需 root · 会降低待机省电",
+   "g": "眠",
+   "c": "#9AA79F",
+   "desc": "游戏期间关掉 Doze，并把常见游戏加进白名单，切回来不重载。",
+   "about": [
+    "`dumpsys deviceidle disable` 会让系统在本次开机内不进入 Doze，后台进程不会被批量冻结；同时把原神、星铁、王者、和平精英加入 deviceidle 白名单。",
+    "代价是待机耗电上升。模板在 uninstall 时重新 enable，并把白名单逐个移除；重启后也会自动失效，不会永久污染系统状态。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh",
+    "白名单包名清单",
+    "操作日志"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "省电类模块"
+    ]
+   ],
+   "riskNote": "中风险。停用 Doze 会让待机耗电明显增加，建议只在游戏日用。",
+   "steps": [
+    {
+     "t": "确认当前状态",
+     "d": "看 deviceidle 是否 enabled。",
+     "cmd": "su -c dumpsys deviceidle | head -5"
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后自动 disable。"
+    },
+    {
+     "t": "还原",
+     "d": "action.sh 会重新 enable。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.1",
+     "date": "12-13",
+     "items": [
+      "白名单改为按包名存在性添加",
+      "卸载时移除白名单"
+     ]
+    }
+   ],
+   "hot": [
+    "Doze",
+    "保活",
+    "后台"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/doze-off.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "b6ef13ce4abadfa48052938027cd49258f0d291a86de218538d5abf61ffc83ce",
+   "bytes": 3551
+  },
+  {
+   "id": "bypass-charge",
+   "name": "旁路供电",
+   "en": "CHARGE BYPASS",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "0.9.4",
+   "size": "3.5 KB",
+   "dl": 38900,
+   "stars": 1420,
+   "date": "2026-12-13",
+   "risk": "mid",
+   "req": "天玑 9300+ · 需 input_suspend 节点可写",
+   "g": "电",
+   "c": "#E05A4E",
+   "desc": "边玩边充时停掉充电，直接吃电源，减少发热与电池损耗。",
+   "about": [
+    "MTK 平台很多机型有 `/sys/class/power_supply/battery/input_suspend`，写 1 就停止给电池充电，机器直接由充电器供电。这样游戏时电池不升温，帧率更稳。",
+    "节点不存在时会尝试 charge_control_limit 写 0；两者都没有就在日志里说明并退出，不会乱写。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh（恢复充电）",
+    "节点探测日志"
+   ],
+   "comp": [
+    [
+     "SoC",
+     "天玑 9300+"
+    ],
+    [
+     "硬件",
+     "需支持旁路供电"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他充电控制模块"
+    ]
+   ],
+   "riskNote": "中风险。停充期间电量不会上升；拔掉充电器前请先还原，避免误以为充满。",
+   "steps": [
+    {
+     "t": "看节点",
+     "d": "确认 input_suspend 存在。",
+     "cmd": "su -c ls /sys/class/power_supply/battery/"
+    },
+    {
+     "t": "刷入",
+     "d": "重启后自动停充。"
+    },
+    {
+     "t": "恢复充电",
+     "d": "执行 action.sh。",
+     "cmd": "su -c sh /data/adb/modules/bypass-charge/action.sh"
+    }
+   ],
+   "log": [
+    {
+     "v": "0.9.4",
+     "date": "12-13",
+     "items": [
+      "增加 charge_control_limit 兜底",
+      "日志记录节点探测结果"
+     ]
+    }
+   ],
+   "hot": [
+    "旁路",
+    "充电",
+    "发热"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 16",
+    "arm64",
+    "HyperOS 3"
+   ],
+   "files": [],
+   "asset": "templates/bypass-charge.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "6079054641655c424acb19e242c769dd6f26336bf03ee94373a09c15543ce178",
+   "bytes": 3632
+  },
+  {
+   "id": "wifi-stable",
+   "name": "Wi-Fi 稳定",
+   "en": "WIFI STABLE",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.1",
+   "size": "3.4 KB",
+   "dl": 41200,
+   "stars": 1510,
+   "date": "2026-12-13",
+   "risk": "low",
+   "req": "Android 13+ · 任意机型",
+   "g": "W",
+   "c": "#63A8FF",
+   "desc": "关掉后台常扫与省电策略，游戏里少一次 200ms 的抖动。",
+   "about": [
+    "关掉 `wifi_scan_always_enabled`，把 `wifi_sleep_policy` 设为 2（永不休眠），有 iw 的设备再关掉网卡省电。这三项都是系统设置，随时可还原。",
+    "对 2.4G/5G 漫游阈值不做改动，避免出现「信号满格但速率很低」的反效果。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh",
+    "config 备份"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他网络模块"
+    ]
+   ],
+   "riskNote": "低风险。后台扫描关闭后，附近 Wi-Fi 推荐会变慢。",
+   "steps": [
+    {
+     "t": "看当前值",
+     "d": "确认扫描开关状态。",
+     "cmd": "su -c settings get global wifi_scan_always_enabled"
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后自动应用。"
+    },
+    {
+     "t": "还原",
+     "d": "卸载模块。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.1",
+     "date": "12-13",
+     "items": [
+      "去掉漫游阈值改动，只保留三项安全设置"
+     ]
+    }
+   ],
+   "hot": [
+    "Wi-Fi",
+    "延迟",
+    "抖动"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 13–16",
+    "通用",
+    "Magisk"
+   ],
+   "files": [],
+   "asset": "templates/wifi-stable.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "62f6f7a818bf0413f9a5e59f79728e60709a607ac96540ec0fff76952c0ad6ec",
+   "bytes": 3489
+  },
+  {
+   "id": "dnd-game",
+   "name": "游戏免打扰",
+   "en": "GAME DND",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.0",
+   "size": "3.3 KB",
+   "dl": 36400,
+   "stars": 1280,
+   "date": "2026-12-13",
+   "risk": "low",
+   "req": "Android 13+ · 需通知权限",
+   "g": "扰",
+   "c": "#C9A6F2",
+   "desc": "开局自动进免打扰，通知不弹、不响、不挡操作。",
+   "about": [
+    "优先用 `cmd notification set_dnd on`，这条命令在 Android 13+ 上可用；失败则退回写 `zen_mode=2`（完全静音）。原 zen_mode 会备份，卸载后恢复。",
+    "只改免打扰状态，不动通知渠道，也不会屏蔽闹钟（zen_mode 2 会屏蔽，介意的话把模板里的 2 改成 1）。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh（恢复原 zen_mode）",
+    "action.sh"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他免打扰类模块"
+    ]
+   ],
+   "riskNote": "低风险。完全静音会连闹钟一起静音，需要闹钟时先还原。",
+   "steps": [
+    {
+     "t": "看当前 zen_mode",
+     "d": "记下原值。",
+     "cmd": "su -c settings get global zen_mode"
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后自动进入免打扰。"
+    },
+    {
+     "t": "还原",
+     "d": "action.sh 或卸载。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.0",
+     "date": "12-13",
+     "items": [
+      "首个版本，cmd notification 优先"
+     ]
+    }
+   ],
+   "hot": [
+    "免打扰",
+    "通知",
+    "游戏"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 13–16",
+    "通用",
+    "Magisk"
+   ],
+   "files": [],
+   "asset": "templates/dnd-game.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "61a1211b3b2fef125c851422e1ccbeb7623f30e1efd99dd70a1a5ae8bef9cb7f",
+   "bytes": 3395
+  },
+  {
+   "id": "io-boost",
+   "name": "IO 预读提升",
+   "en": "IO BOOST",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.2",
+   "size": "3.5 KB",
+   "dl": 33800,
+   "stars": 1090,
+   "date": "2026-12-13",
+   "risk": "mid",
+   "req": "UFS 3.1/4.0 · 需 queue 节点可写",
+   "g": "I",
+   "c": "#9AA79F",
+   "desc": "队列调度切 none、预读提到 512KB，加载地图少卡一下。",
+   "about": [
+    "对 UFS 设备，`none`（blk-mq）通常比 mq-deadline 延迟更低；read_ahead_kb 512 能让连续读更顺。两项都先备份原值。",
+    "如果你的内核只暴露 mq-deadline，脚本会保留原值不写，避免出现「写了不生效还以为生效」。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh",
+    "原值备份"
+   ],
+   "comp": [
+    [
+     "存储",
+     "UFS 3.1 及以上"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他 IO 调优模块"
+    ]
+   ],
+   "riskNote": "中风险。调度器不兼容时可能导致偶发卡顿，卸载即恢复。",
+   "steps": [
+    {
+     "t": "看可用调度器",
+     "d": "确认支持 none。",
+     "cmd": "su -c cat /sys/block/sda/queue/scheduler"
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后自动写入。"
+    },
+    {
+     "t": "还原",
+     "d": "卸载模块。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.2",
+     "date": "12-13",
+     "items": [
+      "不支持 none 时保留原调度器",
+      "预读从 1024 降到 512 更稳"
+     ]
+    }
+   ],
+   "hot": [
+    "IO",
+    "UFS",
+    "加载"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "files": [],
+   "asset": "templates/io-boost.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "b5b2b891f27df3e545ec89be9417d70f408844250b559d108a475aef0ff97ea2",
+   "bytes": 3539
+  },
+  {
+   "id": "dex-game",
+   "name": "游戏预编译",
+   "en": "GAME DEX OPT",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.1",
+   "size": "3.6 KB",
+   "dl": 45900,
+   "stars": 1620,
+   "date": "2026-12-13",
+   "risk": "low",
+   "req": "Android 13+ · 需 root · 占用几 GB 存储",
+   "g": "编",
+   "c": "#E3C36B",
+   "desc": "给原神、星铁、王者做 speed-profile 编译，冷启动快一截。",
+   "about": [
+    "对已安装的游戏执行 `cmd package compile -m speed-profile -f`，只编译本机真实存在的包，不存在的直接跳过并记日志。",
+    "编译产物会占几个 GB。卸载时用 verify 模式清掉，不会留下垃圾；也可以每月手动跑一次。"
+   ],
+   "inc": [
+    "bin/apply.sh（按包名过滤）",
+    "uninstall.sh（verify 清理）",
+    "包名清单"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "存储",
+     "预留 3–6GB"
+    ],
+    [
+     "冲突",
+     "无"
+    ]
+   ],
+   "riskNote": "低风险。编译期间会发热、耗时几分钟，建议插电执行。",
+   "steps": [
+    {
+     "t": "刷入并重启",
+     "d": "重启后 service 阶段开始编译。"
+    },
+    {
+     "t": "看进度",
+     "d": "日志里有 compiled N packages。",
+     "cmd": "su -c tail -f /data/adb/rootvault/dex-game.log"
+    },
+    {
+     "t": "清理",
+     "d": "卸载时自动 verify。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.1",
+     "date": "12-13",
+     "items": [
+      "只编译已安装包",
+      "卸载时 verify 清产物"
+     ]
+    }
+   ],
+   "hot": [
+    "预编译",
+    "启动",
+    "原神"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "files": [],
+   "asset": "templates/dex-game.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "505d8d81ce5b65bd157fc621e16c9f443fba2e8752b73db199cf7c20ce97f542",
+   "bytes": 3675
+  },
+  {
+   "id": "bg-keep",
+   "name": "后台保活",
+   "en": "BG KEEP",
+   "author": "rootvault.mtk",
+   "cat": "mtk",
+   "ver": "1.0.2",
+   "size": "3.5 KB",
+   "dl": 39700,
+   "stars": 1340,
+   "date": "2026-12-13",
+   "risk": "mid",
+   "req": "Android 13+ · 需 root",
+   "g": "保",
+   "c": "#63A8FF",
+   "desc": "微信、QQ、原神、王者加白名单并允许后台运行，切回来不重载。",
+   "about": [
+    "把常用 IM 与游戏加入 deviceidle 白名单，同时对它们设置 `RUN_IN_BACKGROUND allow`，减少被 HyperOS 后台策略掐掉的概率。",
+    "只处理这四个包名，不用白名单全开；卸载时逐个移除并把 appops 恢复 default。"
+   ],
+   "inc": [
+    "bin/apply.sh",
+    "uninstall.sh",
+    "包名清单"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "安装器",
+     "Magisk / SukiSU"
+    ],
+    [
+     "冲突",
+     "其他保活模块"
+    ]
+   ],
+   "riskNote": "中风险。保活会增加待机耗电；只加自己真正常用的包。",
+   "steps": [
+    {
+     "t": "看白名单",
+     "d": "确认已加入。",
+     "cmd": "su -c dumpsys deviceidle whitelist | tail -5"
+    },
+    {
+     "t": "刷入并重启",
+     "d": "重启后自动添加。"
+    },
+    {
+     "t": "还原",
+     "d": "卸载模块。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.2",
+     "date": "12-13",
+     "items": [
+      "只保留四个包名",
+      "恢复 appops default"
+     ]
+    }
+   ],
+   "hot": [
+    "保活",
+    "后台",
+    "微信"
+   ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "files": [],
+   "asset": "templates/bg-keep.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.2.0",
+   "sha256": "45e7abba8a13a2b2f330f83b2e70da22da4cbc0eaed4e8aad632de15e8e82ca2",
+   "bytes": 3577
   }
  ],
  "mirrors": [

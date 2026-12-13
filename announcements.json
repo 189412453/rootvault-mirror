@@ -1,5 +1,12 @@
 [
  {
+  "id": "rv-2026-12-13-v109",
+  "level": "info",
+  "date": "2026-12-13",
+  "title": "1.0.9：12 个为 K70 Ultra 调的天玑模板",
+  "body": "按你这台 Redmi K70 Ultra（天玑 9300+ / Mali-G720 / 24GB / HyperOS 3 · Android 16）补了 12 个模板，单独放在「天玑调校」分类里。\n\n这些不是占位骨架，脚本能跑：每个都先探测节点是否存在、把原值备份到 /data/adb/rootvault/backup，写不进去就在日志里说明，卸载或执行 action.sh 会按备份还原。\n\n包含：天玑性能档（固定性能模式）、Mali 稳帧（gpufreq OPP）、天玑温控放宽（只动 soc/gpu zone）、24G 内存策略、144Hz 常驻、游戏免休眠、旁路供电、Wi-Fi 稳定、游戏免打扰、IO 预读、游戏预编译、后台保活。\n\n刷完可以在「详情 → 刷入 → 本机模块」看目录状态，日志在 /data/adb/rootvault/<id>.log。"
+ },
+ {
   "id": "rv-2026-12-13-v108",
   "level": "info",
   "date": "2026-12-13",

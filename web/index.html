@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E0C">
+<title>ROOTVAULT · 根模板库</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* ===== 基础 token ===== */
+:root{
+  --ink:#080A09;
+  --bg:#0B0E0C;
+  --panel:#111513;
+  --panel2:#161B18;
+  --line:#222A25;
+  --line2:#34403A;
+  --text:#ECE9E0;
+  --body:#C3CDC7;
+  --dim:#98A49C;
+  --dim2:#6C7A72;
+  --accent:#FF6B35;
+  --accent-ink:#180A04;
+  --ok:#4FD1B5;
+  --warn:#F2C14E;
+  --danger:#E05A4E;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Space Grotesk","Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 480px at 50% -12%, #16211b 0%, rgba(11,14,12,0) 62%),
+    var(--ink);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.6;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:100% 44px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font-family:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:rgba(255,107,53,.28)}
+
+.app{
+  position:relative;z-index:1;
+  max-width:680px;margin:0 auto;min-height:100dvh;
+  background:linear-gradient(180deg,#0D110F 0%,#0B0E0C 360px);
+  border-inline:1px solid var(--line);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+body[data-route="detail"] .app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+/* ===== 顶栏 ===== */
+.top{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px 10px;
+  background:rgba(11,14,12,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:34px;height:34px;flex:0 0 34px;border-radius:9px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,107,53,.4);
+  background:linear-gradient(160deg,rgba(255,107,53,.18),rgba(255,107,53,.03));
+  color:var(--accent);
+}
+.brand-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand-txt b{
+  font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;
+  line-height:1.2;white-space:nowrap;
+}
+.brand-txt span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim2);
+  text-transform:uppercase;white-space:nowrap;
+}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--body);background:var(--panel);
+  transition:border-color .18s,color .18s,background .18s;
+}
+.icon-btn:hover{border-color:var(--line2);color:var(--text)}
+.icon-btn:active{background:var(--panel2)}
+
+/* ===== 状态条 ===== */
+.tape{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 16px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim2);
+  background:#0A0D0B;white-space:nowrap;overflow:hidden;
+}
+.tape i{width:4px;height:4px;border-radius:50%;background:var(--ok);flex:0 0 4px}
+.tape b{color:var(--dim);font-weight:500}
+.tape .sep{color:#2C362F}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;margin:16px;border:1px solid var(--line2);
+  border-radius:16px;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;
+}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;z-index:-2}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(8,10,9,.05) 0%,rgba(8,10,9,.62) 46%,rgba(8,10,9,.95) 100%);
+}
+.hero-in{position:relative;padding:16px;display:flex;flex-direction:column;gap:8px}
+.badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.badge::before{content:"";width:16px;height:1px;background:var(--accent)}
+.hero h1{font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.hero h1 em{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--dim);display:block;font-weight:400;margin-top:5px}
+.hero p{font-size:12.5px;color:#B9C4BD;max-width:34em;line-height:1.65}
+.hero-meta{font-family:var(--mono);font-size:10.5px;color:var(--dim2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hero-meta b{color:var(--ok);font-weight:500}
+.hero-cta{display:flex;align-items:center;gap:10px;margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:40px;padding:0 16px;border-radius:10px;
+  font-size:13px;font-weight:700;letter-spacing:.02em;
+  transition:transform .16s,background .18s,border-color .18s,color .18s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#FF7F4F}
+.btn-ghost{background:rgba(255,255,255,.03);border:1px solid var(--line2);color:var(--body)}
+.btn-ghost:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* ===== 分类 ===== */
+.rail{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{border-radius:2px!important;
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  height:32px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);
+  font-size:12px;color:var(--dim);white-space:nowrap;
+  transition:all .18s;
+}
+.chip span{font-family:var(--mono);font-size:9.5px;color:var(--dim2)}
+.chip:hover{border-color:var(--line2);color:var(--body)}
+.chip[aria-pressed="true"]{border-color:rgba(255,107,53,.5);color:var(--accent);background:rgba(255,107,53,.09)}
+.chip[aria-pressed="true"] span{color:rgba(255,107,53,.75)}
+
+/* ===== 区块标题 ===== */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 16px 10px}
+.sec-head h2{font-size:15px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.sec-head h2::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:1px}
+.sec-head small{font-family:var(--mono);font-size:9.5px;color:var(--dim2);letter-spacing:.1em;text-transform:uppercase}
+
+.tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.tab{
+  position:relative;padding:8px 0 10px;font-size:12.5px;color:var(--dim);
+  font-family:var(--mono);letter-spacing:.04em;
+}
+.tab[aria-selected="true"]{color:var(--text)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== 列表 ===== */
+.list{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);transition:background .15s}
+.row:hover{background:rgba(255,255,255,.018)}
+.row-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.tile{
+  width:48px;height:48px;flex:0 0 48px;border-radius:12px;display:grid;place-items:center;
+  font-size:19px;font-weight:900;letter-spacing:0;
+  border:1px solid;position:relative;overflow:hidden;
+}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.07),transparent 55%)}
+.tile.lg{width:64px;height:64px;flex:0 0 64px;border-radius:15px;font-size:26px}
+.row-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.row-name{display:flex;align-items:baseline;gap:6px;min-width:0}
+.row-name b{font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-name em{font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-desc{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--dim2);white-space:nowrap;overflow:hidden}
+.meta i{font-style:normal;color:#33403A}
+.meta .rk{display:inline-flex;align-items:center;gap:4px}
+.dot{width:4px;height:4px;border-radius:50%;display:inline-block}
+.row-act{
+  width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--dim);background:var(--panel);transition:all .16s;
+}
+.row-act:hover{border-color:var(--line2);color:var(--text)}
+.row-act.done{color:var(--ok);border-color:rgba(79,209,181,.35);background:rgba(79,209,181,.08)}
+.row-act.upd{color:var(--accent);border-color:rgba(255,107,53,.4);background:rgba(255,107,53,.1)}
+
+/* ===== 编辑推荐 ===== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 6px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  padding:14px;min-height:126px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
+  background:var(--panel);
+}
+.card .card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:0}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,11,.2),rgba(10,13,11,.92));z-index:1}
+.card>*{position:relative;z-index:2}
+.card small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--accent)}
+.card b{font-size:14px;font-weight:700}
+.card span{font-size:11px;color:var(--dim)}
+
+/* ===== 页脚 ===== */
+.foot{padding:22px 16px 8px;text-align:center;font-family:var(--mono);font-size:9.5px;color:#4C5852;letter-spacing:.06em;line-height:1.9}
+.foot b{color:var(--dim2);font-weight:500}
+
+/* ===== 详情 ===== */
+.d-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 6px;border-radius:9px;color:var(--dim);font-size:12.5px;font-family:var(--mono);letter-spacing:.04em}
+.back:hover{color:var(--text);background:var(--panel)}
+.d-head{display:flex;gap:14px;align-items:flex-start;padding:6px 16px 14px}
+.d-head-txt{display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:2px}
+.d-head h1{font-size:21px;line-height:1.25;font-weight:900;letter-spacing:-.01em}
+.d-head .sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim2);text-transform:uppercase}
+.d-head .by{font-size:11.5px;color:var(--dim)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.tag{font-family:var(--mono);font-size:9.5px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:#0E1210}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:2px}
+.stat{padding:11px 8px 10px 16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:-.02em}
+.stat span{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.08em;text-transform:uppercase}
+.d-actions{display:flex;gap:10px;padding:14px 16px 4px}
+.d-actions .btn{flex:1}
+.seg{display:flex;gap:18px;padding:14px 16px 0;border-bottom:1px solid var(--line);margin-top:8px}
+.seg-tab{position:relative;padding-bottom:10px;font-size:12.5px;font-family:var(--mono);letter-spacing:.05em;color:var(--dim)}
+.seg-tab[aria-selected="true"]{color:var(--text)}
+.seg-tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.d-body{padding:16px}
+.d-body p{font-size:13px;line-height:1.9;color:var(--body);margin-bottom:12px}
+.d-body p:last-child{margin-bottom:0}
+.block{margin-bottom:22px}
+.block:last-child{margin-bottom:0}
+.block h3{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim2);margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.block h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks li{display:flex;gap:9px;font-size:12.5px;color:var(--body);line-height:1.55}
+.checks svg{flex:0 0 14px;margin-top:4px;color:var(--ok)}
+.kv{border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.kv dt{color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em}
+.kv dd{margin:0;text-align:right;color:var(--body);font-size:12px}
+.note{
+  border:1px solid var(--line2);border-radius:10px;padding:12px 13px;background:#0F1411;
+  display:flex;flex-direction:column;gap:6px;
+}
+.note .nh{font-family:var(--mono);font-size:10px;letter-spacing:.12em;display:flex;align-items:center;gap:6px;color:var(--warn)}
+.note p{font-size:12px;line-height:1.75;color:var(--dim);margin:0}
+.note.danger{border-color:rgba(224,90,78,.34);background:rgba(224,90,78,.05)}
+.note.danger .nh{color:var(--danger)}
+.note.ok{border-color:rgba(79,209,181,.28);background:rgba(79,209,181,.045)}
+.note.ok .nh{color:var(--ok)}
+
+.steps{display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.step{display:flex;gap:12px}
+.step-n{
+  flex:0 0 24px;height:24px;border-radius:6px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:10px;color:var(--accent);
+  border:1px solid rgba(255,107,53,.35);background:rgba(255,107,53,.07);
+}
+.step-b{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}
+.step-b b{font-size:12.5px;font-weight:600}
+.step-b span{font-size:12px;color:var(--dim);line-height:1.7}
+.code{
+  position:relative;background:#080B09;border:1px solid var(--line);border-radius:8px;
+  padding:10px 40px 10px 11px;font-family:var(--mono);font-size:11px;color:#BFE6D0;
+  overflow-x:auto;white-space:nowrap;letter-spacing:0;
+}
+.code .cp{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:var(--dim2);border:1px solid var(--line)}
+.code .cp:hover{color:var(--text);border-color:var(--line2)}
+
+.log-list{display:flex;flex-direction:column}
+.log-item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.log-item:first-child{padding-top:0}
+.log-item:last-child{border-bottom:0;padding-bottom:0}
+.log-v{display:flex;align-items:baseline;gap:9px}
+.log-v b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--text)}
+.log-v span{font-family:var(--mono);font-size:10px;color:var(--dim2)}
+.log-v .new{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--accent-ink);background:var(--accent);padding:1px 5px;border-radius:4px}
+.log-item ul{display:flex;flex-direction:column;gap:5px}
+.log-item li{position:relative;padding-left:12px;font-size:12px;line-height:1.7;color:var(--dim)}
+.log-item li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:#3B473F;border-radius:50%}
+
+/* ===== Dock ===== */
+.dock{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;
+  width:100%;max-width:680px;display:none;gap:10px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(11,14,12,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line2);
+}
+body[data-route="detail"] .dock{display:flex}
+.dock .fav{
+  flex:0 0 52px;height:44px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line2);color:var(--body);background:var(--panel);
+}
+.dock .fav[aria-pressed="true"]{color:var(--accent);border-color:rgba(255,107,53,.45);background:rgba(255,107,53,.09)}
+.dock .btn{flex:1;height:44px}
+.dock .btn small{font-family:var(--mono);font-size:9px;opacity:.7;letter-spacing:.06em}
+
+/* ===== 底部导航 ===== */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:45;
+  width:100%;max-width:680px;display:grid;grid-template-columns:repeat(3,1fr);
+  background:rgba(11,14,12,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line2);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+body[data-route="detail"] .tabbar{display:none}
+.navi{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:9px;color:var(--dim2);font-size:9.5px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.navi[aria-current="page"]{color:var(--accent);background:rgba(255,107,53,.07)}
+.navi svg{width:19px;height:19px}
+
+/* ===== KOMI 风格卡片 ===== */
+.list{display:flex;flex-direction:column;gap:10px;padding:0 16px 10px}
+.kcard{position:relative;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(24,29,26,.94),rgba(16,20,18,.94));border-radius:2px;padding:14px 14px 0}
+.kcard:hover{border-color:rgba(255,107,53,.45)}
+.kcard.dim{opacity:.72}
+.kc-head{display:flex;align-items:flex-start;gap:12px}
+.kc-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1px solid;border-radius:2px;font-size:20px;font-weight:700;line-height:1}
+.kc-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.kc-id b{font-size:15.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-sub{font-family:var(--mono);font-size:10.5px;color:var(--dim);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-sub i{font-style:normal;color:var(--dim2)}
+.kc-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
+.kc-new{font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:3px 6px;border:1px solid rgba(255,107,53,.55);color:var(--accent);background:rgba(255,107,53,.08);white-space:nowrap}
+.kc-ver{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.kc-desc{margin:11px 0 0;font-size:12.5px;line-height:1.65;color:var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kc-plat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kc-plat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;padding:3px 7px;border:1px solid var(--line2);color:var(--dim);border-radius:1px}
+.kc-foot{display:flex;align-items:center;gap:13px;margin-top:12px;padding:9px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.kc-foot .st{display:inline-flex;align-items:center;gap:5px}
+.kc-foot .st b{font-weight:500;color:var(--text)}
+.kc-read{margin-left:auto;color:var(--text);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer}
+.kc-read:hover{color:var(--accent)}
+.rank-no{font-family:var(--mono);font-size:11px;color:var(--dim2);flex:0 0 20px;text-align:right;padding-top:4px}
+.rank-wrap{display:flex;gap:8px;align-items:stretch;padding:0 16px}
+.rank-wrap .list{padding:0;flex:1;min-width:0}
+.tabbar{grid-template-columns:repeat(4,1fr)}
+
+/* ===== 搜索 ===== */
+.search-wrap{padding:16px}
+.field{
+  display:flex;align-items:center;gap:9px;height:46px;padding:0 12px;border-radius:11px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--dim);
+}
+.field:focus-within{border-color:rgba(255,107,53,.55);background:#0F1412}
+.field input{
+  flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);
+  font-size:14px;font-family:var(--sans);
+}
+.field input::placeholder{color:var(--dim2)}
+.field .clear{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--dim2);background:#1A211D}
+.field .clear:hover{color:var(--text)}
+.recent{padding:0 16px 6px;display:flex;flex-wrap:wrap;gap:7px}
+.recent .chip{height:29px;font-size:11.5px}
+.res-count{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.06em;padding:14px 16px 8px;display:flex;justify-content:space-between}
+.empty{padding:56px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--dim)}
+.empty svg{color:#3A453F}
+.empty b{font-size:14px;color:var(--body);font-weight:600}
+.empty span{font-size:12px;max-width:24em;line-height:1.7}
+.empty .btn{margin-top:6px}
+.mark-line{font-family:var(--mono);font-size:11px;color:var(--accent);background:rgba(255,107,53,.03);border-block:1px solid rgba(255,107,53,.16);padding:7px 16px;letter-spacing:.04em}
+
+/* ===== 我的 ===== */
+.lib-head{padding:20px 16px 14px}
+.lib-head h1{font-size:22px;font-weight:900;letter-spacing:-.01em}
+.lib-head .sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim2);margin-top:3px}
+.lib-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.lib-stats div{padding:12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.lib-stats div:last-child{border-right:0}
+.lib-stats b{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:-.03em}
+.lib-stats span{font-size:10px;color:var(--dim2);font-family:var(--mono);letter-spacing:.06em}
+.lib-stats .hot b{color:var(--accent)}
+.setting{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 16px;border-bottom:1px solid var(--line);
+}
+.setting .s-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.setting b{font-size:12.5px;font-weight:500}
+.setting span{font-family:var(--mono);font-size:10px;color:var(--dim2)}
+.switch{
+  width:40px;height:23px;border-radius:999px;border:1px solid var(--line2);background:#0E1210;position:relative;flex:0 0 40px;transition:all .18s;
+}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#5A6860;transition:all .18s}
+.switch[aria-checked="true"]{background:rgba(255,107,53,.18);border-color:rgba(255,107,53,.5)}
+.switch[aria-checked="true"]::after{left:19px;background:var(--accent)}
+.danger-txt{color:var(--danger);font-size:12px;font-family:var(--mono)}
+.panel-b{border-top:1px solid var(--line);margin-top:6px}
+
+/* ===== 公告条 ===== */
+.notice{
+  margin:14px 16px 0;display:flex;gap:10px;align-items:flex-start;
+  border:1px solid rgba(255,107,53,.26);border-radius:12px;
+  background:linear-gradient(120deg,rgba(255,107,53,.09),rgba(255,107,53,.02));
+  padding:11px 12px;
+}
+.notice .n-i{flex:0 0 16px;color:var(--accent);margin-top:2px}
+.notice .n-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.notice .n-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--accent)}
+.notice .n-t{font-size:12.5px;color:var(--text);font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice .n-s{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice .n-x{flex:0 0 24px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--dim2);border:1px solid transparent}
+.notice .n-x:hover{color:var(--text);border-color:var(--line2)}
+.notice.warn{border-color:rgba(224,90,78,.32);background:linear-gradient(120deg,rgba(224,90,78,.1),rgba(224,90,78,.02))}
+.notice.warn .n-k,.notice.warn .n-i{color:var(--danger)}
+
+/* ===== 下载镜像 ===== */
+.mir-head{padding:16px 16px 4px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.mir-head h1{font-size:22px;font-weight:900;letter-spacing:-.01em}
+.mir-head .sub{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim2);margin-top:4px}
+.mir-sec{display:flex;align-items:center;gap:9px;padding:16px 16px 8px}
+.mir-sec .bar{width:4px;height:17px;background:var(--accent);transform:skewX(-16deg);border-radius:1px}
+.mir-sec h2{font-size:14.5px;font-weight:700}
+.mir-sec small{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--dim2)}
+.mir-sec .rule{flex:1;height:1px;background:var(--line);margin-left:2px}
+.mir-block{margin:0 16px;border:1px solid var(--line2);background:#141A17}
+.mir-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border-bottom:1px solid var(--line2);text-align:left;transition:background .15s}
+.mir-row:last-child{border-bottom:0}
+.mir-row:hover{background:rgba(255,255,255,.02)}
+.mr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mr-t b{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-t b em{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--ok);border:1px solid rgba(79,209,181,.34);padding:1px 4px;border-radius:2px;letter-spacing:.06em}
+.mr-t span{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.02em}
+.mr-t span.bad{color:var(--danger)}
+.mir-box{width:17px;height:17px;flex:0 0 17px;border:1px solid #4A574F;background:#0B0F0D;position:relative}
+.mir-row[aria-checked="true"] .mir-box{border-color:var(--accent);background:var(--accent)}
+.mir-row[aria-checked="true"] .mir-box::after{content:"";position:absolute;inset:3px;background:#0B0F0D}
+.mir-note{padding:12px 16px 0;font-size:11px;line-height:1.8;color:var(--dim2)}
+.mir-note code{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.speed{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;
+  border:1px solid var(--line2);color:var(--body);font-family:var(--mono);font-size:10px;letter-spacing:.04em;
+}
+.speed:hover{border-color:var(--accent);color:var(--accent)}
+.custom-box{margin:12px 16px 0;display:flex;gap:8px}
+.custom-box input{
+  flex:1;min-width:0;height:38px;border-radius:8px;border:1px solid var(--line2);background:#0D110F;
+  color:var(--text);padding:0 11px;font-family:var(--mono);font-size:11px;outline:none;
+}
+.custom-box input:focus{border-color:rgba(255,107,53,.5)}
+
+/* ===== 版本卡 ===== */
+.ver-card{margin:0 16px 14px;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;background:linear-gradient(150deg,#151C18,#0F1412);display:flex;flex-direction:column;gap:10px}
+.vc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.vc-top b{font-family:var(--sans);font-size:14px;letter-spacing:.16em}
+.vc-top span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim2);margin-top:3px;letter-spacing:.08em}
+.vc-badge{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;padding:3px 6px;border-radius:4px;border:1px solid var(--line2);color:var(--dim2);white-space:nowrap}
+.vc-badge.on{color:var(--accent);border-color:rgba(255,107,53,.42);background:rgba(255,107,53,.08)}
+.vc-actions{display:flex;gap:8px}
+.vc-note{margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim2)}
+.vc-actions .btn{min-height:34px;font-size:12px;padding:0 12px;flex:1}
+
+/* ===== 更新弹层 ===== */
+.upd-notes{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.upd-notes li{position:relative;padding-left:13px;font-size:12px;line-height:1.7;color:var(--body)}
+.upd-notes li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--accent)}
+.upd-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.upd-meta span{font-family:var(--mono);font-size:9.5px;color:var(--dim2);border:1px solid var(--line);padding:2px 6px;border-radius:4px}
+
+
+/* ===== 弹层 ===== */
+.mask{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,6,5,.7);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  animation:fade .18s ease;
+}
+.sheet{
+  width:100%;max-width:680px;max-height:90dvh;overflow-y:auto;
+  background:var(--panel);border-top:1px solid var(--line2);
+  border-radius:18px 18px 0 0;
+  padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+  animation:up .24s cubic-bezier(.2,.8,.25,1);
+}
+.grab{width:38px;height:4px;border-radius:2px;background:#3A453F;margin:2px auto 14px}
+.sheet h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sheet .sh-sub{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.08em;margin-top:3px}
+.modes{display:flex;flex-direction:column;gap:8px;margin:16px 0 14px}
+.mode{
+  display:flex;align-items:center;gap:11px;padding:12px;border-radius:10px;
+  border:1px solid var(--line);background:#0E1210;text-align:left;transition:all .16s;
+}
+.mode[aria-checked="true"]{border-color:rgba(255,107,53,.55);background:rgba(255,107,53,.06)}
+.mode .radio{width:16px;height:16px;border-radius:50%;border:1px solid var(--line2);flex:0 0 16px;position:relative}
+.mode[aria-checked="true"] .radio{border-color:var(--accent)}
+.mode[aria-checked="true"] .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.mode .m-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mode b{font-size:12.5px;font-weight:600}
+.mode span{font-family:var(--mono);font-size:9.5px;color:var(--dim2)}
+.mode .m-tag{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--ok);border:1px solid rgba(79,209,181,.3);border-radius:4px;padding:1px 5px}
+.term{
+  background:#070A08;border:1px solid var(--line);border-radius:10px;padding:12px;
+  height:200px;overflow-y:auto;font-family:var(--mono);font-size:11px;line-height:1.85;
+  display:flex;flex-direction:column;gap:1px;color:var(--dim);
+}
+.term div{white-space:pre-wrap;word-break:break-word}
+.term .c{color:var(--accent)}
+.term .o{color:var(--ok)}
+.term .w{color:var(--warn)}
+.term .d{color:#4E5C54}
+.term .bar{color:#2A342E;letter-spacing:0}
+.sheet-foot{display:flex;gap:10px;margin-top:14px}
+.sheet-foot .btn{flex:1}
+.done-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0 6px;text-align:center}
+.done-box .ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(79,209,181,.4);background:rgba(79,209,181,.08);color:var(--ok)}
+.done-box.warn .ring{border-color:rgba(255,164,67,.45);background:rgba(255,164,67,.09);color:var(--accent)}
+.done-box b{font-size:15px}
+.done-box span{font-size:11.5px;color:var(--dim);max-width:26em;line-height:1.7}
+
+/* ===== toast ===== */
+#toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  z-index:90;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;
+  background:#141A16;border:1px solid var(--line2);border-radius:10px;
+  padding:9px 14px;font-size:12px;color:var(--text);box-shadow:0 12px 30px rgba(0,0,0,.5);
+  max-width:calc(100vw - 40px);text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#view{animation:rise .26s ease both}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+@media (max-width:380px){
+  .hero h1{font-size:21px}
+  .row-desc{display:none}
+  .stat{padding-left:12px}
+  .duo{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body data-route="home">
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#/home" aria-label="ROOTVAULT 首页">
+      <span class="mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 3.5 7.4 12 11.8l8.5-4.4L12 3Z"/><path d="m3.5 12 8.5 4.4 8.5-4.4"/><path d="m3.5 16.6 8.5 4.4 8.5-4.4"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>ROOTVAULT</b><span>root template index</span></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="#/search" aria-label="搜索模板">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="tape">
+    <i></i><b>INDEX</b><span id="tape-count">18 个模板</span><span class="sep">/</span>
+    <b>SRC</b><span id="tape-src">CONNECTING</span><span class="sep">/</span>
+    <b>BUILD</b><span id="tape-build">v1.0.0</span>
+  </div>
+
+  <main id="view"></main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a class="navi" href="#/home" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      发现
+    </a>
+    <a class="navi" href="#/rank" data-nav="rank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M21 20H3"/></svg>
+      排行榜
+    </a>
+    <a class="navi" href="#/lib" data-nav="lib">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+      应用库
+    </a>
+    <a class="navi" href="#/me" data-nav="me">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 3.7-5.2 7-5.2s5.8 1.6 7 5.2"/></svg>
+      我的
+    </a>
+  </nav>
+</div>
+
+<div class="dock" id="dock"></div>
+<div id="layer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 数据：Root 模板（演示内容） ===== */
+const CATS = [
+  {id:'all',     label:'全部',     c:'#ECE9E0'},
+  {id:'perf',    label:'性能调度', c:'#FF8A4C'},
+  {id:'mtk',     label:'天玑调校', c:'#FF9F1C'},
+  {id:'thermal', label:'温控省电', c:'#E05A4E'},
+  {id:'ui',      label:'系统美化', c:'#C9A6F2'},
+  {id:'audio',   label:'音频',     c:'#4FD1B5'},
+  {id:'net',     label:'网络',     c:'#63A8FF'},
+  {id:'dev',     label:'模块开发', c:'#E3C36B'},
+  {id:'tool',    label:'工具脚本', c:'#9AA79F'}
+];
+const catOf = id => CATS.find(c => c.id === id) || CATS[0];
+
+const DEFAULT_STEPS = [
+  {t:'下载 zip 包，不要解压', d:'模板保留原始目录结构，解压会丢失脚本权限位。'},
+  {t:'打开 Magisk / KernelSU，进入「模块」', d:'确认已获取 root 权限，且模块分区可写。'},
+  {t:'选择「从本地安装」，指向刚下载的 zip', d:'刷入过程中不要锁屏，也不要切换安装器。'},
+  {t:'重启设备', d:'重启后模板自动挂载，可在安装器模块列表里核对版本号。'}
+];
+
+const DB = [{"id":"qingyun","name":"青云调度","en":"QINGYUN SCHEDULER","author":"kiri@xda","cat":"perf","ver":"2.4.0","size":"3.8 KB","dl":128400,"stars":3820,"date":"2026-12-08","risk":"low","req":"Magisk 26+ / KernelSU · Android 13–15","g":"调","c":"#FF8A4C","desc":"骁龙 8 Gen 3 的三档频率曲线预设，一个命令切场景。","about":["把 CPU / GPU 的调度策略拆成「日常、游戏、省电」三套 profile，写进 sysfs 的 scaling 节点，不改内核、不动分区。切换只改运行时参数，因此不需要重启。","游戏档把大核的升频阈值前移，同时给 GPU 留出更长的维持时间；日常档压掉小核的空转，待机唤醒次数会明显下降。所有曲线都按 8 Gen 3 的 DVFS 表标定，其他平台需要自行改表。"],"inc":["三套 profile 配置文件","开机自启脚本（post-fs-data）","一键回滚脚本","频率曲线对照说明"],"comp":[["适用 SoC","骁龙 8 Gen 3 / 8 Gen 2"],["内核","5.15 及以上"],["安装器","Magisk 26+ / KernelSU 1.0+"],["冲突","其他调度类模块、部分内核管理器"]],"riskNote":"低风险。只改写运行时节点，重启即恢复默认；若出现异常，执行回滚脚本或删除模块目录。","steps":[{"t":"刷入模块","d":"下载 zip 后按下面命令安装，或直接在安装器里选择本地 zip。","cmd":"su -c magisk --install-module /sdcard/Download/qingyun-2.4.0.zip"},{"t":"重启并确认挂载","d":"重启后在安装器模块列表看到 QINGYUN 2.4.0 即为生效。"},{"t":"切换场景","d":"三档分别对应 daily / game / saver。","cmd":"su -c qy profile game"},{"t":"需要时回滚","d":"回滚只清掉运行时改动，不删除模块。","cmd":"su -c qy rollback"}],"log":[{"v":"2.4.0","date":"12-08","items":["新增 8 Gen 3 的 GPU 频率曲线","修正省电档在息屏后的唤醒延迟","安装脚本改为校验内核版本后再写入"]},{"v":"2.3.1","date":"11-19","items":["修复切换 profile 后 governor 未刷新的问题"]}],"hot":["调度","8Gen3","省电","游戏"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/qingyun.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"c6ec18c7b96fbf8c88cb1fc305e680a9f5450086e43356ef3812c39f35d2d314","bytes":3862},{"id":"frostfall","name":"霜降温控","en":"FROSTFALL THERMAL","author":"n0thermal","cat":"thermal","ver":"1.9.2","size":"2.6 KB","dl":96200,"stars":2410,"date":"2026-11-29","risk":"high","req":"Magisk 26+ / KernelSU · Android 12–15","g":"温","c":"#E05A4E","desc":"重写 thermal profile，解掉 42℃ 的降频墙，代价是机身更热。","about":["官方 thermal 配置在 42℃ 就开始压大核，游戏十分钟后帧率会掉三成。这个模板把阈值整体后移，并换成按 skin 温度分级的曲线，让性能释放更线性。","需要说明的是：它不会让手机变凉，只是把热量换成功率。夏天长时间游戏建议配合散热背夹，或者改用「省电档」。"],"inc":["thermal-engine 配置替换","按机型分档的三套阈值","温度回读脚本"],"comp":[["适用机型","骁龙 8 系主流机型"],["内核","需支持 thermal HAL 覆盖"],["安装器","Magisk 26+ / KernelSU"],["冲突","厂商温控服务、部分游戏加速器"]],"riskNote":"高风险。解除温控会提高表面温度与电池衰减速度，长期高温可能触发硬件保护。刷入前请确认机型散热能力，并保留原配置备份。","steps":[{"t":"先备份原配置","d":"把 /vendor/etc/thermal-engine.conf 复制到内置存储。","cmd":"su -c cp /vendor/etc/thermal-engine.conf /sdcard/thermal.bak"},{"t":"刷入模块并重启","d":"安装 zip 后重启，温度阈值才会重新加载。"},{"t":"核对当前档位","d":"默认是平衡档，可切到激进档。","cmd":"su -c frost -l"}],"log":[{"v":"1.9.2","date":"11-29","items":["新增 8 Gen 3 的分级曲线","修正高温回落后频率不回升的问题"]},{"v":"1.8.0","date":"10-22","items":["支持 KernelSU 的 vendor 覆盖"]}],"hot":["温控","解温控","游戏"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/frostfall.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"cab22763e6b9224dfaffbbc65edee584f516856c9d0af37bfe490b0aba362368","bytes":2712},{"id":"polar","name":"极夜深色","en":"POLAR UI OVERLAY","author":"atelier9","cat":"ui","ver":"3.0.1","size":"2.6 KB","dl":74300,"stars":1980,"date":"2026-12-02","risk":"mid","req":"Magisk 27+ · Android 14","g":"夜","c":"#C9A6F2","desc":"把系统 UI 的每一层深色重新对齐到同一套灰阶。","about":["厂商的深色模式经常是十几套灰拼起来的：通知栏偏蓝、设置页偏绿、拨号盘干脆不跟随。这个模板用一组 RRO 覆盖层把系统界面的底色、卡片、分割线统一到同一套中性灰。","覆盖层只改颜色资源，不替换布局，因此不会影响功能。升级系统大版本后需要重新刷入适配版本。"],"inc":["SystemUI / Settings / Dialer 三个覆盖层","深色灰阶 token 表","逐应用开关说明"],"comp":[["系统","Android 14（HyperOS / ColorOS 需对应版本）"],["安装器","Magisk 27+"],["冲突","其他主题覆盖层、部分厂商主题商店"]],"riskNote":"中风险。覆盖层与应用版本强相关，系统更新后可能出现控件看不清，卸载覆盖层即可恢复。","steps":[{"t":"确认系统版本","d":"覆盖层按 build 号匹配，版本不符会刷入失败。","cmd":"getprop ro.build.display.id"},{"t":"刷入并重启 SystemUI","d":"不需要整机重启，重启界面即可看到变化。","cmd":"su -c killall com.android.systemui"},{"t":"单独关闭某一层","d":"在安装器的模块列表里禁用对应覆盖层。"}],"log":[{"v":"3.0.1","date":"12-02","items":["补齐 Android 14 QPR2 的新控件","修正通知卡片在低亮度下的对比度"]},{"v":"2.9.4","date":"11-11","items":["新增拨号盘覆盖层"]}],"hot":["深色","主题","RRO","美化"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/polar.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"cadc050209b7c1f97a807a8566346c1feb756f5d54302ab29555e6559ebb5d82","bytes":2655},{"id":"cleartone","name":"澄音音频","en":"CLEARTONE TUNING","author":"mono.audio","cat":"audio","ver":"2.2.0","size":"2.5 KB","dl":58100,"stars":1620,"date":"2026-11-21","risk":"low","req":"Magisk 26+ · 需保留原厂音频 HAL","g":"音","c":"#4FD1B5","desc":"一套克制的调音参数：人声靠前，低频收得住。","about":["不是那种一耳朵轰头的音效包。它只调整 Dolby / DTS 的几组参数：中频抬 1.5dB、低频的 Q 值收紧、空间化强度降到 30%，让耳机下的人声更贴耳。","对外放的效果有限，主要面向有线与蓝牙耳机。不同耳机的听感差异很大，建议先试听再决定是否常驻。"],"inc":["Dolby 参数配置","DTS 参数配置","两套预设：人声 / 均衡","恢复默认脚本"],"comp":[["音频框架","Dolby Atmos / DTS:X"],["系统","Android 12 及以上"],["冲突","其他音效模块、部分音乐 App 的自带音效"]],"riskNote":"低风险。只改音频参数文件，重启或卸载即恢复。音量过大时请注意听力保护。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"2.2.0","date":"11-21","items":["新增「均衡」预设","降低空间化强度，减少人声发虚"]},{"v":"2.1.0","date":"10-30","items":["修正蓝牙耳机下低频过量"]}],"hot":["音效","Dolby","耳机"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/cleartone.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"cda139f9d702bfae9188d01ab6fd717a008dd90358cb701126cad3fb08016299","bytes":2531},{"id":"gale","name":"疾风网络","en":"GALE TCP STACK","author":"pktloss","cat":"net","ver":"1.4.3","size":"2.5 KB","dl":51900,"stars":1340,"date":"2026-12-05","risk":"low","req":"Magisk 26+ / KernelSU · 内核需支持 BBR","g":"风","c":"#63A8FF","desc":"BBR + fq_codel 的拥塞控制模板，弱网下重传明显下降。","about":["把默认的 cubic 换成 BBR，队列规则切到 fq_codel，并调整了 TCP 的初始窗口与重传参数。地铁、电梯这类高丢包场景下，视频起播会更快。","前提是内核编译了 BBR。刷入前会做一次能力检查，不支持时直接退出，不会改动任何参数。"],"inc":["拥塞控制切换脚本","sysctl 参数模板","能力自检脚本","一键恢复"],"comp":[["内核","需启用 tcp_bbr"],["系统","Android 11 及以上"],["冲突","其他网络调优模块、部分 VPN 工具"]],"riskNote":"低风险。参数在重启后失效，可随时恢复系统默认。","steps":[{"t":"检查内核是否支持 BBR","d":"没有输出就说明内核未编译该算法，模板会自动跳过。","cmd":"su -c sysctl net.ipv4.tcp_available_congestion_control"},{"t":"刷入模板","d":"安装 zip 后会自动应用参数。"},{"t":"验证当前算法","d":"确认已切换到 bbr。","cmd":"su -c sysctl net.ipv4.tcp_congestion_control"}],"log":[{"v":"1.4.3","date":"12-05","items":["调整初始窗口，改善小文件传输","增加内核能力自检"]}],"hot":["网络","BBR","弱网"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/gale.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"19fbb8556e94941779774f4babbc40c13697f8efdc7145460496e03eae3312aa","bytes":2543},{"id":"ironwall","name":"铁壁拦截","en":"IRONWALL HOSTS","author":"nullroute","cat":"net","ver":"4.1.0","size":"2.5 KB","dl":88600,"stars":2760,"date":"2026-11-30","risk":"low","req":"Magisk 26+ / KernelSU · 任意 Android 版本","g":"盾","c":"#63A8FF","desc":"合并去重的 hosts 模板，拦广告与统计域名，支持白名单。","about":["把几份公开的 hosts 列表做了合并去重，去掉已经失效的域名，只保留会实际发起请求的统计与广告域。总量压到 4 万条以内，解析开销可以忽略。","自带白名单机制：某些 App 依赖的登录、推送域名如果被误伤，把域名写进白名单后重新应用即可。"],"inc":["合并后的 hosts 文件","白名单配置","增量更新脚本"],"comp":[["系统","Android 8 及以上"],["安装器","Magisk 26+ / KernelSU"],["冲突","其他 hosts 模块、部分 DNS 工具"]],"riskNote":"低风险。个别 App 可能出现图片加载失败或登录异常，加入白名单即可。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"4.1.0","date":"11-30","items":["移除 1.2 万条失效域名","新增白名单合并逻辑"]},{"v":"4.0.2","date":"11-02","items":["修正部分 CDN 域名被误拦"]}],"hot":["广告拦截","hosts","隐私"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/ironwall.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"a38fcc790f1fc8e6cfb185ec5ec6814b03206255f7211243de6ba0b068faef6b","bytes":2575},{"id":"tide","name":"潮汐内存","en":"TIDE LMK PROFILE","author":"swapnil","cat":"perf","ver":"1.2.0","size":"3.6 KB","dl":39400,"stars":980,"date":"2026-11-18","risk":"mid","req":"Magisk / KernelSU · 8GB 内存机型","g":"潮","c":"#FF8A4C","desc":"调整 LMK 与 zram 阈值，8GB 机器后台保活更稳。","about":["默认的 LMK 在内存吃紧时会一次性清掉整组后台，导致切回微信就重载。这个模板降低 lmkd 的杀进程激进度，同时把 zram 的压缩算法换成 zstd，用一点 CPU 换更多可用内存。","只对 8GB 及以下机型有意义；12GB 以上机型收益很小，反而可能增加耗电。"],"inc":["lmkd 参数配置","zram 压缩参数","内存占用观测脚本"],"comp":[["内存","6–8 GB"],["内核","需支持 zstd 压缩"],["冲突","其他内存优化模块"]],"riskNote":"中风险。过度放宽 LMK 可能导致系统卡顿，建议观察两天后再决定是否常驻。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"1.2.0","date":"11-18","items":["zram 切换到 zstd","新增内存压力观测脚本"]}],"hot":["内存","后台","zram"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/tide.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"24690dd37b32875b57e0cd165af3975174eeaf823f6533728f110ceb59af5da2","bytes":3721},{"id":"hush","name":"静默冻结","en":"HUSH FREEZER","author":"quietlab","cat":"thermal","ver":"2.0.4","size":"2.5 KB","dl":47200,"stars":1120,"date":"2026-12-09","risk":"low","req":"Magisk 26+ · Android 12+","g":"默","c":"#E05A4E","desc":"息屏后冻结后台，待机功耗压到 0.3%/h。","about":["息屏 30 秒后，把不在白名单里的第三方应用切到 frozen 状态，亮屏再解冻。和「强行停止」不同，冻结保留进程状态，切回来不用重新加载。","即时通讯类应用需要加入白名单，否则会收不到推送。模板默认已包含主流 IM 的包名。"],"inc":["冻结守护脚本","默认白名单（含主流 IM）","冻结日志查看命令"],"comp":[["系统","Android 12 及以上"],["安装器","Magisk 26+"],["冲突","其他冻结类工具、部分省电模式"]],"riskNote":"低风险。未加入白名单的应用可能延迟收到通知。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"2.0.4","date":"12-09","items":["修复解锁后部分应用未解冻","白名单支持通配符"]}],"hot":["省电","待机","冻结"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/hush.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"912de20a6383f5c425a0d9f57d7c9de90637f55650d34c5279ed2ca4af22b5e5","bytes":2549},{"id":"canoe","name":"轻舟 GPU","en":"CANOE GPU TUNING","author":"gpu.wrangler","cat":"perf","ver":"1.1.0","size":"3.6 KB","dl":28800,"stars":760,"date":"2026-12-06","risk":"mid","req":"Magisk / KernelSU · Adreno 7xx","g":"舟","c":"#FF8A4C","desc":"Adreno 驱动调参模板，稳帧优先于峰值。","about":["思路和常见的「超频」相反：把 GPU 的最高频点压下来一档，换来更长的维持时间。实测在原神这类持续负载下，二十分钟后的平均帧反而更高。","需要内核暴露 kgsl 的频率节点，部分厂商内核做了锁定，模板会提示不支持。"],"inc":["kgsl 频率表覆盖","温控联动脚本","帧率观测命令"],"comp":[["GPU","Adreno 730 / 740 / 750"],["内核","需开放 kgsl 节点"],["冲突","GPU 超频模块、游戏加速器"]],"riskNote":"中风险。修改 GPU 频率表可能引起花屏或驱动崩溃，出现异常请立即卸载并重启。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"1.1.0","date":"12-06","items":["新增 Adreno 750 频率表","修正降压档位"]}],"hot":["GPU","稳帧","游戏"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/canoe.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"f32a939af97fb9ea818b05f28cb410a4eda282c417aba0b776e4560dae5da97c","bytes":3671},{"id":"pulse","name":"脉动触控","en":"PULSE TOUCH","author":"tickrate","cat":"perf","ver":"0.9.5","size":"3.6 KB","dl":21300,"stars":610,"date":"2026-11-12","risk":"mid","req":"需内核支持 · Magisk / KernelSU","g":"脉","c":"#FF8A4C","desc":"把触控采样提到 240Hz，滑动更跟手。","about":["通过改写触控 IC 的报告率参数，把默认的 120Hz 提到 240Hz。实际体验在快速滑动和射击类游戏里最明显。","高采样率会增加触控 IC 的功耗，部分机型在高刷+高采样同开时会更容易发热。模板提供按场景切换。"],"inc":["触控采样配置","场景切换脚本","恢复默认参数"],"comp":[["触控 IC","需支持 240Hz 上报"],["内核","需开放相应节点"],["冲突","其他触控优化模块"]],"riskNote":"中风险。参数不匹配可能导致触控漂移，卸载后重启即可恢复。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"0.9.5","date":"11-12","items":["新增按场景切换","修正部分机型上报抖动"]}],"hot":["触控","采样率","跟手"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/pulse.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"f41a0c716eb177cefc80e9f890ebdb8549d0df6318f78f14a0dd1f5c9fc07fe6","bytes":3636},{"id":"inkfont","name":"墨迹字体","en":"INKFONT PACK","author":"letterpress","cat":"ui","ver":"2.6.2","size":"2.6 KB","dl":63700,"stars":1540,"date":"2026-11-25","risk":"low","req":"Magisk 26+ · Android 12+","g":"墨","c":"#C9A6F2","desc":"全局字体替换模板，含字重校准与行高修正。","about":["直接换字体最容易出的问题是字重断层和行高溢出——标题过粗、正文挤在一起。这个模板除了字体文件，还带了一份 font_cfg 覆盖，把常用字重映射到实际存在的实例。","目前附带三套字体：思源宋体、思源黑体、等宽阅读体。每套都有中文与拉丁的配对方案。"],"inc":["三套字体文件","字重映射配置","行高修正配置","恢复默认字体脚本"],"comp":[["系统","Android 12 及以上"],["安装器","Magisk 26+"],["冲突","其他字体模块、主题商店字体"]],"riskNote":"低风险。字体缺失会导致部分界面回退系统字体，不影响功能。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"2.6.2","date":"11-25","items":["修正锁屏时钟的字体溢出","新增等宽阅读体"]},{"v":"2.5.0","date":"11-03","items":["字重映射改为按语言区分"]}],"hot":["字体","思源","排版"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/inkfont.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"934aab30807479ef6b58b0cd5d5ef9e28a0a8f47f569300eaa145b918e78163f","bytes":2639},{"id":"olddream","name":"旧梦开机动画","en":"OLDDREAM BOOT","author":"frame24","cat":"ui","ver":"1.0.0","size":"2.5 KB","dl":18900,"stars":430,"date":"2026-10-30","risk":"low","req":"Magisk 26+ · 1080P 竖屏","g":"梦","c":"#C9A6F2","desc":"开机动画与关机动画包，1080P 竖屏适配。","about":["一段 8 秒的循环动画，压到 24MB，帧率 30fps。分辨率按 1080×2400 裁切，其他比例会自动居中留黑。","只替换 /system/media 下的 bootanimation.zip，不改动开机流程，也不会影响开机速度。"],"inc":["bootanimation.zip","关机动画包","分辨率适配说明"],"comp":[["屏幕","1080P 竖屏最佳"],["系统","Android 10 及以上"],["冲突","其他开机动画模块"]],"riskNote":"低风险。动画文件损坏会导致开机黑屏但系统仍能启动，删除模块即可恢复。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"1.0.0","date":"10-30","items":["首个版本，含开关机两套动画"]}],"hot":["开机动画","美化"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/olddream.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"3f07c52c257b0f6e17e785ed54dfda745acedc0fa02e58bc8197f13c5cfa49dc","bytes":2584},{"id":"echo","name":"回声振动","en":"ECHO HAPTICS","author":"haptic.lab","cat":"ui","ver":"1.3.0","size":"2.5 KB","dl":15600,"stars":380,"date":"2026-11-08","risk":"low","req":"Magisk / KernelSU · Android 13+","g":"声","c":"#C9A6F2","desc":"振动强度曲线模板，通知、键盘、返回手势分别调。","about":["系统只给了一个总强度滑杆，但这个模板把场景拆开：通知短振更干脆、键盘回弹更轻、返回手势给一段短促的确认。","参数写进 frameworks 的 haptic 配置，不改硬件驱动。"],"inc":["分场景振动配置","强度预设两套","恢复默认脚本"],"comp":[["马达","线性马达效果最佳"],["系统","Android 13 及以上"],["冲突","其他振动模块"]],"riskNote":"低风险。参数异常只会导致振感变弱或变强。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构，解压会丢失脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认已获取 root 权限，且模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏，也不要切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表里核对版本号。"}],"log":[{"v":"1.3.0","date":"11-08","items":["新增返回手势场景","修正键盘振动过长"]}],"hot":["振动","触感","线性马达"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/echo.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"96f36b16c9b68fc4bc88219676860d958909bc02356f0c533a307afd2fff997f","bytes":2540},{"id":"pioneer","name":"拓荒备份","en":"PIONEER BACKUP","author":"bootkit","cat":"tool","ver":"2.1.0","size":"2.4 KB","dl":71200,"stars":2080,"date":"2026-12-10","risk":"low","req":"Magisk 26+ / KernelSU · 全机型","g":"拓","c":"#9AA79F","desc":"刷机前先留退路：一键备份 boot / dtbo / persist。","about":["刷任何模块之前，先把这个装上。它提供三条命令：备份关键分区、列出备份、按备份回滚。备份文件写到 /sdcard/RVBackup，按时间戳分目录。","persist 分区包含传感器的校准数据，很多人刷机翻车就是因为把它覆盖了。这个脚本默认只读备份，不会写入。"],"inc":["分区备份脚本","备份索引与校验","回滚脚本","分区对照表"],"comp":[["机型","全机型（A/B 与 A-only 均支持）"],["权限","需 root"],["依赖","无"]],"riskNote":"低风险。脚本只读取分区并写入内置存储，不会修改系统分区。","steps":[{"t":"备份关键分区","d":"一次备份 boot、dtbo、persist 三个分区，并生成 sha256 校验。","cmd":"su -c pioneer backup boot dtbo persist"},{"t":"查看已有备份","d":"按时间倒序列出，含大小与校验状态。","cmd":"su -c pioneer list"},{"t":"需要时回滚","d":"把指定备份写回对应分区，写完自动重启。","cmd":"su -c pioneer restore boot 20261210-2142"}],"log":[{"v":"2.1.0","date":"12-10","items":["新增 sha256 校验","支持 A/B 机型的 slot 选择"]},{"v":"2.0.0","date":"11-06","items":["重写回滚流程，写入前二次确认"]}],"hot":["备份","救砖","分区"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/pioneer.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"c980b39a279e14ceb256eb9d7fe4c01d785c8156e110e3d383693fb196f76350","bytes":2478},{"id":"forge","name":"铸炉 Zygisk 骨架","en":"FORGE ZYGISK","author":"zyg.dev","cat":"dev","ver":"1.5.0","size":"2.5 KB","dl":12400,"stars":890,"date":"2026-12-01","risk":"low","req":"Android Studio / NDK · Magisk 26+","g":"炉","c":"#E3C36B","desc":"可直接编译的 Zygisk 模块骨架，含 hook 示例与日志封装。","about":["给模块作者的起点：CMake 工程已经配好，入口、模块声明、日志封装、hook 示例都在，clone 下来改包名就能编。","示例 hook 选了一个无副作用的系统方法，方便验证链路是否打通。日志统一走 zygisk 的 plog，不会污染 logcat。"],"inc":["完整 CMake 工程","Zygisk 入口与模块声明","hook 示例（含卸载）","日志封装"],"comp":[["工具链","NDK r26+"],["安装器","Magisk 26+"],["语言","C++17"]],"riskNote":"低风险。开发模板，不改变系统行为；示例 hook 仅作用于测试进程。","steps":[{"t":"编译","d":"首次编译需要配置 NDK 路径。","cmd":"./gradlew :module:assembleRelease"},{"t":"推送并启用","d":"把产物推到设备后重启。","cmd":"adb push module.zip /sdcard/Download/ && adb shell su -c \"magisk --install-module /sdcard/Download/module.zip\""},{"t":"看日志","d":"确认 zygisk 已加载模块。","cmd":"adb logcat -s ForgeZygisk"}],"log":[{"v":"1.5.0","date":"12-01","items":["升级到 NDK r26","新增 hook 卸载示例"]}],"hot":["Zygisk","开发","C++","模板"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/forge.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"f32f13fcd8276a397e823604ecad69b455dd952097aee159ebedb48f67a1fb5c","bytes":2548},{"id":"minimal","name":"最小模块模板","en":"MINIMAL MAGISK MODULE","author":"magisk.community","cat":"dev","ver":"3.2.0","size":"2.5 KB","dl":26800,"stars":1460,"date":"2026-12-07","risk":"low","req":"任意文本编辑器 · Magisk 24+","g":"模","c":"#E3C36B","desc":"Magisk 模块的最小可运行骨架，四个文件起步。","about":["如果你只想改一个 prop、换一个文件，不需要 Zygisk 那一套。这个模板只有 module.prop、customize.sh、post-fs-data.sh 和一个 service.sh，读五分钟就能改。","customize.sh 里带了一段最小化的兼容性检查，会拦住不支持的架构和过低的 Magisk 版本。"],"inc":["module.prop 模板","customize.sh（含校验）","post-fs-data / service 脚本","打包脚本"],"comp":[["安装器","Magisk 24+ / KernelSU"],["依赖","无"],["体积","26 KB"]],"riskNote":"低风险。骨架本身不改系统，风险取决于你往里写了什么。","steps":[{"t":"改 module.prop","d":"id 一旦发布就不要改，否则会被识别成新模块。"},{"t":"写安装逻辑","d":"把所有写入放在 $MODPATH 下，不要直接改 /system。"},{"t":"打包","d":"保持 zip 根目录结构，不要多包一层文件夹。","cmd":"zip -r minimal.zip . -x \"*.git*\""}],"log":[{"v":"3.2.0","date":"12-07","items":["兼容 KernelSU 的安装路径","加入架构检查"]}],"hot":["Magisk","模块","模板","入门"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/minimal.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"d52b99cd4bbb642bd66dc50d003de44808191e89c39d46a9e45a065906bf3f66","bytes":2540},{"id":"ksukit","name":"KernelSU 模块套件","en":"KSU MODULE KIT","author":"kernelsu.cn","cat":"dev","ver":"1.2.1","size":"2.4 KB","dl":9800,"stars":520,"date":"2026-11-27","risk":"low","req":"KernelSU 1.0+ · Android 12+","g":"核","c":"#E3C36B","desc":"KernelSU 专用骨架，带 WebUI 配置页与版本校验。","about":["KernelSU 的模块接口和 Magisk 有细微差别，尤其是 WebUI 与内核版本校验。这个套件把这些差异都封装好了，附一个可用的配置页。","WebUI 用原生 HTML 写，不依赖任何前端框架，改两行就能接自己的参数。"],"inc":["KSU 模块骨架","WebUI 配置页","内核版本校验脚本","action.sh 示例"],"comp":[["安装器","KernelSU 1.0+"],["系统","Android 12 及以上"],["依赖","busybox（内置）"]],"riskNote":"低风险。开发模板，默认不修改系统行为。","steps":[{"t":"确认 KernelSU 版本","d":"低于 1.0 不支持 WebUI 接口。","cmd":"su -c ksud -V"},{"t":"刷入并打开 WebUI","d":"在 KernelSU 管理器里点击模块即可打开配置页。"}],"log":[{"v":"1.2.1","date":"11-27","items":["WebUI 支持参数持久化","修正内核版本比较逻辑"]}],"hot":["KernelSU","WebUI","开发"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/ksukit.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"501fb45faa086d339ed1f09ae41d8a9307e42019997d9cfd1df17dcc899b32cb","bytes":2489},{"id":"tortoise","name":"龟壳防砖","en":"TORTOISE GUARD","author":"safeboot","cat":"tool","ver":"1.0.3","size":"2.4 KB","dl":34600,"stars":830,"date":"2026-11-15","risk":"mid","req":"Magisk 26+ · 需可用 fastboot","g":"龟","c":"#9AA79F","desc":"刷入前的分区校验与自动回滚模板，给操作包一层保险。","about":["在刷入前比对目标分区的哈希与机型信息，不匹配就中止；刷入失败时自动从备份恢复上一次可用状态。","它不是万能的：如果 bootloader 被锁或者分区表被改，仍然需要线刷。"],"inc":["分区校验脚本","失败自动回滚","机型白名单","操作日志"],"comp":[["机型","需提供机型白名单"],["依赖","fastboot / adb"],["冲突","其他自动刷写工具"]],"riskNote":"中风险。自动回滚依赖备份完整性，首次使用请先手动备份一次。","steps":[{"t":"首次初始化","d":"建立基线快照，后续校验都以它为参照。","cmd":"su -c tortoise init"},{"t":"带保护刷入","d":"校验通过才会继续，失败自动回滚。","cmd":"su -c tortoise flash /sdcard/Download/module.zip"}],"log":[{"v":"1.0.3","date":"11-15","items":["新增机型白名单校验","回滚日志写入独立分区"]}],"hot":["防砖","回滚","校验"],"framework":"magisk","platforms":["Android 12–16","通用","Magisk"],"asset":"templates/tortoise.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"85af71c498bc4ff52e4fdab417795e16efdf14465efb4c288488bc1996627e6b","bytes":2469},{"id":"titan","name":"巨兽调校","en":"TITAN TUNER","author":"titan@xda","cat":"perf","ver":"1.8.2","size":"3.6 KB","dl":96400,"stars":2810,"date":"2026-12-11","risk":"low","req":"Magisk 26+ · Android 13–16","g":"巨","c":"#FF8A4C","desc":"把大核绑定到高频档，重载场景帧率更稳，代价是待机功耗上升。","about":["重写 sched_util 的升频阈值，把大核的响应延迟从 12ms 压到 6ms 左右；重载时不再频繁掉到中核。","适合长时间跑游戏或编译，不建议主力机全天开启；脚本带一个开关文件，改一行就能退回默认曲线。"],"inc":["三档阈值配置","一键开关脚本","恢复默认参数","功耗对照说明"],"comp":[["SoC","骁龙 8 Gen 2 / 3"],["系统","Android 13+"],["冲突","其他调度类模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.8.2","date":"12-11","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["高负载","升频","游戏"],"platforms":["Android 13–16","arm64","Magisk / KSU"],"framework":"magisk","files":[],"asset":"templates/titan.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"833b602c386ee6e59e381a9ca0088addb2bd8aca4da15ed99979324a09c01d4b","bytes":3687},{"id":"scx","name":"调度切换器","en":"SCX SWITCHER","author":"scx@github","cat":"perf","ver":"3.1.0","size":"3.6 KB","dl":241000,"stars":6120,"date":"2026-12-12","risk":"mid","req":"KernelSU 1.0+ · 内核需含 sched_ext","g":"调","c":"#FF8A4C","desc":"在 sched_ext 内核上热切换调度器，不用重编译内核。","about":["把 sched_ext 的 BPF 调度器编译产物放进模块目录，开机由 service.sh 逐个尝试加载，失败的自动跳过。","提供 scx_lavd、scx_rusty、scx_bpfland 三个预设，切换只写 sysfs，不重启。内核不支持时会明确报错，不会把系统搞挂。"],"inc":["三个调度器二进制","切换脚本","开机自启","失败回滚"],"comp":[["内核","sched_ext 支持"],["系统","Android 14+"],["风险","内核不匹配会无法开机"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"3.1.0","date":"12-12","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["sched_ext","低延迟","进阶"],"platforms":["Android 14–16","arm64","KernelSU"],"framework":"ksu","files":[],"asset":"templates/scx.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"27c03b6e86ee6eced0689b8dcdaca27342a97329d8743fac3d9a69a7177231a0","bytes":3697},{"id":"gfxlock","name":"GPU 频率锁","en":"GPU FREQ LOCK","author":"render@xda","cat":"perf","ver":"2.0.5","size":"3.6 KB","dl":58200,"stars":1730,"date":"2026-12-09","risk":"mid","req":"Magisk 26+ · Adreno 7xx","g":"显","c":"#FF8A4C","desc":"把 GPU 最低频率钉在高档，消除掉帧时的频率抖动。","about":["游戏里最常见的卡顿不是性能不够，而是 GPU 掉频后重新爬升的空窗；本模板把 min_pwrlevel 提到中高档。","附带温度保护：超过 48℃ 自动放宽限制，避免长时间高温。数值按机型写在配置文件里，可自行改。"],"inc":["频率配置文件","温度保护脚本","按机型覆盖示例","恢复脚本"],"comp":[["GPU","Adreno 730 / 750"],["系统","Android 13+"],["注意","会增加发热"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.0.5","date":"12-09","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["GPU","稳帧","发热"],"platforms":["Android 13–16","arm64","Magisk / KSU"],"framework":"magisk","files":[],"asset":"templates/gfxlock.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"373efa248376a03e607a1252f62f4760e878144cd4c22cabfb52bc7b91ba8d6f","bytes":3642},{"id":"boostctl","name":"竞速模式","en":"BOOST CONTROL","author":"boost@xda","cat":"perf","ver":"1.4.1","size":"3.5 KB","dl":41700,"stars":990,"date":"2026-11-28","risk":"low","req":"Magisk 26+ · Android 12–16","g":"竞","c":"#FF8A4C","desc":"一个快捷开关，把 CPU、IO、动画一起切到性能档。","about":["把三件事打包成一次切换：CPU governor 切 performance、IO 调度切 none、动画缩放归零。","退出游戏后执行 boost off 即可全部还原，不会残留设置；状态写在 /data 下，重启后保持。"],"inc":["开关脚本","状态持久化","还原逻辑","快捷方式说明"],"comp":[["系统","Android 12+"],["冲突","其他性能类模块"],["注意","耗电上升"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.4.1","date":"11-28","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["一键","性能","游戏"],"platforms":["Android 12–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/boostctl.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"26d2c745c4f905d0926150b6548bad35911db8da530a9a97a78ade40274a2beb","bytes":3631},{"id":"underclock","name":"降压省电","en":"UNDERVOLT LITE","author":"uv@xda","cat":"perf","ver":"1.1.3","size":"3.5 KB","dl":33800,"stars":760,"date":"2026-11-20","risk":"mid","req":"Magisk 26+ · 骁龙 8 Gen 1+","g":"压","c":"#FF8A4C","desc":"小幅降压换取续航，稳定性优先于极限数值。","about":["只动 CPU 的 voltage 表最低两档，降压 25mV 起步，逐档验证；任何一档不稳就停在那一步。","附带压力测试脚本，跑 10 分钟无重启才算通过。保守策略，续航提升约 4–7%。"],"inc":["分档电压表","稳定性测试脚本","回滚脚本","验证记录模板"],"comp":[["SoC","骁龙 8 Gen 1+"],["风险","降压过度会随机重启"],["建议","先备份"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.1.3","date":"11-20","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["续航","降压","保守"],"platforms":["Android 13–16","arm64","Magisk / KSU"],"framework":"magisk","files":[],"asset":"templates/underclock.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"9d77f041a32bfd5530e241766e37f23576956a99428989f838c901e7c2b3cfe0","bytes":3627},{"id":"icebox","name":"冰封温控","en":"ICEBOX THERMAL","author":"ice@xda","cat":"thermal","ver":"2.6.0","size":"2.5 KB","dl":173000,"stars":4520,"date":"2026-12-10","risk":"low","req":"Magisk 26+ · Android 13–16","g":"冰","c":"#E05A4E","desc":"把温控阈值整体上移 3℃，让高性能多撑一会儿。","about":["修改 thermal-engine 的 trip 点，把降频触发温度从 42℃ 提到 45℃，同时保留极限保护那一档不动。","附带日志：每次触发降频会记录当时频率与温度，方便你判断是不是真需要这个模块。"],"inc":["温控阈值配置","触发日志","分机型预设","恢复原厂"],"comp":[["系统","Android 13+"],["注意","高温环境慎用"],["冲突","其他温控模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.6.0","date":"12-10","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["温控","性能","日志"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/icebox.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"60f4227156ab1f498d6f0bb8ff31e55a15f513c2b4a5204b76f27681454e4942","bytes":2549},{"id":"fanctl","name":"主动散热","en":"FAN CONTROL","author":"fan@xda","cat":"thermal","ver":"1.0.9","size":"2.4 KB","dl":21400,"stars":540,"date":"2026-11-30","risk":"mid","req":"Magisk 26+ · 需外置散热背夹","g":"风","c":"#E05A4E","desc":"检测到温度超过阈值时自动提示开启散热背夹。","about":["读取电池与 SoC 温度，超过 44℃ 发一条本地通知；配合支持蓝牙控制的背夹还能自动开机。","阈值、通知频率、冷却判定都在配置里，默认不打扰。"],"inc":["温度采样脚本","阈值配置","通知逻辑","蓝牙控制示例"],"comp":[["硬件","外置散热背夹"],["系统","Android 13+"],["注意","仅提示，不强制"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.0.9","date":"11-30","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["散热","通知","外设"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/fanctl.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"9fb685fa9716309ee7588a2e4ad7d80e8586897702874f35f7d420f2845918d3","bytes":2498},{"id":"coolcharge","name":"充电降温","en":"COOL CHARGE","author":"charge@xda","cat":"thermal","ver":"1.3.0","size":"2.5 KB","dl":48600,"stars":1120,"date":"2026-12-02","risk":"low","req":"Magisk 26+ · Android 12–16","g":"充","c":"#E05A4E","desc":"边充边玩时限制充电电流，减少发热与电池损耗。","about":["屏幕亮着且温度高于 40℃ 时，把输入电流限制到 1.5A；息屏后恢复满速。","电池健康度在设置里可查，长期开启对循环寿命有好处，代价是充电时间变长。"],"inc":["电流限制脚本","温度判定","息屏恢复","电池健康查询"],"comp":[["系统","Android 12+"],["注意","充电变慢"],["冲突","其他充电模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.3.0","date":"12-02","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["充电","电池","发热"],"platforms":["Android 12–16","arm64","Magisk / KSU"],"framework":"magisk","files":[],"asset":"templates/coolcharge.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"c17ecacf8e3a633298ab61aa5e7122962dfa23028344441e293d92ec0ac06d73","bytes":2521},{"id":"nightcool","name":"夜间降温","en":"NIGHT COOL","author":"night@xda","cat":"thermal","ver":"1.0.4","size":"2.4 KB","dl":15900,"stars":380,"date":"2026-11-25","risk":"low","req":"Magisk 26+ · Android 13+","g":"夜","c":"#E05A4E","desc":"充电到 80% 自动停，夜间不发热也不伤电池。","about":["23:00–07:00 之间充电到 80% 切断输入，起床前半小时补到满电。","时间窗可改；如果你习惯整夜充满，把阈值改成 100 即可。"],"inc":["充电阈值脚本","时间窗配置","补电逻辑","日志"],"comp":[["系统","Android 13+"],["注意","需要息屏"],["冲突","其他充电模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.0.4","date":"11-25","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["夜间","电池","80%"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/nightcool.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"a57f139064877303d5182ca0cb1d64c71a79bed8447f10d26e5b364a74afee25","bytes":2476},{"id":"bootanim","name":"开机动画","en":"BOOT ANIMATION","author":"theme@xda","cat":"ui","ver":"1.2.0","size":"2.4 KB","dl":63200,"stars":1980,"date":"2026-12-06","risk":"low","req":"Magisk 26+ · Android 12–16","g":"开","c":"#C9A6F2","desc":"替换开机动画，一套 12 秒的极简线条。","about":["把 bootanimation.zip 放到 system/media，分辨率按 1080×2400 裁切，其他分辨率会拉伸。","附带动画源文件，可以自己改帧；卸载即恢复原厂动画。"],"inc":["bootanimation.zip","动画源文件","分辨率说明","恢复脚本"],"comp":[["系统","Android 12+"],["注意","分辨率不匹配会变形"],["冲突","其他开机动画"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.2.0","date":"12-06","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["开机动画","极简","可改"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/bootanim.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"1550184c4d9c6e89f5958cab7f7f47caa2bb773e4673835ff9b0db7faa5ffe2d","bytes":2489},{"id":"iconpack","name":"图标包引擎","en":"ICON ENGINE","author":"icon@xda","cat":"ui","ver":"3.0.1","size":"2.5 KB","dl":88900,"stars":2610,"date":"2026-12-08","risk":"low","req":"Magisk 26+ · 需支持图标覆盖的启动器","g":"图","c":"#C9A6F2","desc":"系统级替换图标，不依赖启动器主题。","about":["通过 overlay 把常用 app 的图标替换成统一线性风格，覆盖 120 个包名。","新装应用不在列表里就会保持原样，不会出现空白图标；想加图标改一行包名映射即可。"],"inc":["overlay apk","包名映射表","120 个图标","卸载恢复"],"comp":[["启动器","Nova / Lawnchair"],["系统","Android 12+"],["注意","重启生效"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"3.0.1","date":"12-08","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["图标","overlay","线性"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/iconpack.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"aecb38c7fd2c2e9f52c4c2946bc51621db40b4ee03de5932e33434fb8452874c","bytes":2531},{"id":"statusbar","name":"状态栏定制","en":"STATUS BAR LAB","author":"sb@xda","cat":"ui","ver":"2.2.4","size":"2.5 KB","dl":74500,"stars":2230,"date":"2026-12-05","risk":"low","req":"Magisk 26+ · Android 13–16","g":"状","c":"#C9A6F2","desc":"隐藏图标、改间距、把时钟挪到左边。","about":["通过 overlay 改 SystemUI 的 dimens 与 bool 资源，不改 smali，升级系统后一般不会崩。","提供 6 套预设：极简、居中时钟、隐藏蓝牙、隐藏 VoLTE 等，切换即重启 SystemUI。"],"inc":["6 套 overlay 预设","一键切换脚本","重启 SystemUI","恢复原厂"],"comp":[["系统","Android 13+"],["注意","系统升级后需重刷"],["冲突","其他 SystemUI 模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.2.4","date":"12-05","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["状态栏","overlay","极简"],"platforms":["Android 13–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/statusbar.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"d818e1bb0c7ba7b6a60142429598844a9e16390d9e4f00aa3a342ed95d5f84a9","bytes":2534},{"id":"fontswap","name":"字体替换","en":"FONT SWAP","author":"font@xda","cat":"ui","ver":"1.6.2","size":"2.4 KB","dl":51200,"stars":1440,"date":"2026-11-29","risk":"low","req":"Magisk 26+ · Android 12–16","g":"字","c":"#C9A6F2","desc":"把系统字体换成思源黑体，附带可变字重。","about":["替换 /system/fonts 下的 Roboto 与 Noto 系列，保留 fallback 链，emoji 不受影响。","附带三套字重与一套等宽字体，可只替换正文不动标题。"],"inc":["思源黑体三档","等宽字体","字体映射表","恢复原厂字体"],"comp":[["系统","Android 12+"],["注意","部分应用会回退"],["冲突","其他字体模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.6.2","date":"11-29","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["字体","思源","等宽"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/fontswap.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"6c01ac4a7211071d7b3482d96f1ed15aea869bdb1c81084da21404fa45214b8c","bytes":2474},{"id":"haptic","name":"触感增强","en":"HAPTIC TUNE","author":"haptic@xda","cat":"ui","ver":"1.1.0","size":"2.4 KB","dl":26700,"stars":720,"date":"2026-11-22","risk":"mid","req":"Magisk 26+ · 线性马达机型","g":"触","c":"#C9A6F2","desc":"把键盘与返回手势的振动调得更干脆。","about":["调整振动强度曲线与持续时间，削弱长振的拖尾，短振更利落。","分三档强度，配置文件可逐项改；不同马达型号效果差异较大。"],"inc":["振动曲线配置","三档强度","分场景参数","恢复脚本"],"comp":[["硬件","X 轴线性马达"],["系统","Android 13+"],["注意","机型差异大"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.1.0","date":"11-22","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["振动","手感","线性马达"],"platforms":["Android 13–16","arm64","Magisk / KSU"],"framework":"magisk","files":[],"asset":"templates/haptic.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"2b681faa7250eef97c2ac65b515ba31bd07df7aa6f8793201977bbadb9bee88a","bytes":2486},{"id":"gesture","name":"手势导航","en":"GESTURE PLUS","author":"gesture@xda","cat":"ui","ver":"1.3.1","size":"2.4 KB","dl":39400,"stars":1010,"date":"2026-12-01","risk":"low","req":"Magisk 26+ · Android 13–16","g":"势","c":"#C9A6F2","desc":"加宽返回手势热区，边缘更跟手。","about":["把左右边缘的返回热区从 12dp 加到 20dp，同时降低误触阈值，横屏游戏里可以临时关闭。","配置写在 data 下，改完重启 SystemUI 即生效。"],"inc":["热区配置","横屏例外","重启脚本","恢复默认"],"comp":[["系统","Android 13+"],["注意","可能与侧边栏冲突"],["冲突","其他手势模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.3.1","date":"12-01","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["手势","热区","跟手"],"platforms":["Android 13–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/gesture.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"96bc408acbde150437209b0baa2b3a73714a6ab429c21aa0f10726f7602827cb","bytes":2480},{"id":"viper","name":"ViPER 音频","en":"VIPER4ANDROID","author":"viper@xda","cat":"audio","ver":"2.7.1","size":"2.4 KB","dl":156000,"stars":3980,"date":"2026-12-07","risk":"mid","req":"Magisk 26+ · 需关闭系统音效","g":"音","c":"#4FD1B5","desc":"老牌音频引擎，均衡器、环绕、动态范围都能调。","about":["把 ViPER 的驱动以模块方式挂载，绕开系统音效链；配合兼容模式可让部分流媒体应用也生效。","预设里带了三套：人声、低音、现场。第一次用建议先只开均衡器，避免叠加过多效果。"],"inc":["ViPER 驱动","三套预设","兼容模式开关","卸载清理"],"comp":[["系统","Android 12+"],["冲突","杜比 / 其他音效"],["注意","部分应用不生效"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.7.1","date":"12-07","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["音效","均衡器","低音"],"platforms":["Android 12–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/viper.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"611828b02018593254f644eadc219f3b2248ed25120cb12d599dccb32f9ead63","bytes":2439},{"id":"dolby","name":"杜比全景声","en":"DOLBY ATMOS","author":"dolby@xda","cat":"audio","ver":"1.9.0","size":"2.4 KB","dl":98200,"stars":2740,"date":"2026-12-03","risk":"mid","req":"Magisk 26+ · 需支持 Dolby 的机型","g":"杜","c":"#4FD1B5","desc":"移植版杜比，电影与游戏的空间感明显。","about":["把 Dolby 的 effect 与 daemon 一起挂载，开机后自动注册音效；不支持的机型会在启动时跳过。","提供电影、音乐、游戏、语音四个 profile，可随应用自动切换。"],"inc":["Dolby 效果链","四个 profile","自动切换","兼容性检测"],"comp":[["机型","需原厂支持 Dolby"],["系统","Android 13+"],["冲突","ViPER 同时开"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.9.0","date":"12-03","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["杜比","空间音频","影音"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/dolby.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"63dfe1f59b737fa70ccab89a20b869c557a441fc2a2a19cd192f287eda37922c","bytes":2411},{"id":"volstep","name":"音量阶梯","en":"VOLUME STEPS","author":"vol@xda","cat":"audio","ver":"1.2.2","size":"2.3 KB","dl":37600,"stars":880,"date":"2026-11-27","risk":"low","req":"Magisk 26+ · Android 12–16","g":"量","c":"#4FD1B5","desc":"把 15 级音量拆成 30 级，微调更细。","about":["修改 audio_policy 的 volume curve，媒体音量从 15 级扩到 30 级，通话音量保持原样。","音量键长按仍然连续调节，不会变得难按。"],"inc":["音量曲线配置","分级映射","恢复原厂","兼容说明"],"comp":[["系统","Android 12+"],["注意","部分应用读缓存"],["冲突","其他音量模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.2.2","date":"11-27","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["音量","细调","30 级"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/volstep.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"5e3df3fbe6da23f5fc7277470318a2ed5b55eb7ce39223852a6530762b26e813","bytes":2348},{"id":"micboost","name":"录音增益","en":"MIC BOOST","author":"mic@xda","cat":"audio","ver":"1.0.6","size":"2.3 KB","dl":18300,"stars":420,"date":"2026-11-18","risk":"mid","req":"Magisk 26+ · Android 13+","g":"麦","c":"#4FD1B5","desc":"提高录音与通话的输入增益，嘈杂环境更清楚。","about":["把 capture 通路的增益提高 6dB，同时加一级噪声门，避免底噪被一起放大。","游戏语音、会议录音都有效；外接麦克风时建议关掉。"],"inc":["增益配置","噪声门","外接例外","恢复脚本"],"comp":[["系统","Android 13+"],["注意","可能破音"],["冲突","其他录音模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.0.6","date":"11-18","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["录音","通话","增益"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/micboost.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"0d0324b0bb7d1e543351123b76da4fd26065996fe407094e4d95f945f7c52656","bytes":2384},{"id":"dns","name":"私有 DNS","en":"DNS SWITCH","author":"dns@xda","cat":"net","ver":"2.1.0","size":"2.4 KB","dl":112000,"stars":3010,"date":"2026-12-04","risk":"low","req":"Magisk 26+ · Android 12–16","g":"D","c":"#63A8FF","desc":"一键切换 DoT / DoH 服务商，带延迟测速。","about":["预置 Cloudflare、Google、Quad9、阿里、腾讯五家，测速后选最快的一家写入系统设置。","切换只改 Private DNS 主机名，不改 VPN，不影响其他应用；失败自动回退自动模式。"],"inc":["五家 DNS 预设","测速脚本","自动回退","手动指定"],"comp":[["系统","Android 12+"],["注意","部分网络拦截 DoT"],["冲突","VPN 类应用"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.1.0","date":"12-04","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["DNS","测速","隐私"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/dns.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"d17a95729eb806c098b5aabcbcdf1628677c7fe36b7b3172fc1f6b7831be398d","bytes":2437},{"id":"bbr","name":"TCP 加速","en":"BBR3 TCP","author":"tcp@xda","cat":"net","ver":"1.5.0","size":"2.4 KB","dl":67400,"stars":1890,"date":"2026-11-26","risk":"mid","req":"Magisk 26+ · 内核需含 bbr 模块","g":"T","c":"#63A8FF","desc":"启用 BBR 拥塞控制，弱网下载更稳。","about":["把 tcp_congestion_control 设为 bbr，同时调大窗口与 qdisc；内核没编 bbr 时会自动跳过并记录。","对上传提升更明显，实测弱网下的视频通话抖动下降。"],"inc":["sysctl 配置","qdisc 设置","内核检测","回滚脚本"],"comp":[["内核","含 bbr 模块"],["系统","Android 12+"],["注意","部分运营商无感"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.5.0","date":"11-26","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["网络","BBR","弱网"],"platforms":["Android 12–16","arm64","Magisk / KSU"],"framework":"magisk","files":[],"asset":"templates/bbr.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"881adbd17d45499a23adb9f067c4cec2af919eb477ab5b938d002788b2834b9d","bytes":2411},{"id":"adhosts","name":"去广告 hosts","en":"ADBLOCK HOSTS","author":"hosts@xda","cat":"net","ver":"3.4.0","size":"2.4 KB","dl":205000,"stars":5240,"date":"2026-12-11","risk":"low","req":"Magisk 26+ · Android 12–16","g":"广","c":"#63A8FF","desc":"系统级 hosts 去广告，覆盖常见广告与统计域名。","about":["合并了三个公开列表，去重后约 12 万条域名，全部指向 0.0.0.0，不改代理不动证书。","附带白名单机制：某个应用被误伤，把域名加进 whitelist 重新生成即可。"],"inc":["合并 hosts","白名单","一键更新","体积统计"],"comp":[["系统","Android 12+"],["注意","可能误伤统计"],["冲突","其他 hosts 模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"3.4.0","date":"12-11","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["去广告","hosts","隐私"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/adhosts.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"235c819db0f441939c93f7bad4a7490dbd7451b25a9aa97bdbe9fed78e801b13","bytes":2458},{"id":"wifiboost","name":"Wi-Fi 增强","en":"WIFI BOOST","author":"wifi@xda","cat":"net","ver":"1.2.0","size":"2.4 KB","dl":45100,"stars":1130,"date":"2026-11-21","risk":"mid","req":"Magisk 26+ · Android 13+","g":"W","c":"#63A8FF","desc":"放宽 Wi-Fi 漫游阈值，弱信号下不急着断。","about":["把 RSSI 的漫游与断开门限各下调 5dB，走动时少一次重连；代价是弱信号下速率会低一些。","配置按频段分开，2.4G 与 5G 可以不同策略。"],"inc":["门限配置","分频段策略","恢复默认","日志"],"comp":[["系统","Android 13+"],["注意","弱信号速率下降"],["冲突","其他网络模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.2.0","date":"11-21","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["Wi-Fi","漫游","弱信号"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/wifiboost.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"e96949f99adfaa7bb7e356ad2510a5d775c0b5ecd05bf100431d2738ec5a37e5","bytes":2426},{"id":"logkit","name":"日志抓取","en":"LOG KIT","author":"log@xda","cat":"dev","ver":"1.4.0","size":"2.3 KB","dl":29800,"stars":690,"date":"2026-12-02","risk":"low","req":"Magisk 26+ · Android 12–16","g":"日","c":"#E3C36B","desc":"一条命令抓齐 logcat、dmesg、dropbox，打包成 zip。","about":["把三类日志按时间窗口裁剪后打成压缩包，默认保留最近 10 分钟，避免几个 G 的垃圾。","适合给开发者反馈问题；默认脱敏手机号与 IMEI。"],"inc":["抓取脚本","时间窗配置","脱敏规则","打包输出"],"comp":[["系统","Android 12+"],["注意","含设备信息"],["冲突","无"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.4.0","date":"12-02","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["日志","排错","脱敏"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/logkit.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"aee1471106db63f36495504e829b03ed02f8ab46c78aefdb9bee096a2c226980","bytes":2398},{"id":"propedit","name":"属性编辑器","en":"PROP EDITOR","author":"prop@xda","cat":"dev","ver":"2.0.0","size":"2.4 KB","dl":36400,"stars":860,"date":"2026-11-24","risk":"mid","req":"Magisk 26+ · Android 12–16","g":"属","c":"#E3C36B","desc":"安全地改 build.prop 级别的属性，重启不丢。","about":["用 resetprop 在 post-fs-data 阶段写入，不改真实分区；写错时删掉配置重启即可恢复。","提供常用模板：机型伪装、DPI、相机快门声、开发者选项常开。"],"inc":["属性配置","常用模板","resetprop 封装","恢复脚本"],"comp":[["系统","Android 12+"],["风险","可能触发风控"],["冲突","其他属性模块"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.0.0","date":"11-24","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["属性","resetprop","进阶"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/propedit.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"bf63130901b4ed68eaf76b1e4e4eb858c7fb28c86f4652c468a436cc6186174b","bytes":2421},{"id":"zygist","name":"Zygisk 模板","en":"ZYGISK TEMPLATE","author":"dev@xda","cat":"dev","ver":"1.1.0","size":"2.3 KB","dl":22100,"stars":530,"date":"2026-11-19","risk":"mid","req":"Magisk 26+ · 需开启 Zygisk","g":"Z","c":"#E3C36B","desc":"写 Zygisk 模块的最小骨架，编译即用。","about":["包含 native 入口、module.prop、编译脚本与一个打印进程名的示例 hook。","骨架按 NDK r26 验证过，改完直接 ndk-build 出 so，不用再查文档。"],"inc":["Zygisk 骨架","示例 hook","编译脚本","说明文档"],"comp":[["环境","Zygisk 已开启"],["系统","Android 13+"],["注意","仅开发者使用"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.1.0","date":"11-19","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["Zygisk","开发","骨架"],"platforms":["Android 13–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/zygist.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"fa5375a7d0e152272f7141e8fe70b5eb2e638b5a0155cbb48dd65dc4c85487fb","bytes":2369},{"id":"ovlmake","name":"overlay 生成器","en":"OVERLAY MAKER","author":"dev@xda","cat":"dev","ver":"1.0.5","size":"2.4 KB","dl":17600,"stars":410,"date":"2026-11-16","risk":"low","req":"Magisk 26+ · Android 13+","g":"O","c":"#E3C36B","desc":"把改过的资源打包成 overlay，不用整包替换。","about":["给一个目录，脚本自动生成 RRO 的 AndroidManifest 与资源映射，编译成 apk 后挂载。","适合改状态栏、图标、字符串这类小改动，比整包替换安全得多。"],"inc":["生成脚本","模板工程","编译说明","示例 overlay"],"comp":[["环境","需 aapt2"],["系统","Android 13+"],["注意","资源名要对齐"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.0.5","date":"11-16","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["overlay","RRO","开发"],"platforms":["Android 13–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/ovlmake.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"f4dd2902c88c6e4fded7ffdae18c9d54204872d9f5c33af6a93e7bddf3e5c723","bytes":2422},{"id":"backupx","name":"增量备份","en":"BACKUP X","author":"backup@xda","cat":"tool","ver":"2.2.0","size":"2.3 KB","dl":78300,"stars":2140,"date":"2026-12-09","risk":"low","req":"Magisk 26+ · Android 12–16","g":"备","c":"#9AA79F","desc":"只备份变化的分区，第二次起速度快很多。","about":["用块级哈希对比上次备份，只写变化的块；boot、dtbo、persist 分开存，恢复时可单挑一个。","备份放在 /sdcard/ROOTVAULT/backup，卸载模块不会删。"],"inc":["备份脚本","增量对比","分区选择","恢复脚本"],"comp":[["系统","Android 12+"],["注意","需足够空间"],["冲突","其他备份工具"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.2.0","date":"12-09","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["备份","增量","分区"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/backupx.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"33440b594492abc1e840fae657b9a02e362c8bcc406a885426ae12100a365aa9","bytes":2379},{"id":"dexopt","name":"编译优化","en":"DEX OPTIMIZE","author":"dex@xda","cat":"tool","ver":"1.3.0","size":"2.3 KB","dl":54100,"stars":1280,"date":"2026-11-23","risk":"low","req":"Magisk 26+ · Android 13+","g":"编","c":"#9AA79F","desc":"给常用应用做 speed-profile 编译，启动更快。","about":["按使用频率挑出前 30 个应用，执行 cmd package compile -m speed-profile，冷启动平均快 8%。","每月跑一次即可，频繁执行反而增加功耗。"],"inc":["应用清单","编译脚本","频率控制","结果统计"],"comp":[["系统","Android 13+"],["注意","占用存储"],["冲突","无"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.3.0","date":"11-23","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["编译","启动","优化"],"platforms":["Android 13–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/dexopt.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"7a6299a55412731437eb68155feb67c11e934640ddc4519e6403399b18db32f4","bytes":2375},{"id":"trim","name":"存储优化","en":"STORAGE TRIM","author":"trim@xda","cat":"tool","ver":"1.0.8","size":"2.3 KB","dl":31900,"stars":740,"date":"2026-11-17","risk":"low","req":"Magisk 26+ · Android 12–16","g":"存","c":"#9AA79F","desc":"定期 fstrim，缓解长期使用后的写入变慢。","about":["每周日凌晨对 data 与 cache 执行 fstrim，输出写日志；对 UFS 机型效果更明显。","不需要 root 也能手动跑，模块只是帮你定时。"],"inc":["定时脚本","日志","手动执行","恢复默认"],"comp":[["系统","Android 12+"],["注意","耗时数分钟"],["冲突","无"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.0.8","date":"11-17","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["存储","fstrim","维护"],"platforms":["Android 12–16","通用","Magisk"],"framework":"magisk","files":[],"asset":"templates/trim.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"3a02ffb314e2115b1a869543d8871d826c1e11ec41bd3643aa24cb007b4efe7d","bytes":2366},{"id":"battcal","name":"电池校准","en":"BATTERY CAL","author":"batt@xda","cat":"tool","ver":"1.1.2","size":"2.3 KB","dl":24500,"stars":610,"date":"2026-11-14","risk":"mid","req":"Magisk 26+ · Android 12–16","g":"电","c":"#9AA79F","desc":"重置电量计，修正突然掉电的读数。","about":["把电池的 cycle 计数与满充容量重新学习一次，需要完整充放一轮。","只影响读数，不修复物理老化；一年内的机器效果明显。"],"inc":["校准脚本","充放流程","读数对比","说明"],"comp":[["系统","Android 12+"],["注意","需完整充放"],["风险","中途拔电会失真"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"1.1.2","date":"11-14","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["电池","校准","读数"],"platforms":["Android 12–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/battcal.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"6405d5b490c49ef771a11ac6b3c5b6a6e1e31dd61e8e03a00e0a98bd34c50182","bytes":2364},{"id":"dosbox","name":"终端工具包","en":"TERM TOOLKIT","author":"term@xda","cat":"tool","ver":"2.5.0","size":"2.4 KB","dl":62700,"stars":1560,"date":"2026-12-01","risk":"low","req":"Magisk 26+ · Android 12–16","g":"终","c":"#9AA79F","desc":"把 busybox、curl、jq、tcpdump 装进 /system/bin。","about":["静态编译的一批常用命令行工具，装完终端里直接能用，不依赖 Termux 环境。","约 9MB，卸载即清理；不会覆盖系统已有的同名二进制。"],"inc":["busybox","curl / jq","tcpdump","安装脚本"],"comp":[["系统","Android 12+"],["注意","占用 9MB"],["冲突","其他 busybox"]],"riskNote":"刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。","steps":[{"t":"下载 zip 包，不要解压","d":"模板保留原始目录结构与脚本权限位。"},{"t":"打开 Magisk / KernelSU，进入「模块」","d":"确认 root 已授权，模块分区可写。"},{"t":"选择「从本地安装」，指向刚下载的 zip","d":"刷入过程中不要锁屏或切换安装器。"},{"t":"重启设备","d":"重启后模板自动挂载，可在安装器模块列表核对版本号。"}],"log":[{"v":"2.5.0","date":"12-01","items":["适配 Android 16 的挂载路径","修正脚本在 KernelSU 下的返回值"]}],"hot":["终端","命令行","工具"],"platforms":["Android 12–16","arm64","Magisk"],"framework":"magisk","files":[],"asset":"templates/dosbox.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"c1ec0b4e1aed89a78cfb1af2d8e5032ae928bfc4f47baadd94ec656071e4334c","bytes":2421},{"id":"mtk-power","name":"天玑性能档","en":"MTK FIXED PERF","author":"rootvault.mtk","cat":"mtk","ver":"1.2.0","size":"3.8 KB","dl":86400,"stars":3180,"date":"2026-12-13","risk":"low","req":"天玑 9300+ · HyperOS 3 / Android 16 · Magisk / SukiSU","g":"天","c":"#FF9F1C","desc":"用系统自带的固定性能模式顶住调度，退出游戏一条命令还原。","about":["K70 Ultra 的默认调度在温度上来后会主动压频。这个模板不去改内核表，只调用 Android 12 起就有的 `cmd power set-fixed-performance-mode-enabled true`，让框架层把 CPU 拉到固定档，重启或执行 action.sh 自动失效。","节点不存在时（部分 HyperOS 版本收紧了权限）会退回到 MTK 的 PPM 策略，把大核限制改成 0–7 全开，并记录日志，不写死任何数值。"],"inc":["bin/apply.sh（apply / 日志）","action.sh（还原，可用音量键触发）","config/modes.conf","备份目录 /data/adb/rootvault/backup/mtk-power"],"comp":[["SoC","天玑 9300+ / 9300"],["系统","HyperOS 3 · Android 16"],["安装器","Magisk 26+ / SukiSU / KernelSU"],["冲突","其他固定性能类模块"]],"riskNote":"低风险。固定性能模式在重启后自动失效；发热会明显上升，建议配合散热背夹。","steps":[{"t":"刷入并重启","d":"重启后模块自动执行一次 apply。"},{"t":"进游戏前确认状态","d":"日志里能看到 fixed-performance-mode on。","cmd":"su -c tail -n 20 /data/adb/rootvault/mtk-power.log"},{"t":"退出游戏还原","d":"执行 action.sh 或卸载模块。","cmd":"su -c sh /data/adb/modules/mtk-power/action.sh"}],"log":[{"v":"1.2.0","date":"12-13","items":["按 K70 Ultra 的 HyperOS 3 校正 PPM 回退路径","action.sh 支持音量键触发"]}],"hot":["天玑","性能","游戏"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/mtk-power.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"d66f420feb0f0889ce0ccd5998b02b4993cb5713d4371e8afe523a3a6e8607e6","bytes":3864},{"id":"mali-steady","name":"Mali 稳帧","en":"MALI OPP LOCK","author":"rootvault.mtk","cat":"mtk","ver":"1.1.0","size":"3.7 KB","dl":71200,"stars":2640,"date":"2026-12-13","risk":"mid","req":"Mali-G720 · 天玑 9300+ · 需内核暴露 gpufreq 节点","g":"M","c":"#FF9F1C","desc":"把 GPU 的最高 OPP 钉住，减少掉帧后的爬频空窗。","about":["天玑平台的 GPU 调频走 gpufreqv2，`fix_target_opp_index` 写 0 就是最高档。这个模板只在该节点存在且可写时写入，并先把原值备份到 /data/adb/rootvault/backup。","老一些的内核只有 `/proc/gpufreq/gpufreq_opp_freq`，模板会写 1.3GHz 作为兜底；两个节点都没有时直接跳过并在日志里说明，不会假装生效。"],"inc":["bin/apply.sh","uninstall.sh（按备份还原）","config/opp.conf","gpufreq 节点探测日志"],"comp":[["GPU","Mali-G720 Immortalis"],["内核","6.1.x（K70 Ultra 原厂）"],["安装器","Magisk / SukiSU"],["冲突","其他 GPU 调频模块"]],"riskNote":"中风险。长时间满频会加速发热与降亮度；出现花屏或驱动崩溃请立即卸载并重启。","steps":[{"t":"先看节点在不在","d":"确认输出里有 fix_target_opp_index。","cmd":"su -c ls /proc/gpufreqv2/"},{"t":"刷入并重启","d":"重启后读取日志确认写入成功。","cmd":"su -c tail -n 20 /data/adb/rootvault/mali-steady.log"},{"t":"需要时还原","d":"卸载模块或执行 action.sh。","cmd":"su -c sh /data/adb/modules/mali-steady/action.sh"}],"log":[{"v":"1.1.0","date":"12-13","items":["适配 gpufreqv2 与旧 gpufreq 两套节点","增加不存在节点的跳过逻辑"]}],"hot":["Mali","GPU","稳帧"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/mali-steady.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"a821f9c7082bc115d35598966899ccd3ffca6f81671878ade77060bea159b012","bytes":3818},{"id":"dt-thermal","name":"天玑温控放宽","en":"DT THERMAL","author":"rootvault.mtk","cat":"mtk","ver":"1.0.3","size":"3.7 KB","dl":59300,"stars":2210,"date":"2026-12-13","risk":"high","req":"天玑 9300+ · 需要 thermal_zone mode 可写","g":"温","c":"#E05A4E","desc":"只放宽 SOC 与 GPU 的温控 zone，电池和充电那两档不动。","about":["原厂 thermal 在 42℃ 左右开始压频。模板遍历 /sys/class/thermal/thermal_zone*，只对 type 含 gpu / soc / cpu / ap 的 zone 写 mode=disabled，电池与充电相关的 zone 完全不碰。","每个 zone 的原 mode 都会备份，卸载时逐个还原。如果内核把 mode 设成只读，脚本会跳过并记日志，不会留半开状态。"],"inc":["bin/apply.sh","uninstall.sh（逐 zone 还原）","config/zones.conf","zone 类型清单"],"comp":[["SoC","天玑 9300+"],["系统","HyperOS 3 · Android 16"],["安装器","Magisk / SukiSU"],["冲突","其他温控模块、厂商游戏加速"]],"riskNote":"高风险。解除温控会显著提高表面温度，长期高温加速电池衰减；夏天请配合散热背夹，并保留原配置备份。","steps":[{"t":"先列 zone","d":"看清哪些 zone 会被改。","cmd":"su -c \"for z in /sys/class/thermal/thermal_zone*; do echo $z $(cat $z/type) $(cat $z/mode 2>/dev/null); done\""},{"t":"刷入并重启","d":"重启后读取日志核对改动。","cmd":"su -c tail -n 30 /data/adb/rootvault/dt-thermal.log"},{"t":"随时还原","d":"执行 action.sh 恢复原 mode。","cmd":"su -c sh /data/adb/modules/dt-thermal/action.sh"}],"log":[{"v":"1.0.3","date":"12-13","items":["排除 battery / charger zone","mode 不可写时跳过"]}],"hot":["温控","天玑","发热"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/dt-thermal.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"fe6c896011fdb3e61a78f223a1619e666bb26aacba448965542dd7a714c5a5ba","bytes":3790},{"id":"mem24","name":"24G 内存策略","en":"MEM 24G TUNE","author":"rootvault.mtk","cat":"mtk","ver":"1.0.4","size":"3.8 KB","dl":64800,"stars":2380,"date":"2026-12-13","risk":"low","req":"24GB 内存机型 · 天玑 9300+ · Android 16","g":"存","c":"#9AA79F","desc":"24GB 机器别再乱换出：swappiness、cache pressure、watermark 一起调。","about":["大内存机器默认仍按 8GB 的逻辑回收，导致后台频繁被清。模板把 swappiness 从 100 降到 60、vfs_cache_pressure 从 100 降到 80、watermark_scale_factor 提到 8，让内核更愿意留缓存。","三项都先备份原值，卸载时逐项写回；节点不存在就跳过。不碰 zram 大小，也不改 lmkd 的杀进程阈值。"],"inc":["bin/apply.sh","uninstall.sh","config/mem.conf","原值备份"],"comp":[["内存","16GB 以上收益明显"],["系统","Android 16"],["安装器","Magisk / SukiSU"],["冲突","其他内存调优模块"]],"riskNote":"低风险。参数重启后需要重新 apply（模块会自动执行）；极端情况下可能出现卡顿，卸载即恢复。","steps":[{"t":"看当前值","d":"对照日志里的 before/after。","cmd":"su -c \"cat /proc/sys/vm/swappiness /proc/sys/vm/vfs_cache_pressure\""},{"t":"刷入并重启","d":"重启后模块自动 apply。"},{"t":"还原","d":"卸载模块即可逐项写回。"}],"log":[{"v":"1.0.4","date":"12-13","items":["按 24GB 机型重标定三项参数","增加原值备份与还原"]}],"hot":["内存","24GB","后台"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/mem24.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"678158b180ec8d6cb70571aab719d3e286b4cd31b1cf0840a83d41ac064771bf","bytes":3915},{"id":"refresh144","name":"144Hz 常驻","en":"REFRESH 144","author":"rootvault.mtk","cat":"mtk","ver":"1.0.2","size":"3.5 KB","dl":52100,"stars":1960,"date":"2026-12-13","risk":"low","req":"K70 Ultra 1.5K 144Hz 屏 · HyperOS 3","g":"刷","c":"#C9A6F2","desc":"把 peak / min 刷新率都锁到 144，滑动和射击更跟手。","about":["HyperOS 默认按场景在 60/120 之间跳，游戏里会掉到 60。模板把 `peak_refresh_rate` 与 `min_refresh_rate` 都设成 144.0，配合系统的自适应策略仍然能省电，只是不再往 60 掉。","原值备份在 refresh.conf，卸载或 action.sh 会还原成出厂设置。"],"inc":["bin/apply.sh","uninstall.sh（还原原刷新率）","config/refresh.conf"],"comp":[["屏幕","1.5K 144Hz"],["系统","HyperOS 3"],["安装器","Magisk / SukiSU"],["冲突","其他刷新率模块"]],"riskNote":"低风险。锁 144 会增加耗电与发热；想回自适应把 min 改回 60 即可。","steps":[{"t":"看当前设置","d":"确认现在是自适应还是锁死。","cmd":"su -c \"settings get system peak_refresh_rate; settings get system min_refresh_rate\""},{"t":"刷入并重启","d":"重启后自动写入 144。"},{"t":"还原","d":"卸载模块或跑 action.sh。"}],"log":[{"v":"1.0.2","date":"12-13","items":["适配 HyperOS 3 的 min_refresh_rate 键","增加原值备份"]}],"hot":["144Hz","高刷","跟手"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/refresh144.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"b8cf4066b5bae3cd4fc29a20ff8540977eb9ec3a756cd88a5736362ab12a8d54","bytes":3564},{"id":"doze-off","name":"游戏免休眠","en":"DOZE OFF","author":"rootvault.mtk","cat":"mtk","ver":"1.1.1","size":"3.5 KB","dl":47600,"stars":1740,"date":"2026-12-13","risk":"mid","req":"Android 16 · 需 root · 会降低待机省电","g":"眠","c":"#9AA79F","desc":"游戏期间关掉 Doze，并把常见游戏加进白名单，切回来不重载。","about":["`dumpsys deviceidle disable` 会让系统在本次开机内不进入 Doze，后台进程不会被批量冻结；同时把原神、星铁、王者、和平精英加入 deviceidle 白名单。","代价是待机耗电上升。模板在 uninstall 时重新 enable，并把白名单逐个移除；重启后也会自动失效，不会永久污染系统状态。"],"inc":["bin/apply.sh","uninstall.sh","白名单包名清单","操作日志"],"comp":[["系统","Android 12+"],["安装器","Magisk / SukiSU"],["冲突","省电类模块"]],"riskNote":"中风险。停用 Doze 会让待机耗电明显增加，建议只在游戏日用。","steps":[{"t":"确认当前状态","d":"看 deviceidle 是否 enabled。","cmd":"su -c dumpsys deviceidle | head -5"},{"t":"刷入并重启","d":"重启后自动 disable。"},{"t":"还原","d":"action.sh 会重新 enable。"}],"log":[{"v":"1.1.1","date":"12-13","items":["白名单改为按包名存在性添加","卸载时移除白名单"]}],"hot":["Doze","保活","后台"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/doze-off.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"b6ef13ce4abadfa48052938027cd49258f0d291a86de218538d5abf61ffc83ce","bytes":3551},{"id":"bypass-charge","name":"旁路供电","en":"CHARGE BYPASS","author":"rootvault.mtk","cat":"mtk","ver":"0.9.4","size":"3.5 KB","dl":38900,"stars":1420,"date":"2026-12-13","risk":"mid","req":"天玑 9300+ · 需 input_suspend 节点可写","g":"电","c":"#E05A4E","desc":"边玩边充时停掉充电，直接吃电源，减少发热与电池损耗。","about":["MTK 平台很多机型有 `/sys/class/power_supply/battery/input_suspend`，写 1 就停止给电池充电，机器直接由充电器供电。这样游戏时电池不升温，帧率更稳。","节点不存在时会尝试 charge_control_limit 写 0；两者都没有就在日志里说明并退出，不会乱写。"],"inc":["bin/apply.sh","uninstall.sh（恢复充电）","节点探测日志"],"comp":[["SoC","天玑 9300+"],["硬件","需支持旁路供电"],["安装器","Magisk / SukiSU"],["冲突","其他充电控制模块"]],"riskNote":"中风险。停充期间电量不会上升；拔掉充电器前请先还原，避免误以为充满。","steps":[{"t":"看节点","d":"确认 input_suspend 存在。","cmd":"su -c ls /sys/class/power_supply/battery/"},{"t":"刷入","d":"重启后自动停充。"},{"t":"恢复充电","d":"执行 action.sh。","cmd":"su -c sh /data/adb/modules/bypass-charge/action.sh"}],"log":[{"v":"0.9.4","date":"12-13","items":["增加 charge_control_limit 兜底","日志记录节点探测结果"]}],"hot":["旁路","充电","发热"],"framework":"magisk","platforms":["Android 16","arm64","HyperOS 3"],"files":[],"asset":"templates/bypass-charge.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"6079054641655c424acb19e242c769dd6f26336bf03ee94373a09c15543ce178","bytes":3632},{"id":"wifi-stable","name":"Wi-Fi 稳定","en":"WIFI STABLE","author":"rootvault.mtk","cat":"mtk","ver":"1.0.1","size":"3.4 KB","dl":41200,"stars":1510,"date":"2026-12-13","risk":"low","req":"Android 13+ · 任意机型","g":"W","c":"#63A8FF","desc":"关掉后台常扫与省电策略，游戏里少一次 200ms 的抖动。","about":["关掉 `wifi_scan_always_enabled`，把 `wifi_sleep_policy` 设为 2（永不休眠），有 iw 的设备再关掉网卡省电。这三项都是系统设置，随时可还原。","对 2.4G/5G 漫游阈值不做改动，避免出现「信号满格但速率很低」的反效果。"],"inc":["bin/apply.sh","uninstall.sh","config 备份"],"comp":[["系统","Android 13+"],["安装器","Magisk / SukiSU"],["冲突","其他网络模块"]],"riskNote":"低风险。后台扫描关闭后，附近 Wi-Fi 推荐会变慢。","steps":[{"t":"看当前值","d":"确认扫描开关状态。","cmd":"su -c settings get global wifi_scan_always_enabled"},{"t":"刷入并重启","d":"重启后自动应用。"},{"t":"还原","d":"卸载模块。"}],"log":[{"v":"1.0.1","date":"12-13","items":["去掉漫游阈值改动，只保留三项安全设置"]}],"hot":["Wi-Fi","延迟","抖动"],"framework":"magisk","platforms":["Android 13–16","通用","Magisk"],"files":[],"asset":"templates/wifi-stable.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"62f6f7a818bf0413f9a5e59f79728e60709a607ac96540ec0fff76952c0ad6ec","bytes":3489},{"id":"dnd-game","name":"游戏免打扰","en":"GAME DND","author":"rootvault.mtk","cat":"mtk","ver":"1.0.0","size":"3.3 KB","dl":36400,"stars":1280,"date":"2026-12-13","risk":"low","req":"Android 13+ · 需通知权限","g":"扰","c":"#C9A6F2","desc":"开局自动进免打扰，通知不弹、不响、不挡操作。","about":["优先用 `cmd notification set_dnd on`，这条命令在 Android 13+ 上可用；失败则退回写 `zen_mode=2`（完全静音）。原 zen_mode 会备份，卸载后恢复。","只改免打扰状态，不动通知渠道，也不会屏蔽闹钟（zen_mode 2 会屏蔽，介意的话把模板里的 2 改成 1）。"],"inc":["bin/apply.sh","uninstall.sh（恢复原 zen_mode）","action.sh"],"comp":[["系统","Android 13+"],["安装器","Magisk / SukiSU"],["冲突","其他免打扰类模块"]],"riskNote":"低风险。完全静音会连闹钟一起静音，需要闹钟时先还原。","steps":[{"t":"看当前 zen_mode","d":"记下原值。","cmd":"su -c settings get global zen_mode"},{"t":"刷入并重启","d":"重启后自动进入免打扰。"},{"t":"还原","d":"action.sh 或卸载。"}],"log":[{"v":"1.0.0","date":"12-13","items":["首个版本，cmd notification 优先"]}],"hot":["免打扰","通知","游戏"],"framework":"magisk","platforms":["Android 13–16","通用","Magisk"],"files":[],"asset":"templates/dnd-game.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"61a1211b3b2fef125c851422e1ccbeb7623f30e1efd99dd70a1a5ae8bef9cb7f","bytes":3395},{"id":"io-boost","name":"IO 预读提升","en":"IO BOOST","author":"rootvault.mtk","cat":"mtk","ver":"1.0.2","size":"3.5 KB","dl":33800,"stars":1090,"date":"2026-12-13","risk":"mid","req":"UFS 3.1/4.0 · 需 queue 节点可写","g":"I","c":"#9AA79F","desc":"队列调度切 none、预读提到 512KB，加载地图少卡一下。","about":["对 UFS 设备，`none`（blk-mq）通常比 mq-deadline 延迟更低；read_ahead_kb 512 能让连续读更顺。两项都先备份原值。","如果你的内核只暴露 mq-deadline，脚本会保留原值不写，避免出现「写了不生效还以为生效」。"],"inc":["bin/apply.sh","uninstall.sh","原值备份"],"comp":[["存储","UFS 3.1 及以上"],["系统","Android 13+"],["安装器","Magisk / SukiSU"],["冲突","其他 IO 调优模块"]],"riskNote":"中风险。调度器不兼容时可能导致偶发卡顿，卸载即恢复。","steps":[{"t":"看可用调度器","d":"确认支持 none。","cmd":"su -c cat /sys/block/sda/queue/scheduler"},{"t":"刷入并重启","d":"重启后自动写入。"},{"t":"还原","d":"卸载模块。"}],"log":[{"v":"1.0.2","date":"12-13","items":["不支持 none 时保留原调度器","预读从 1024 降到 512 更稳"]}],"hot":["IO","UFS","加载"],"framework":"magisk","platforms":["Android 13–16","arm64","Magisk"],"files":[],"asset":"templates/io-boost.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"b5b2b891f27df3e545ec89be9417d70f408844250b559d108a475aef0ff97ea2","bytes":3539},{"id":"dex-game","name":"游戏预编译","en":"GAME DEX OPT","author":"rootvault.mtk","cat":"mtk","ver":"1.0.1","size":"3.6 KB","dl":45900,"stars":1620,"date":"2026-12-13","risk":"low","req":"Android 13+ · 需 root · 占用几 GB 存储","g":"编","c":"#E3C36B","desc":"给原神、星铁、王者做 speed-profile 编译，冷启动快一截。","about":["对已安装的游戏执行 `cmd package compile -m speed-profile -f`，只编译本机真实存在的包，不存在的直接跳过并记日志。","编译产物会占几个 GB。卸载时用 verify 模式清掉，不会留下垃圾；也可以每月手动跑一次。"],"inc":["bin/apply.sh（按包名过滤）","uninstall.sh（verify 清理）","包名清单"],"comp":[["系统","Android 13+"],["安装器","Magisk / SukiSU"],["存储","预留 3–6GB"],["冲突","无"]],"riskNote":"低风险。编译期间会发热、耗时几分钟，建议插电执行。","steps":[{"t":"刷入并重启","d":"重启后 service 阶段开始编译。"},{"t":"看进度","d":"日志里有 compiled N packages。","cmd":"su -c tail -f /data/adb/rootvault/dex-game.log"},{"t":"清理","d":"卸载时自动 verify。"}],"log":[{"v":"1.0.1","date":"12-13","items":["只编译已安装包","卸载时 verify 清产物"]}],"hot":["预编译","启动","原神"],"framework":"magisk","platforms":["Android 13–16","arm64","Magisk"],"files":[],"asset":"templates/dex-game.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"505d8d81ce5b65bd157fc621e16c9f443fba2e8752b73db199cf7c20ce97f542","bytes":3675},{"id":"bg-keep","name":"后台保活","en":"BG KEEP","author":"rootvault.mtk","cat":"mtk","ver":"1.0.2","size":"3.5 KB","dl":39700,"stars":1340,"date":"2026-12-13","risk":"mid","req":"Android 13+ · 需 root","g":"保","c":"#63A8FF","desc":"微信、QQ、原神、王者加白名单并允许后台运行，切回来不重载。","about":["把常用 IM 与游戏加入 deviceidle 白名单，同时对它们设置 `RUN_IN_BACKGROUND allow`，减少被 HyperOS 后台策略掐掉的概率。","只处理这四个包名，不用白名单全开；卸载时逐个移除并把 appops 恢复 default。"],"inc":["bin/apply.sh","uninstall.sh","包名清单"],"comp":[["系统","Android 13+"],["安装器","Magisk / SukiSU"],["冲突","其他保活模块"]],"riskNote":"中风险。保活会增加待机耗电；只加自己真正常用的包。","steps":[{"t":"看白名单","d":"确认已加入。","cmd":"su -c dumpsys deviceidle whitelist | tail -5"},{"t":"刷入并重启","d":"重启后自动添加。"},{"t":"还原","d":"卸载模块。"}],"log":[{"v":"1.0.2","date":"12-13","items":["只保留四个包名","恢复 appops default"]}],"hot":["保活","后台","微信"],"framework":"magisk","platforms":["Android 13–16","arm64","Magisk"],"files":[],"asset":"templates/bg-keep.zip","host":"github","repo":"189412453/rootvault-mirror","tag":"v1.2.0","sha256":"45e7abba8a13a2b2f330f83b2e70da22da4cbc0eaed4e8aad632de15e8e82ca2","bytes":3577}];;;
+
+const HERO_IMG = 'https://aka.doubaocdn.com/s/wA3bma4ckM';
+const LAYER_IMG = 'https://aka.doubaocdn.com/s/X7vjOBtjdW';
+
+/* ===== 存储 ===== */
+const KEY_FAV = 'rv.fav.v1', KEY_INS = 'rv.installed.v1', KEY_UI = 'rv.ui.v1';
+const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const state = {
+  fav: new Set(readJSON(KEY_FAV, [])),
+  installed: readJSON(KEY_INS, {}),
+  ui: readJSON(KEY_UI, { autoUpdate: true }),
+  q: '', cat: 'all', sort: 'trend', dtab: 'about', ltab: 'installed',
+  lib: readJSON('rv.lib.v1', {}), ltab2: 'all',
+  sheet: null, timer: null, lastHash: '', toastTimer: null
+};
+
+const byId = id => DB.find(x => x.id === id);
+const isInstalled = it => Object.prototype.hasOwnProperty.call(state.installed, it.id);
+const hasUpdate = it => isInstalled(it) && state.installed[it.id] !== it.ver;
+const libVer = it => isInstalled(it) ? state.installed[it.id] : (state.lib[it.id] ? state.lib[it.id].ver : '');
+const libUpdate = it => { const v = libVer(it); return !!v && v !== it.ver; };
+function libPut(it, mode){ state.lib[it.id] = { ver: it.ver, ts: Date.now(), mode: mode }; writeJSON('rv.lib.v1', state.lib); }
+const catCount = cid => cid === 'all' ? DB.length : DB.filter(x => x.cat === cid).length;
+
+function fmt(n){
+  if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
+  return String(n);
+}
+const RISK = { low:['低风险', '#4FD1B5'], mid:['中风险', '#F2C14E'], high:['高风险', '#E05A4E'] };
+
+/* ===== 运行环境 / 远程源 ===== */
+const NATIVE = (window.RVNative) ? window.RVNative : null;
+const REPO_SLUG = 'zongzeyu01/rootvault';
+const RAW_BASE = 'https://gitee.com/' + REPO_SLUG + '/raw/master/';
+const GH_INDEX_BASE = 'https://raw.githubusercontent.com/189412453/rootvault-mirror/main/';
+state.src = readJSON('rv.src.v1', 'gitee');
+state.srcUrl = readJSON('rv.srcurl.v1', '');
+function srcBase(){
+  if (state.src === 'github') return GH_INDEX_BASE;
+  if (state.src === 'custom' && state.srcUrl) return state.srcUrl;
+  return RAW_BASE;
+}
+const GH_RAW = 'https://raw.githubusercontent.com/189412453/rootvault-mirror/main/';
+function bust(u){ return u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(); }
+function endpoints(){
+  const b = srcBase();
+  return { index: bust(b + 'index.json'), ann: bust(b + 'announcements.json'), update: bust(b + 'update.json') };
+}
+async function fetchUpdate(){
+  const list = await Promise.all([nGet(endpoints().update, 6000), nGet(bust(GH_RAW + 'update.json'), 6000)]);
+  let best = null;
+  list.forEach(function(t){
+    try {
+      const u = JSON.parse(t);
+      if (u && u.versionCode && (!best || u.versionCode > best.versionCode)) best = u;
+    } catch (e) {}
+  });
+  return best;
+}
+const APP = (function(){
+  let name = '1.0.0', code = 1;
+  try {
+    if (NATIVE && NATIVE.getVersionName) name = NATIVE.getVersionName() || name;
+    if (NATIVE && NATIVE.getVersionCode) code = NATIVE.getVersionCode() || code;
+  } catch (e) {}
+  return { name: name, code: code };
+})();
+
+const MIRRORS = [
+  { id:'gitee',   name:'Direct Gitee',        desc:'官方直连 · 无中转',     prefix:RAW_BASE, host:'gitee',  official:true, probe:RAW_BASE+'mirrors.txt' },
+  { id:'ghfast',  name:'ghfast.top',          desc:'GitHub 加速节点',       prefix:'https://ghfast.top/', host:'github', probe:'https://ghfast.top/' },
+  { id:'moeyy',   name:'github.moeyy.xyz',    desc:'GitHub 加速节点',       prefix:'https://github.moeyy.xyz/', host:'github', probe:'https://github.moeyy.xyz/' },
+  { id:'ghproxy', name:'gh-proxy.com',        desc:'GitHub 加速节点',       prefix:'https://gh-proxy.com/', host:'github', probe:'https://gh-proxy.com/' },
+  { id:'ghpnet',  name:'ghproxy.net',         desc:'GitHub 加速节点',       prefix:'https://ghproxy.net/', host:'github', probe:'https://ghproxy.net/' },
+  { id:'ghps',    name:'ghps.cc',             desc:'GitHub 加速节点',       prefix:'https://ghps.cc/', host:'github', probe:'https://ghps.cc/' },
+  { id:'jsdelivr',name:'fastly.jsdelivr.net', desc:'GitHub CDN · 静态资源', prefix:'https://fastly.jsdelivr.net/gh/', host:'github', probe:'https://fastly.jsdelivr.net/' },
+  { id:'custom',  name:'自定义镜像…',          desc:'使用下方地址作为前缀',   prefix:'', host:'any', probe:'' }
+];
+
+const FALLBACK_ANN = [{
+  id:'rv-2026-12-13', level:'info', date:'2026-12-13',
+  title:'ROOTVAULT 1.0.0 正式版已发布',
+  body:'这是第一个可安装版本：模板库改为在线索引，下载走镜像加速，支持应用内更新。刷入前请先用「拓荒备份」保存 boot 与 persist 分区。'
+}];
+
+state.mirror = readJSON('rv.mirror.v1', 'gitee');
+state.customMirror = readJSON('rv.custommirror.v1', '');
+state.speed = readJSON('rv.speed.v1', {});
+state.online = false;
+state.ann = FALLBACK_ANN.slice();
+state.dismissed = new Set(readJSON('rv.ann.dismissed.v1', []));
+state.update = null;
+state.modal = null;
+
+function getMirror(id){
+  const m = MIRRORS.find(x => x.id === id) || MIRRORS[0];
+  if (m.id === 'custom' && state.customMirror) return Object.assign({}, m, { prefix: state.customMirror });
+  return m;
+}
+function buildUrl(it){
+  const rel = it.asset || ('templates/' + it.id + '.zip');
+  const host = it.host || 'gitee';
+  const m = getMirror(state.mirror);
+  if (host === 'github' && it.repo && it.tag){
+    const rawUrl = 'https://raw.githubusercontent.com/' + it.repo + '/' + it.tag + '/' + rel;
+    if (m.id === 'jsdelivr') return 'https://fastly.jsdelivr.net/gh/' + it.repo + '@' + it.tag + '/' + rel;
+    if (m.id === 'gitee') return RAW_BASE + rel;
+    if (m.prefix) return m.prefix + rawUrl;
+    return rawUrl;
+  }
+  const base = (m.id === 'custom' && m.prefix) ? m.prefix : RAW_BASE;
+  return base + rel;
+}
+let httpSeq = 0;
+const httpPending = {};
+window.RVHttpDone = function(id, body){
+  const cb = httpPending[id];
+  if (cb){ delete httpPending[id]; cb(body || ''); }
+};
+function nGet(url, timeout){
+  const limit = timeout || 6000;
+  if (NATIVE && NATIVE.httpGetAsync){
+    return new Promise(function(resolve){
+      const id = 'h' + (++httpSeq);
+      let done = false;
+      httpPending[id] = function(v){ if (!done){ done = true; resolve(v || ''); } };
+      setTimeout(function(){ if (!done){ done = true; delete httpPending[id]; resolve(''); } }, limit);
+      try { NATIVE.httpGetAsync(url, id); }
+      catch (e){ delete httpPending[id]; done = true; resolve(''); }
+    });
+  }
+  return new Promise(function(resolve){
+    let done = false;
+    const finish = v => { if (!done) { done = true; resolve(v); } };
+    setTimeout(function(){ finish(''); }, limit);
+    try {
+      if (NATIVE && NATIVE.httpGet){
+        const r = NATIVE.httpGet(url);
+        finish(r || '');
+      } else {
+        const ctl = ('AbortController' in window) ? new AbortController() : null;
+        fetch(url, { cache:'no-store', signal: ctl ? ctl.signal : undefined })
+          .then(r => r.ok ? r.text() : '')
+          .then(finish)
+          .catch(function(){ finish(''); });
+        if (ctl) setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, limit - 60);
+      }
+    } catch (e) { finish(''); }
+  });
+}
+function currentAnn(){
+  const list = state.ann.filter(a => !state.dismissed.has(a.id));
+  return list.length ? list[0] : null;
+}
+
+/* ===== 启动：在线索引 / 公告 / 更新 ===== */
+async function hydrate(){
+  let [idxTxt, annTxt, updTxt] = await Promise.all([
+    nGet(endpoints().index, 7000), nGet(endpoints().ann, 6000), nGet(endpoints().update, 6000)
+  ]);
+  if (!idxTxt && state.src !== 'gitee'){
+    const b = RAW_BASE;
+    const fb = await Promise.all([nGet(bust(b + 'index.json'), 7000), nGet(bust(b + 'announcements.json'), 6000), nGet(bust(b + 'update.json'), 6000)]);
+    idxTxt = fb[0]; annTxt = fb[1]; updTxt = fb[2];
+  }
+  let changed = false;
+  try {
+    const idx = JSON.parse(idxTxt);
+    if (idx && Array.isArray(idx.templates) && idx.templates.length){
+      DB.splice(0, DB.length);
+      idx.templates.forEach(t => DB.push(t));
+      if (Array.isArray(idx.mirrors) && idx.mirrors.length){
+        idx.mirrors.forEach(m => {
+          const old = MIRRORS.find(x => x.id === m.id);
+          if (old) Object.assign(old, m, { probe: m.probe || old.probe });
+          else MIRRORS.splice(MIRRORS.length - 1, 0, m);
+        });
+      }
+      state.online = true; changed = true;
+    }
+  } catch (e) {}
+  try {
+    const ann = JSON.parse(annTxt);
+    if (Array.isArray(ann) && ann.length){ state.ann = ann; changed = true; }
+  } catch (e) {}
+  try {
+    let upd = null;
+    try { upd = JSON.parse(updTxt); } catch (e) {}
+    const dual = await fetchUpdate();
+    if (dual && dual.versionCode && (!upd || !upd.versionCode || dual.versionCode > upd.versionCode)) upd = dual;
+    if (upd && upd.versionCode){ state.update = upd; state.online = true; changed = true; }
+  } catch (e) {}
+  if (changed) paint();
+  updateTape();
+}
+function updateTape(){
+  const el = document.getElementById('tape-src');
+  if (!el) return;
+  el.textContent = state.online ? 'ONLINE' : 'CACHED';
+  el.style.color = state.online ? 'var(--ok)' : 'var(--dim2)';
+}
+
+/* ===== 检查更新 ===== */
+async function checkUpdate(manual){
+  if (manual) toast('正在检查更新…');
+  let u = await fetchUpdate();
+  if (!u || !u.versionCode) u = state.update;
+  if (!u || !u.versionCode){
+    if (manual) toast('检查失败 · 没取到 update.json，换镜像或稍后再试');
+    return;
+  }
+  state.update = u;
+  if (u.versionCode > APP.code){ openUpdate(u); }
+  else if (manual){ toast('已是最新 v' + APP.name + ' · 远端 v' + u.versionName + ' (build ' + u.versionCode + ')'); }
+  paint();
+}
+
+function renderModal(){
+  const m = state.modal; if (!m) return;
+  const layer = document.getElementById('layer');
+  const tEl = document.getElementById('toast');
+  if (tEl){ tEl.classList.remove('on'); clearTimeout(state.toastTimer); }
+  if (m.kind === 'ann'){
+    const a = m.data;
+    layer.innerHTML = '<div class="mask" data-act="modal-mask"><div class="sheet" role="dialog" aria-modal="true">'
+      + '<div class="grab"></div>'
+      + '<h2>' + ic(a.level === 'warn' ? 'shield' : 'info', 17) + ' ' + (a.level === 'warn' ? '重要公告' : '公告') + '</h2>'
+      + '<div class="sh-sub">' + (a.date || '') + '</div>'
+      + '<div style="padding:14px 0 2px"><b style="font-size:14px">' + a.title + '</b>'
+      + '<p style="margin-top:8px;font-size:12.5px;line-height:1.9;color:var(--body);white-space:pre-wrap">' + a.body + '</p></div>'
+      + '<div class="sheet-foot"><button class="btn btn-primary btn-block" data-act="modal-close">知道了</button></div>'
+      + '</div></div>';
+  } else if (m.kind === 'update'){
+    const u = m.data;
+    const notes = (u.notes || []).map(n => '<li>' + n + '</li>').join('');
+    layer.innerHTML = '<div class="mask" data-act="modal-mask"><div class="sheet" role="dialog" aria-modal="true">'
+      + '<div class="grab"></div>'
+      + '<h2>' + ic('refresh', 17) + ' 发现新版本 v' + u.versionName + '</h2>'
+      + '<div class="sh-sub">BUILD ' + u.versionCode + ' · 当前 v' + APP.name + ' · ' + (u.date || '') + '</div>'
+      + '<ul class="upd-notes">' + notes + '</ul>'
+      + '<div class="upd-meta">' + (u.size ? '<span>' + u.size + '</span>' : '') + '<span>' + (u.channel || 'stable') + '</span>' + (u.force ? '<span>强制更新</span>' : '<span>可选更新</span>') + '</div>'
+      + '<div class="note ok" style="margin-top:12px"><span class="nh">' + ic('shield', 13) + ' 说明</span><p>安装包来自 Gitee 官方仓库，下载完成后由系统安装器接管，覆盖安装不会清除本地记录。</p></div>'
+      + '<div class="sheet-foot"><button class="btn btn-ghost" data-act="modal-close">稍后</button>'
+      + '<button class="btn btn-primary" data-act="do-update">下载并安装</button></div>'
+      + '</div></div>';
+  } else if (m.kind === 'src'){
+    const cur = state.src === 'github' ? 'GitHub 镜像' : state.src === 'custom' ? '自定义源' : 'Gitee 主源';
+    const base = srcBase();
+    const row = (k, t, sub) => '<button class="mode" role="radio" aria-checked="' + (state.src === k) + '" data-act="src-use" data-src="' + k + '">'
+      + '<span class="radio"></span><span class="m-t"><b>' + t + '</b><span>' + sub + '</span></span></button>';
+    layer.innerHTML = '<div class="mask" data-act="modal-mask"><div class="sheet" role="dialog" aria-modal="true">'
+      + '<div class="grab"></div>'
+      + '<h2>' + ic('source', 17) + ' 模板源</h2>'
+      + '<div class="sh-sub">当前 ' + cur + ' · ' + DB.length + ' 个模板 · ' + (state.online ? '在线' : '内置快照') + '</div>'
+      + '<div class="modes" role="radiogroup" aria-label="索引来源">'
+      +   row('gitee', 'Gitee 主源', '官方仓库 raw · 国内直连较稳')
+      +   row('github', 'GitHub 镜像', 'raw.githubusercontent · 海外或走加速')
+      +   row('custom', '自定义源', '填写自己的索引目录，需含 index.json')
+      + '</div>'
+      + '<div class="custom-box" style="margin-top:10px"><input id="src-url" type="url" inputmode="url" placeholder="https://example.com/rootvault/" value="' + String(state.srcUrl || '').replace(/"/g, '&quot;') + '"><button class="speed" data-act="src-save-custom" style="height:38px">保存</button></div>'
+      + '<div class="mir-note">索引地址：<code style="word-break:break-all">' + base + 'index.json</code><br>换源只影响模板清单与公告，已下载的 zip 与本地记录不受影响。</div>'
+      + '<div class="sheet-foot"><button class="btn btn-ghost" data-act="modal-close">关闭</button>'
+      + '<button class="btn btn-primary" data-act="src-refresh">重新拉取索引</button></div>'
+      + '</div></div>';
+  }
+}
+function openAnn(a){ state.modal = { kind:'ann', data:a }; renderModal(); }
+function openUpdate(u){ state.modal = { kind:'update', data:u }; renderModal(); }
+const KEY_UPD_SKIP = 'rv.updskip.v1';
+state.updSkip = readJSON(KEY_UPD_SKIP, 0);
+function closeModal(){
+  if (state.modal && state.modal.kind === 'update' && state.modal.data){
+    state.updSkip = state.modal.data.versionCode;
+    writeJSON(KEY_UPD_SKIP, state.updSkip);
+  }
+  state.modal = null;
+  if (!state.sheet) document.getElementById('layer').innerHTML = '';
+}
+function doUpdate(){
+  const u = state.update; if (!u) return;
+  const url = u.apkUrl || (RAW_BASE + 'release/rootvault-' + u.versionName + '.apk');
+  if (!NATIVE || !NATIVE.downloadAndInstall){
+    toast('请在 App 内更新');
+    if (window.open) window.open(url, '_blank');
+    return;
+  }
+  closeModal();
+  toast('开始下载 ' + (u.size || '') + '…');
+  try { NATIVE.downloadAndInstall(url, 'rootvault-' + u.versionName + '.apk'); }
+  catch (e) { toast('下载失败，请稍后重试'); }
+}
+
+/* ===== 图标 ===== */
+function ic(name, s){
+  const size = s || 16;
+  const P = {
+    search:'<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>',
+    back:'<path d="M15 5l-7 7 7 7"/>',
+    heart:'<path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20Z"/>',
+    download:'<path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 18.5h14"/>',
+    check:'<path d="m5 12.5 4.5 4.5L19 7"/>',
+    copy:'<rect x="9" y="9" width="10" height="10" rx="2"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/>',
+    shield:'<path d="M12 3.5 5 6.2v5.3c0 4 3 7 7 9 4-2 7-5 7-9V6.2L12 3.5Z"/>',
+    term:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m7 10 2.5 2L7 14"/><path d="M12.5 14.5h4"/>',
+    close:'<path d="m6 6 12 12M18 6 6 18"/>',
+    arrow:'<path d="M5 12h13"/><path d="m13 7 5 5-5 5"/>',
+    pkg:'<path d="m12 3 8 4.2v9.6L12 21 4 16.8V7.2L12 3Z"/><path d="m4 7.2 8 4.2 8-4.2"/><path d="M12 11.4V21"/>',
+    refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/>',
+    info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.8"/>',
+    trash:'<path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="m6.5 7 .8 12.2h9.4L17.5 7"/>',
+    star:'<path d="m12 4 2.5 5.1 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 4Z"/>',
+    clock:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/>',
+    chart:'<path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/>',
+    grid:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+    user:'<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 3.7-5.2 7-5.2s5.8 1.6 7 5.2"/>',
+    source:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'
+  };
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[name]||'')+'</svg>';
+}
+
+/* ===== 片段 ===== */
+function tile(it, big){
+  const c = it.c;
+  return '<span class="tile'+(big?' lg':'')+'" style="color:'+c+';background:'+c+'1a;border-color:'+c+'44">'+it.g+'</span>';
+}
+function metaRow(it){
+  const r = RISK[it.risk] || RISK.low;
+  return '<span class="meta">'
+    + '<span>' + it.ver + '</span><i>·</i>'
+    + '<span>' + it.size + '</span><i>·</i>'
+    + '<span>' + fmt(it.dl) + ' 次</span>'
+    + (it.risk !== 'low' ? '<i>·</i><span class="rk" style="color:'+r[1]+'"><span class="dot" style="background:'+r[1]+'"></span>'+r[0]+'</span>' : '')
+    + '</span>';
+}
+function daysAgo(d){
+  if (!d) return '';
+  const t = Date.parse(d + 'T00:00:00');
+  if (isNaN(t)) return d;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const diff = Math.round((today - t) / 86400000);
+  if (diff <= 0) return '今天';
+  if (diff === 1) return '昨天';
+  if (diff < 30) return diff + ' 天前';
+  return d.slice(5).replace('-', '/');
+}
+function isNew(it){
+  const t = Date.parse((it.date || '') + 'T00:00:00');
+  return !isNaN(t) && (Date.now() - t) <= 7 * 86400000;
+}
+function fwLabel(it){
+  const f = it.framework || 'magisk';
+  return f === 'ksu' ? 'KernelSU' : f === 'apatch' ? 'APatch' : f === 'any' ? 'AnyKernel' : 'Magisk';
+}
+function platChips(it){
+  const arr = (it.platforms && it.platforms.length ? it.platforms : [it.req || 'Android 12–16', 'arm64', fwLabel(it)]).slice(0, 4);
+  return '<div class="kc-plat">' + arr.map(p => '<span>' + p + '</span>').join('') + '</div>';
+}
+function kcard(it, rank, local){
+  const ins = isInstalled(it), upd = hasUpdate(it) || (local && libUpdate(it));
+  const state0 = upd ? '<span class="kc-new" style="border-color:rgba(79,209,181,.5);color:var(--ok);background:rgba(79,209,181,.08)">CAN UPDATE</span>'
+    : ins ? '<span class="kc-new" style="border-color:rgba(79,209,181,.4);color:var(--ok);background:rgba(79,209,181,.06)">INSTALLED</span>'
+    : isNew(it) ? '<span class="kc-new">NEW RELEASE</span>' : '';
+  return '<article class="kcard">'
+    + '<a class="kc-head" href="#/detail/' + it.id + '" style="color:inherit">'
+    + (rank ? '<span class="rank-no">' + String(rank).padStart(2, '0') + '</span>' : '')
+    +   '<span class="kc-icon" style="color:' + it.c + ';background:' + it.c + '1a;border-color:' + it.c + '44">' + it.g + '</span>'
+    +   '<span class="kc-id"><b>' + it.name + '</b>'
+    +     '<span class="kc-sub">@' + String(it.author || 'rootvault').split('@')[0] + '<i>◆</i>' + fwLabel(it) + '<i>◆</i>' + (catOf(it.cat).label) + '</span>'
+    +   '</span>'
+    +   '<span class="kc-right">' + state0 + '<span class="kc-ver">v' + it.ver + '</span></span>'
+    + '</a>'
+    + '<p class="kc-desc">' + it.desc + '</p>'
+    + platChips(it)
+    + '<div class="kc-foot">'
+    +   '<span class="st">' + ic('star',12) + '<b>' + fmt(it.stars) + '</b></span>'
+    +   '<span class="st">' + ic('download',12) + '<b>' + fmt(it.dl) + '</b></span>'
+    +   '<span class="st">' + ic('clock',12) + daysAgo(it.date) + '</span>'
+    +   (local ? '<span class="st" style="color:' + (libUpdate(it) ? 'var(--accent)' : 'var(--dim)') + '">本地 v' + local + '</span>' : '')
+    +   '<a class="kc-read" href="#/detail/' + it.id + '">' + (upd ? 'Update' : ins ? 'Open' : 'Read') + ' ' + ic('arrow',12) + '</a>'
+    + '</div></article>';
+}
+function rowHTML(it){ return kcard(it); }
+function rankHTML(items){
+  return '<div class="rank-wrap">' + (items.length ? '<div class="list">' + items.map((it, i) => kcard(it, i + 1)).join('') + '</div>'
+    : '<div class="empty">' + ic('chart',26) + '<b>这个分类还没有模板</b><span>换一个分类看看</span></div>') + '</div>';
+}
+function listHTML(items){
+  if (!items.length) return '';
+  return '<div class="list">' + items.map(rowHTML).join('') + '</div>';
+}
+
+/* ===== 首页 ===== */
+function sortList(){
+  const arr = DB.slice();
+  if (state.sort === 'hot') arr.sort((a,b) => b.dl - a.dl);
+  else if (state.sort === 'new') arr.sort((a,b) => b.date.localeCompare(a.date));
+  else if (state.sort === 'star') arr.sort((a,b) => b.stars - a.stars);
+  else arr.sort((a,b) => (b.dl/1000 + b.stars) - (a.dl/1000 + a.stars));
+  return state.cat === 'all' ? arr : arr.filter(x => x.cat === state.cat);
+}
+function noticeHTML(a){
+  return '<div class="notice'+(a.level==='warn'?' warn':'')+'">'
+    + '<span class="n-i">'+ic(a.level==='warn'?'shield':'info',16)+'</span>'
+    + '<button class="n-b" data-act="open-ann">'
+    +   '<span class="n-k">'+(a.level==='warn'?'NOTICE · 重要':'NOTICE · 公告')+' · '+(a.date||'')+'</span>'
+    +   '<span class="n-t">'+a.title+'</span>'
+    +   '<span class="n-s">'+String(a.body||'').replace(/\s+/g,' ').slice(0,46)+'…</span>'
+    + '</button>'
+    + '<button class="n-x" data-act="dismiss-ann" aria-label="关闭公告">'+ic('close',12)+'</button>'
+    + '</div>';
+}
+/* ===== 安装器检测 / 模板源 ===== */
+state.inst = readJSON('rv.inst.v1', null);
+state.mods = {};
+state.modBusy = {};
+function installerText(){
+  const d = state.inst;
+  if (!d) return NATIVE ? '点「检测」读取本机 root 与安装器' : '浏览器预览，无法读取本机安装器';
+  if (d.root === false) return '未检测到 root · 需 Magisk / KernelSU / SukiSU / APatch';
+  const parts = [];
+  const isSuki = !!(d.sukisu) || /sukisu/i.test(d.uname || '') || /sukisu/i.test(d.managers || '');
+  if (d.magisk) parts.push('MAGISK ' + d.magisk);
+  if (isSuki) parts.push('SUKISU ' + (d.sukisu || d.ksu || '已安装'));
+  else if (d.ksu) parts.push('KernelSU ' + d.ksu);
+  if (d.apatch) parts.push('APatch ' + d.apatch);
+  if (!parts.length) parts.push('未发现 root 模块管理器');
+  parts.push(d.zygisk ? 'ZYGISK 已启用' : 'ZYGISK 未启用');
+  return parts.join(' · ');
+}
+function modOf(id){ return state.mods[id]; }
+function fetchMod(id, force){
+  if (!NATIVE || !NATIVE.moduleInfo) return;
+  if (state.modBusy[id]) return;
+  if (!force && state.mods[id]) return;
+  state.modBusy[id] = true;
+  try { NATIVE.moduleInfo(id, 'mid_' + id); } catch (e){ state.modBusy[id] = false; }
+}
+window.RVModuleDone = function(key, json){
+  const id = String(key || '').replace(/^mid_/, '');
+  state.modBusy[id] = false;
+  let d = {};
+  try { d = JSON.parse(json || '{}'); } catch (e) {}
+  state.mods[id] = d;
+  if (typeof state.dtab === 'string') paint();
+};
+function moduleBlock(it){
+  if (!NATIVE || !NATIVE.moduleInfo) return '';
+  const m = state.mods[it.id];
+  if (!m){ fetchMod(it.id); }
+  const stateTxt = !m ? '读取中…'
+    : !m.found ? (m.root === false ? '未检测到 root，读不到模块目录' : '模块目录里没找到 ' + it.id + '（可能还在 modules_update，重启后合并）')
+    : (m.removing ? '已排队卸载，重启后移除' : m.disabled ? '已停用（重启后彻底不加载）' : (m.pending ? '待重启合并到 /data/adb/modules' : '已启用'));
+  const dir = m && m.dir ? m.dir : '';
+  const btn = (act, label, extra) => '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="' + act + '" data-id="' + it.id + '" ' + (extra || '') + '>' + label + '</button>';
+  const actions = m && m.found
+    ? (m.disabled ? btn('mod-toggle', '启用', 'data-enable="1"') : btn('mod-toggle', '停用', 'data-enable="0"'))
+      + btn('mod-remove', '排队卸载')
+      + btn('mod-check', '刷新')
+    : btn('mod-check', '刷新');
+  return '<div class="block"><h3>本机模块</h3>'
+    + '<div class="setting"><div class="s-l"><b>' + stateTxt + '</b><span>' + (dir || '/data/adb/modules/' + it.id) + '</span></div>'
+    + '<span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">' + actions + '</span></div>'
+    + '<div class="note" style="margin-top:10px"><span class="nh">' + ic('info',13) + ' 说明</span><p>停用等价于在模块目录里放一个 disable 文件，重启后不再挂载；启用把它删掉。管理器的开关如果变灰，可以直接用这里操作。</p></div>'
+    + '</div>';
+}
+let instSeq = 0;
+function checkInstaller(){
+  if (!NATIVE || !NATIVE.installerInfo){
+    toast('浏览器预览读不到本机安装器，装 APK 后再试');
+    return;
+  }
+  toast('正在读取 root 与安装器…');
+  try { NATIVE.installerInfo('i' + (++instSeq)); } catch (e){ toast('检测失败'); }
+}
+window.RVInstallerDone = function(id, json){
+  try {
+    const d = JSON.parse(json || '{}');
+    state.inst = d;
+    writeJSON('rv.inst.v1', d);
+    paint();
+    if (d.root){
+      const who = d.magisk ? 'Magisk ' + d.magisk
+        : (d.sukisu || /sukisu/i.test(d.uname || '') || /sukisu/i.test(d.managers || '')) ? 'SukiSU ' + (d.sukisu || d.ksu || '')
+        : d.ksu ? 'KernelSU ' + d.ksu : d.apatch ? 'APatch ' + d.apatch : '';
+      toast('已检测到 root' + (who ? ' · ' + who : ''));
+    }
+    else toast('未检测到 root，只能下载 zip');
+  } catch (e){ toast('检测返回异常'); }
+};
+function openSource(){
+  state.modal = { kind:'src' };
+  renderModal();
+}
+function useSource(k){
+  state.src = k;
+  writeJSON('rv.src.v1', k);
+  state.modal = null;
+  document.getElementById('layer').innerHTML = '';
+  paint();
+  hydrate().then(() => toast(k === 'github' ? '已切换到 GitHub 镜像源' : k === 'custom' ? '已切换到自定义源' : '已切换回 Gitee 主源'));
+}
+function refreshSource(){
+  state.modal = null;
+  document.getElementById('layer').innerHTML = '';
+  toast('正在重新拉取索引…');
+  hydrate().then(() => toast(state.online ? '索引已刷新 · ' + DB.length + ' 个模板' : '拉取失败，仍用内置快照'));
+}
+
+/* ===== 排行榜 ===== */
+function viewRank(){
+  const tab = (id,label) => '<button class="tab" role="tab" aria-selected="'+(state.sort===id)+'" data-act="sort" data-sort="'+id+'">'+label+'</button>';
+  const items = sortList();
+  const rail = CATS.map(c => '<button class="chip" data-act="cat" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+c.label+'<span>'+catCount(c.id)+'</span></button>').join('');
+  return '<div class="lib-head"><h1>排行榜</h1><div class="sub">RANKING · ' + DB.length + ' ENTRIES</div></div>'
+    + '<div class="rail" role="group" aria-label="分类">' + rail + '</div>'
+    + '<div class="tabs" role="tablist">' + tab('trend','趋势') + tab('hot','热门') + tab('new','最新') + tab('star','收藏') + '</div>'
+    + rankHTML(items)
+    + '<div class="foot"><b>ROOTVAULT</b> · RANKING<br>排序依据：趋势按刷入与收藏加权，热门按刷入量，最新按发布日期，收藏按收藏数</div>';
+}
+
+/* ===== 应用库 ===== */
+function viewLib(){
+  const all = DB.filter(it => libVer(it));
+  const upd = all.filter(libUpdate);
+  const only = all.filter(it => !isInstalled(it));
+  const favs = DB.filter(x => state.fav.has(x.id));
+  const k = state.ltab2 || 'all';
+  const seg = [['all','全部',all.length],['upd','可更新',upd.length],['only','仅下载',only.length],['fav','收藏',favs.length]]
+    .map(([id,l,n]) => '<button class="tab" role="tab" aria-selected="'+(k===id)+'" data-act="ltab2" data-tab="'+id+'">'+l+' '+n+'</button>').join('');
+  const items = k === 'upd' ? upd : k === 'only' ? only : k === 'fav' ? favs : all;
+  const empty = '<div class="empty">'+ic('grid',26)+'<b>' + (k==='upd' ? '应用库里都是最新版本' : '应用库还是空的') + '</b><span>'
+    + (k==='upd' ? '有模板发布新版本后会出现在这里。' : '刷入或下载过的模板都会留在这里，方便对比版本。') + '</span><a class="btn btn-ghost" href="#/rank">去排行榜看看</a></div>';
+  return '<div class="lib-head"><h1>应用库</h1><div class="sub">LIBRARY · ' + all.length + ' LOCAL · ' + upd.length + ' UPDATE</div></div>'
+    + '<div class="lib-stats">'
+    +   '<div><b>'+all.length+'</b><span>已获取</span></div>'
+    +   '<div><b>'+all.filter(isInstalled).length+'</b><span>已刷入</span></div>'
+    +   '<div class="hot"><b>'+upd.length+'</b><span>可更新</span></div>'
+    + '</div>'
+    + '<div class="tabs" role="tablist" style="margin-bottom:0">'+seg+'</div>'
+    + (items.length ? '<div class="list" style="padding-top:12px">' + items.map(it => kcard(it, 0, libVer(it))).join('') + '</div>' : empty)
+    + '<div class="foot"><b>ROOTVAULT</b> · LIBRARY<br>记录保存在本机；卸载重装会清空</div>';
+}
+
+function viewHome(){
+  const hero = DB.find(x => x.id === 'qingyun') || DB[0];
+  const ann = currentAnn();
+  const rest = sortList();
+  const rail = CATS.map(c => '<button class="chip" data-act="cat" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+c.label+'<span>'+catCount(c.id)+'</span></button>').join('');
+  const tab = (id,label) => '<button class="tab" role="tab" aria-selected="'+(state.sort===id)+'" data-act="sort" data-sort="'+id+'">'+label+'</button>';
+  return ''
+  + (ann ? noticeHTML(ann) : '')
+  + '<section class="hero">'
+  +   '<img class="hero-img" src="'+HERO_IMG+'" alt="主板与芯片的微距特写">'
+  +   '<div class="hero-in">'
+  +     '<span class="badge">本期精选 / 01</span>'
+  +     '<h1>'+hero.name+'<em>'+(hero.en||'')+'</em></h1>'
+  +     '<p>'+hero.desc+'</p>'
+  +     '<div class="hero-meta"><b>签名已校验</b><span class="sep">/</span><span>'+hero.ver+'</span><span class="sep">/</span><span>'+hero.size+'</span><span class="sep">/</span><span>'+fmt(hero.dl)+' 次刷入</span></div>'
+  +     '<div class="hero-cta"><a class="btn btn-primary" href="#/detail/'+hero.id+'">查看模板 '+ic('arrow',15)+'</a><a class="btn btn-ghost" href="#/detail/'+hero.id+'#flash">刷入说明</a></div>'
+  +   '</div>'
+  + '</section>'
+  + '<div class="rail" role="group" aria-label="模板分类">'+rail+'</div>'
+  + '<div class="sec-head"><h2>编辑推荐</h2><small>picked by hand</small></div>'
+  + '<div class="duo">'
+  +   '<a class="card" href="#/detail/pioneer"><img class="card-bg" src="'+LAYER_IMG+'" alt=""><small>TOOL / 备份</small><b>拓荒备份</b><span>刷机前先留退路</span></a>'
+  +   '<a class="card" href="#/detail/polar"><small>UI / 深色</small><b>极夜深色</b><span>把系统灰阶对齐</span></a>'
+  + '</div>'
+  + '<div class="sec-head" style="padding-top:20px"><h2>模板榜单</h2><small>'+sortList().length+' entries</small></div>'
+  + '<div class="tabs" role="tablist">'+tab('trend','趋势')+tab('hot','热门')+tab('new','最新')+tab('star','收藏')+'</div>'
+  + listHTML(rest)
+  + '<div class="foot"><b>ROOTVAULT</b> · 原型演示<br>模板与数据均为示例，刷入前请自行备份分区</div>';
+}
+
+/* ===== 详情 ===== */
+function viewDetail(id){
+  const it = byId(id);
+  if (!it) return '<div class="empty"><b>模板不存在</b><span>它可能已被作者下架，或链接有误。</span><a class="btn btn-ghost" href="#/home">回到首页</a></div>';
+  const ins = isInstalled(it), upd = hasUpdate(it);
+  const fav = state.fav.has(it.id);
+  const r = RISK[it.risk];
+  state.dockId = it.id;
+
+  const tabs = [['about','概览'],['flash','刷入'],['log','更新日志']].map(([k,l]) =>
+    '<button class="seg-tab" role="tab" aria-selected="'+(state.dtab===k)+'" data-act="dtab" data-tab="'+k+'">'+l+'</button>').join('');
+
+  let body = '';
+  if (state.dtab === 'about'){
+    body = '<div class="block"><h3>模板说明</h3>' + it.about.map(p => '<p>'+p+'</p>').join('') + '</div>'
+      + '<div class="block"><h3>包含内容</h3><ul class="checks">' + it.inc.map(x => '<li>'+ic('check',14)+'<span>'+x+'</span></li>').join('') + '</ul></div>'
+      + '<div class="block"><h3>兼容性</h3><dl class="kv">' + it.comp.map(([k,v]) => '<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('') + '</dl></div>'
+      + '<div class="block"><h3>风险与回滚</h3><div class="note '+(it.risk==='high'?'danger':'')+'">'
+      +   '<span class="nh"><span class="dot" style="background:'+r[1]+'"></span>'+r[0]+'</span><p>'+it.riskNote+'</p></div></div>'
+      + '<div class="block"><h3>来源</h3><dl class="kv">'
+      +   '<div><dt>作者</dt><dd>'+it.author+'</dd></div>'
+      +   '<div><dt>模板源</dt><dd>vault.rootindex.dev</dd></div>'
+      +   '<div><dt>签名</dt><dd style="color:#4FD1B5">sha256 已校验</dd></div>'
+      +   '<div><dt>最近更新</dt><dd>'+it.date+'</dd></div>'
+      + '</dl></div>';
+  } else if (state.dtab === 'flash'){
+    const steps = (it.steps && it.steps.length ? it.steps : DEFAULT_STEPS);
+    body = moduleBlock(it) + '<div class="block"><h3>刷入前确认</h3>'
+      + '<div class="note"><span class="nh">'+ic('info',13)+' 前置条件</span><p>'+it.req+'</p></div></div>'
+      + '<div class="block"><h3>刷入步骤</h3><div class="steps">'
+      + steps.map((s,i) => '<div class="step"><span class="step-n">'+String(i+1).padStart(2,'0')+'</span><div class="step-b"><b>'+s.t+'</b>'
+          + (s.d ? '<span>'+s.d+'</span>' : '')
+          + (s.cmd ? '<div class="code"><code>'+s.cmd.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</code><button class="cp" data-act="copy" data-copy="'+s.cmd.replace(/"/g,'&quot;')+'" aria-label="复制命令">'+ic('copy',13)+'</button></div>' : '')
+          + '</div></div>').join('')
+      + '</div></div>'
+      + '<div class="block"><h3>卸载</h3><p>在 Magisk / KernelSU 的模块列表里移除「'+it.name+'」，重启即可。涉及系统分区的模板，请先用「拓荒备份」还原对应分区。</p></div>'
+      + '<div class="block"><div class="note danger"><span class="nh">'+ic('shield',13)+' 提醒</span><p>刷入任何模板前先备份 boot 与 persist 分区。数据无价，回滚脚本比后悔有用。</p></div></div>';
+  } else {
+    body = '<div class="log-list">' + it.log.map((l,i) =>
+        '<div class="log-item"><div class="log-v"><b>v'+l.v+'</b><span>'+l.date+'</span>'+(i===0?'<span class="new">最新</span>':'')+'</div>'
+        + '<ul>'+l.items.map(x => '<li>'+x+'</li>').join('')+'</ul></div>').join('')
+      + '</div>';
+  }
+
+  return ''
+  + '<div class="d-top"><a class="back" href="#/home">'+ic('back',16)+' 返回</a>'
+  +   '<span class="meta" style="font-size:9.5px">'+(ins?'已安装 '+state.installed[it.id]:'未安装')+'</span></div>'
+  + '<div class="d-head">'+tile(it,true)
+  +   '<div class="d-head-txt"><h1>'+it.name+'</h1><span class="sub">'+(it.en||'')+'</span>'
+  +     '<span class="by">'+it.author+' · '+catOf(it.cat).label+'</span>'
+  +     '<div class="tags"><span class="tag">'+(it.ver)+'</span><span class="tag">'+it.size+'</span><span class="tag" style="color:'+r[1]+';border-color:'+r[1]+'55">'+r[0]+'</span></div>'
+  +   '</div></div>'
+  + '<div class="stats">'
+  +   '<div class="stat"><b>'+fmt(it.dl)+'</b><span>刷入</span></div>'
+  +   '<div class="stat"><b>'+fmt(it.stars)+'</b><span>收藏</span></div>'
+  +   '<div class="stat"><b>'+it.size.replace(' ','')+'</b><span>体积</span></div>'
+  +   '<div class="stat"><b>'+daysAgo(it.date)+'</b><span>更新</span></div>'
+  + '</div>'
+  + '<div class="seg" role="tablist">'+tabs+'</div>'
+  + '<div class="d-body">'+body+'</div>';
+}
+function viewDock(id){
+  const it = byId(id); if (!it) return '';
+  const ins = isInstalled(it), upd = hasUpdate(it), fav = state.fav.has(it.id);
+  return '<button class="fav" data-act="fav" data-id="'+it.id+'" aria-pressed="'+fav+'" aria-label="收藏">'+ic('heart',19)+'</button>'
+    + '<button class="btn btn-primary" data-act="install" data-id="'+it.id+'">'+ic('download',17)
+    + (upd ? ' 更新到 '+it.ver : (ins ? ' 重新刷入 ' : ' 刷入模板 '))
+    + '<small>'+(it.size)+'</small></button>';
+}
+
+/* ===== 下载镜像 ===== */
+function mirrorLatency(m){
+  if (m.id === 'custom') return '<span>使用自定义前缀</span>';
+  const sp = state.speed[m.id];
+  if (sp === 'bad') return '<span class="bad">（不可用）</span>';
+  if (typeof sp === 'number') return '<span>距你 ' + sp + ' ms</span>';
+  return '<span>未测速</span>';
+}
+function mirrorRow(m){
+  const on = state.mirror === m.id;
+  return '<button class="mir-row" role="radio" aria-checked="' + on + '" data-act="pick-mirror" data-mid="' + m.id + '">'
+    + '<span class="mr-t"><b>' + m.name + (m.id === 'gitee' ? ' <em>官方</em>' : '') + '</b>' + mirrorLatency(m) + '</span>'
+    + '<span class="mir-box"></span></button>';
+}
+function viewMirror(){
+  const official = MIRRORS.filter(m => m.official);
+  const community = MIRRORS.filter(m => !m.official && m.id !== 'custom');
+  const custom = MIRRORS.find(m => m.id === 'custom');
+  const active = getMirror(state.mirror);
+  return ''
+  + '<div class="d-top"><a class="back" href="#/library">' + ic('back',16) + ' 我的</a>'
+  +   '<button class="speed" data-act="test-speed">' + ic('refresh',13) + ' 测速</button></div>'
+  + '<div class="mir-head"><div><h1>下载镜像</h1><div class="sub">MIRROR ROUTING · ' + REPO_SLUG + '</div></div></div>'
+  + '<div class="mir-sec"><span class="bar"></span><h2>官方</h2><small>OFFICIAL</small><span class="rule"></span></div>'
+  + '<div class="mir-block">'
+  +   '<button class="mir-row" data-act="test-speed"><span class="mr-t"><b>选择最快</b><span>测量每个镜像，选择响应最快的一条</span></span><span class="mir-box" style="border-color:var(--line2);background:none;display:grid;place-items:center;color:var(--dim)">' + ic('refresh',11) + '</span></button>'
+  +   official.map(mirrorRow).join('')
+  + '</div>'
+  + '<div class="mir-sec"><span class="bar"></span><h2>社区</h2><small>COMMUNITY</small><span class="rule"></span></div>'
+  + '<div class="mir-block">'
+  +   community.map(mirrorRow).join('')
+  +   mirrorRow(custom)
+  + '</div>'
+  + '<div class="custom-box"><input id="mirror-custom" type="url" inputmode="url" placeholder="https://your-mirror.example.com/" value="' + String(state.customMirror || '').replace(/"/g,'&quot;') + '"><button class="speed" data-act="save-custom" style="height:38px">保存</button></div>'
+  + '<div class="mir-note">当前线路：<code>' + (active.prefix || '未设置') + '</code><br>模板包有 Gitee 与 GitHub 两份：直连走 Gitee，社区线路走 GitHub 加速；任一线路失败会自动回退官方直连。</div>'
+  + '<div class="foot">测速会访问各节点首页，结果只代表当下网络<br><b>ROOTVAULT</b> · MIRROR</div>';
+}
+async function testMirrors(silent){
+  if (state.testing) return;
+  state.testing = true;
+  if (!silent) toast('正在测速…');
+  const list = MIRRORS.filter(m => m.id !== 'custom' && m.probe);
+  await Promise.all(list.map(async function(m){
+    const t0 = performance.now();
+    const r = await nGet(m.probe, 4000);
+    const dt = Math.round(performance.now() - t0);
+    state.speed[m.id] = r ? dt : 'bad';
+  }));
+  state.testing = false;
+  writeJSON('rv.speed.v1', state.speed);
+  paint(); if (!silent) toast('测速完成');
+  const best = list.filter(m => typeof state.speed[m.id] === 'number').sort((a,b) => state.speed[a.id] - state.speed[b.id])[0];
+  if (best && !silent) toast('最快：' + best.name + ' · ' + state.speed[best.id] + 'ms');
+}
+function pickFastest(){
+  const list = MIRRORS.filter(m => m.id !== 'custom' && typeof state.speed[m.id] === 'number');
+  if (!list.length){ testMirrors(); return; }
+  list.sort((a,b) => state.speed[a.id] - state.speed[b.id]);
+  state.mirror = list[0].id;
+  writeJSON('rv.mirror.v1', state.mirror);
+  paint(); toast('已切换到 ' + list[0].name);
+}
+
+/* ===== 搜索 ===== */
+function searchResult(q){
+  const k = q.trim().toLowerCase();
+  if (!k) return DB.slice().sort((a,b) => b.date.localeCompare(a.date));
+  return DB.filter(it => (it.name + it.en + it.desc + it.author + (it.hot||[]).join('') + it.ver).toLowerCase().includes(k));
+}
+function resultsHTML(items){
+  if (!items.length) return '<div class="empty">'+ic('pkg',30)+'<b>没有匹配的模板</b><span>换个关键词试试，比如「调度」「字体」「Zygisk」，或者直接浏览分类。</span></div>';
+  return '<div class="res-count"><span>'+items.length+' 个结果</span><span>按更新时间</span></div>' + listHTML(items);
+}
+function viewSearch(){
+  return '<div class="search-wrap"><div class="field">'+ic('search',17)
+    + '<input id="q" type="search" inputmode="search" placeholder="搜索模板、作者或标签" value="'+state.q.replace(/"/g,'&quot;')+'" aria-label="搜索模板">'
+    + (state.q ? '<button class="clear" data-act="clear-q" aria-label="清空">'+ic('close',12)+'</button>' : '')
+    + '</div></div>'
+    + '<div class="recent"><button class="chip" data-act="pick-q" data-q="调度">调度</button><button class="chip" data-act="pick-q" data-q="温控">温控</button><button class="chip" data-act="pick-q" data-q="字体">字体</button><button class="chip" data-act="pick-q" data-q="Zygisk">Zygisk</button><button class="chip" data-act="pick-q" data-q="备份">备份</button><button class="chip" data-act="pick-q" data-q="省电">省电</button></div>'
+    + '<div id="search-results">'+resultsHTML(searchResult(state.q))+'</div>';
+}
+
+/* ===== 我的 ===== */
+function viewLibrary(){
+  const installed = DB.filter(isInstalled);
+  const favs = DB.filter(x => state.fav.has(x.id));
+  const updates = installed.filter(hasUpdate);
+  const seg = [['installed','已安装',installed.length],['fav','收藏',favs.length],['updates','可更新',updates.length]]
+    .map(([k,l,n]) => '<button class="tab" role="tab" aria-selected="'+(state.ltab===k)+'" data-act="ltab" data-tab="'+k+'">'+l+' '+n+'</button>').join('');
+  let items = installed, emptyHtml = '';
+  if (state.ltab === 'fav') items = favs;
+  if (state.ltab === 'updates') items = updates;
+
+  if (!items.length){
+    const msg = state.ltab === 'installed' ? ['还没有安装任何模板', '模板刷入后会出现在这里，方便检查版本与更新。']
+      : state.ltab === 'fav' ? ['收藏夹是空的', '在模板详情页点一下收藏，之后在这里集中查看。']
+      : ['所有模板都是最新版本', '有可用更新时会在这里提醒。'];
+    emptyHtml = '<div class="empty">'+ic('pkg',28)+'<b>'+msg[0]+'</b><span>'+msg[1]+'</span><a class="btn btn-ghost" href="#/home">去首页看看</a></div>';
+  }
+
+  const hasUpd = !!(state.update && state.update.versionCode > APP.code);
+  let devText = '浏览器预览环境';
+  try {
+    if (NATIVE && NATIVE.deviceInfo){
+      const d = JSON.parse(NATIVE.deviceInfo());
+      devText = (d.brand ? d.brand + ' ' : '') + (d.model || 'Unknown') + ' · Android ' + d.sdk;
+    }
+  } catch (e) {}
+  return '<div class="lib-head"><h1>我的</h1><div class="sub">PROFILE · '+DB.length+' TEMPLATES</div></div>'
+    + '<div class="ver-card">'
+    +   '<div class="vc-top"><div><b>ROOTVAULT</b><span>v' + APP.name + ' · BUILD ' + APP.code + ' · ' + (NATIVE ? 'Android' : 'Web 预览') + '</span></div>'
+    +     '<span class="vc-badge' + (hasUpd ? ' on' : '') + '">' + (hasUpd ? '可更新 v' + state.update.versionName : '已是最新') + '</span></div>'
+    +   '<div class="vc-actions"><button class="btn btn-ghost" data-act="check-update">检查更新</button>'
+    +     '<a class="btn btn-ghost" href="#/mirror">下载镜像</a></div>'
+    +   '<div class="vc-note">' + (state.update ? '远端索引 v' + state.update.versionName + ' · build ' + state.update.versionCode + (state.online ? '' : ' · 缓存') : '还没取到远端版本') + '</div>'
+    + '</div>'
+    + '<div class="lib-stats">'
+    +   '<div><b>'+installed.length+'</b><span>已安装</span></div>'
+    +   '<div><b>'+favs.length+'</b><span>收藏</span></div>'
+    +   '<div class="hot"><b>'+updates.length+'</b><span>可更新</span></div>'
+    + '</div>'
+    + '<a class="setting" href="#/lib"><div class="s-l"><b>应用库</b><span>' + (installed.length ? installed.length + ' 个已刷入 · ' + updates.length + ' 个可更新' : '刷过或只下载过的模板都会记在这里') + '</span></div><span class="meta">' + ic('arrow',14) + '</span></a>'
+    + '<div class="panel-b">'
+    +   '<button class="setting" data-act="open-ann-latest"><div class="s-l"><b>公告</b><span>' + (state.ann[0] ? state.ann[0].date + ' · ' + state.ann[0].title : '暂无公告') + '</span></div><span class="meta">' + ic('arrow',14) + '</span></button>'
+    +   '<a class="setting" href="#/mirror"><div class="s-l"><b>下载镜像</b><span>' + getMirror(state.mirror).name + ' · 测速与自定义前缀</span></div><span class="meta">' + ic('arrow',14) + '</span></a>'
+    + '</div>'
+    + '<div class="sec-head" style="padding-top:24px"><h2>环境</h2><small>runtime</small></div>'
+    + '<div class="panel-b">'
+    +   '<div class="setting"><div class="s-l"><b>运行设备</b><span>' + devText + '</span></div><span class="meta">' + (NATIVE ? 'NATIVE' : 'WEB') + '</span></div>'
+    +   '<div class="setting"><div class="s-l"><b>模块管理器</b><span>' + installerText() + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="check-installer">检测</button></div>'
+    +   '<div class="setting"><div class="s-l"><b>模板源</b><span>' + (state.online ? '在线索引 · ' : '内置快照 · ') + DB.length + ' 个模板 · ' + (state.src === 'mirror' ? 'GitHub 镜像' : 'Gitee 主源') + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="open-src">管理</button></div>'
+    +   '<div class="setting"><div class="s-l"><b>自动检查更新</b><span>后台每周检查一次</span></div><button class="switch" role="switch" aria-checked="'+!!state.ui.autoUpdate+'" aria-label="自动检查更新" data-act="toggle-auto"></button></div>'
+    +   '<div class="setting"><div class="s-l"><b>清空本地记录</b><span>只清除本机收藏与安装标记</span></div><button class="danger-txt" data-act="reset">清空</button></div>'
+    + '</div>'
+    + '<div class="foot"><b>ROOTVAULT</b> · '+DB.length+' TEMPLATES<br>本地记录只保存在这台设备上</div>';
+}
+
+/* ===== 渲染 ===== */
+function paint(){
+  const raw = (location.hash || '#/home').replace(/^#/, '');
+  const seg = raw.split('/').filter(Boolean);
+  const route = seg[0] || 'home';
+  const id = (seg[1] || '').split('#')[0];
+  document.body.dataset.route = route;
+
+  const view = document.getElementById('view');
+  const dock = document.getElementById('dock');
+
+  if (route === 'detail') { view.innerHTML = viewDetail(id); dock.innerHTML = viewDock(id); }
+  else if (route === 'search') { view.innerHTML = viewSearch(); dock.innerHTML = ''; }
+  else if (route === 'lib') { view.innerHTML = viewLib(); dock.innerHTML = ''; }
+  else if (route === 'rank') { view.innerHTML = viewRank(); dock.innerHTML = ''; }
+  else if (route === 'library' || route === 'me') { view.innerHTML = viewLibrary(); dock.innerHTML = ''; }
+  else if (route === 'mirror') { view.innerHTML = viewMirror(); dock.innerHTML = '';
+    if (!state.speedInit){ state.speedInit = true; setTimeout(function(){ testMirrors(true); }, 450); } }
+  else { view.innerHTML = viewHome(); dock.innerHTML = ''; }
+
+  const tb = document.getElementById('tape-build');
+  if (tb) tb.textContent = 'v' + APP.name;
+  const tc = document.getElementById('tape-count');
+  if (tc) tc.textContent = DB.length + ' 个模板';
+  updateTape();
+
+  document.querySelectorAll('.navi').forEach(a => {
+    const k = a.dataset.nav;
+    const on = (k === 'home' && (route === 'home' || route === 'detail'))
+      || (k === 'lib' && route === 'lib')
+      || (k === 'me' && (route === 'me' || route === 'library' || route === 'mirror'))
+      || (k !== 'home' && k !== 'lib' && k !== 'me' && k === route);
+    if (on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+
+  if (state.lastHash !== raw){ window.scrollTo({top:0, behavior:'auto'}); state.lastHash = raw; }
+  if (route !== 'detail') state.dockId = null;
+}
+
+/* ===== 弹层：刷入流程 ===== */
+function modeLabel(m){ return m === 'magisk' ? 'Magisk' : m === 'ksu' ? 'KernelSU' : m === 'sukisu' ? 'SukiSU' : m === 'apatch' ? 'APatch' : '手动导出'; }
+function logFor(it, mode, upd){
+  const name = it.id + '-' + it.ver + '.zip';
+  const head = [
+    {c:'c', v:'$ rv install ' + it.id + ' --mode ' + mode + (upd ? ' --upgrade' : '')},
+    {c:'d', v:'# ' + new Date().toISOString().slice(0,19).replace('T',' ')},
+    {c:'', v:'> 读取模板清单 module.prop ............ ok'},
+    {c:'', v:'> 校验 sha256 ....................... ok'},
+    {c:'', v:'> 检查安装器 ' + modeLabel(mode) + ' 可用性 ...... ok'}
+  ];
+  const mid = upd
+    ? [{c:'', v:'> 备份当前版本 v' + state.installed[it.id] + ' .......... ok'},
+       {c:'', v:'> 解压到 /data/adb/modules_update/' + it.id}]
+    : [{c:'', v:'> 解压到 /data/adb/modules/' + it.id}];
+  const tail = [
+    {c:'', v:'> 写入 ' + (it.inc.length) + ' 个组件，设置权限 0755'},
+    {c:'', v:'> 执行 customize.sh ................. ok'},
+    {c:'w', v:'! 需要重启后生效，请勿在刷入后直接断电'},
+    {c:'o', v:'> 完成。' + it.name + ' v' + it.ver + ' 已就绪'}
+  ];
+  return head.concat(mid, tail);
+}
+function detectedMode(){
+  const d = state.inst || {};
+  if (d.magisk) return 'magisk';
+  if (d.sukisu || /sukisu/i.test(d.uname || '') || /sukisu/i.test(d.managers || '')) return 'sukisu';
+  if (d.ksu) return 'ksu';
+  if (d.apatch) return 'apatch';
+  return 'magisk';
+}
+function openSheet(id, forceUpd){
+  const it = byId(id); if (!it) return;
+  state.sheet = { id, mode:detectedMode(), phase:'choose', lines:[], upd: !!(forceUpd || hasUpdate(it)) };
+  renderSheet();
+}
+function closeSheet(){
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  state.sheet = null;
+  document.getElementById('layer').innerHTML = '';
+}
+function renderSheet(){
+  const s = state.sheet; if (!s) return;
+  const it = byId(s.id);
+  let html = '';
+  if (s.phase === 'choose'){
+    const m = (k, title, sub, tag) => '<button class="mode" role="radio" aria-checked="'+(s.mode===k)+'" data-act="mode" data-mode="'+k+'">'
+      + '<span class="radio"></span><span class="m-t"><b>'+title+'</b><span>'+sub+'</span></span>' + (tag ? '<span class="m-tag">'+tag+'</span>' : '') + '</button>';
+    html = '<div class="grab"></div>'
+      + '<h2>'+ic('download',17)+' ' + (s.upd ? '更新 ' : '刷入 ') + it.name + '</h2>'
+      + '<div class="sh-sub">' + it.id + ' · v' + it.ver + ' · ' + it.size + ' · sha256 已校验</div>'
+      + '<div class="modes" role="radiogroup" aria-label="安装方式">'
+      +   m('magisk','Magisk','通过 magisk --install-module 安装', detectedMode()==='magisk' ? '当前' : '')
+      +   m('ksu','KernelSU','ksud module install，需 1.0+', detectedMode()==='ksu' ? '当前' : '')
+      +   m('sukisu','SukiSU','ksud module install，SukiSU / SukiSU Nova 通用', detectedMode()==='sukisu' ? '当前' : '')
+      +   m('apatch','APatch','apd module install，需 APatch 支持模块', detectedMode()==='apatch' ? '当前' : '')
+      +   m('manual','手动导出','只把 zip 保存到 Download，稍后自己刷')
+      + '</div>'
+      + '<div class="note"><span class="nh">'+ic('info',13)+' 说明</span><p>' + (s.upd ? '会先备份当前版本，失败可回滚。' : '刷入前建议先用「拓荒备份」保存 boot 与 persist 分区。') + '</p></div>'
+      + '<div class="sheet-foot"><button class="btn btn-ghost" data-act="sheet-close">取消</button>'
+      +   '<button class="btn btn-primary" data-act="run">' + (s.mode==='manual' ? '导出 zip' : '开始刷入') + '</button></div>';
+  } else if (s.phase === 'run'){
+    html = '<div class="grab"></div>'
+      + '<h2>'+ic('term',17)+' 刷入中 · ' + modeLabel(s.mode) + '</h2>'
+      + '<div class="sh-sub">请勿锁屏或切换应用</div>'
+      + '<div class="term" id="term">' + s.lines.map(l => '<div class="'+l.c+'">'+l.v.replace(/</g,'&lt;')+'</div>').join('') + '</div>';
+  } else if (s.phase === 'error'){
+    html = '<div class="grab"></div>'
+      + '<h2>'+ic('shield',17)+' 下载失败</h2>'
+      + '<div class="sh-sub">' + String(s.err || '未知错误').replace(/</g,'&lt;') + '</div>'
+      + '<div class="note danger" style="margin-top:14px"><span class="nh">'+ic('info',13)+' 可能的原因</span><p>网络不通、镜像节点不可用，或该模板的安装包尚未发布。换一条线路通常就能解决。</p></div>'
+      + '<div class="sheet-foot"><button class="btn btn-ghost" data-act="sheet-close">关闭</button>'
+      + '<a class="btn btn-ghost" href="#/mirror">换线路</a>'
+      + '<button class="btn btn-primary" data-act="run">重试</button></div>';
+  } else {
+    html = '<div class="grab"></div>'
+      + '<div class="done-box' + (s.warn ? ' warn' : '') + '"><span class="ring">'+ic('check',24)+'</span>'
+      +   '<b>' + (s.doneTitle || ('已刷入 v' + it.ver)) + '</b>'
+      +   '<span>' + (s.doneSub || (s.mode === 'manual' ? 'zip 已保存到 /sdcard/Download/' : '模板已写入模块目录，重启设备后生效。')) + '</span></div>'
+      + '<div class="note ok" style="margin-top:10px"><span class="nh">'+ic('shield',13)+' 下一步</span><p>重启后在安装器模块列表核对版本号；若出现异常，移除模块并重启即可回滚。</p></div>'
+      + '<div class="sheet-foot"><button class="btn btn-ghost" data-act="sheet-close">关闭</button><a class="btn btn-primary" href="#/library">去我的模板库</a></div>';
+  }
+  document.getElementById('layer').innerHTML = '<div class="mask" data-act="mask"><div class="sheet" role="dialog" aria-modal="true">' + html + '</div></div>';
+  if (s.phase === 'run'){ const t = document.getElementById('term'); if (t) t.scrollTop = t.scrollHeight; }
+}
+function runInstall(){
+  const s = state.sheet; if (!s) return;
+  s.phase = 'run'; s.lines = []; s.retried = false;
+  const it = byId(s.id);
+  s.lines.push({c:'c', v:'$ rv get ' + it.id + ' --mode ' + s.mode});
+  startDownload(it, s);
+}
+function startDownload(it, s){
+  const url = buildUrl(it);
+  const manual = s.mode === 'manual';
+  s.lines.push({c:'d', v:'# ' + url});
+  s.lines.push({c:'', v:'> 线路 ' + getMirror(state.mirror).name});
+  renderSheet();
+
+  if (NATIVE && NATIVE.download){
+    s.lines.push({c:'w', v:'> 正在下载，请保持网络连接…'});
+    renderSheet();
+    setTimeout(function(){
+      try { NATIVE.download(url, it.id + '-' + it.ver + '.zip', manual); }
+      catch (e){ onDownloadFail('无法调用下载器'); }
+    }, 120);
+    return;
+  }
+  s.lines.push({c:'w', v:'! 浏览器预览，跳过真实下载'});
+  s.demo = true;
+  flashSeq(it, s);
+}
+function onDownloadFail(msg){
+  const s = state.sheet; if (!s) return;
+  const it = byId(s.id);
+  if (it && !s.retried && state.mirror !== 'gitee'){
+    s.retried = true;
+    s.lines.push({c:'w', v:'! 线路失败：' + (msg || '下载失败')});
+    s.lines.push({c:'', v:'> 自动回退 Direct Gitee 重试'});
+    state.mirror = 'gitee';
+    writeJSON('rv.mirror.v1', 'gitee');
+    renderSheet();
+    setTimeout(function(){ startDownload(it, s); }, 250);
+    return;
+  }
+  s.phase = 'error'; s.err = msg || '下载失败';
+  renderSheet();
+}
+function onDownloadOk(name, path){
+  const s = state.sheet; if (!s || s.phase !== 'run') return;
+  const it = byId(s.id); if (!it) return;
+  s.lines.push({c:'o', v:'> 下载完成 · ' + name});
+  if (path) s.lines.push({c:'d', v:'  ' + path});
+  libPut(it, s.mode === 'manual' ? 'zip' : 'flash');
+  if (s.mode === 'manual'){
+    s.phase = 'done';
+    s.doneTitle = '已导出 zip';
+    s.doneSub = '文件已保存到 Downloads，可到 Magisk / KernelSU 里手动安装。';
+    renderSheet(); paint();
+    return;
+  }
+  let root = false;
+  try { root = !!(NATIVE && NATIVE.hasRoot && NATIVE.hasRoot()); } catch (e) { root = false; }
+  if (!root){
+    s.phase = 'done';
+    s.doneTitle = '已下载，未刷入';
+    s.warn = true;
+    s.doneSub = '这台设备没有检测到 root 权限。zip 已经存好，装好 Magisk / SukiSU 后再回来刷入。';
+    renderSheet(); paint();
+    return;
+  }
+  s.lines.push({c:'', v:'> root 已授权，调用 ' + modeLabel(s.mode) + ' 安装…'});
+  renderSheet();
+  let out = '';
+  try { out = (NATIVE.installModule ? NATIVE.installModule(path, s.mode) : '') || ''; } catch (e) { out = String(e); }
+  const ok = /done|success|installed|完成|Installing/i.test(out) && !/error|failed|失败/i.test(out);
+  if (ok){
+    const tail = out.trim().split('\n').filter(Boolean).slice(-1)[0] || 'ok';
+    s.lines.push({c:'o', v:'> ' + tail});
+    state.installed[it.id] = it.ver;
+    writeJSON(KEY_INS, state.installed);
+    s.phase = 'done';
+    s.doneTitle = (s.upd ? '已更新到 v' : '已刷入 v') + it.ver;
+    s.doneSub = modeLabel(s.mode) + ' 已接管，重启设备后生效。重启前管理器里可能只显示「卸载」，详情 → 刷入 里可以看模块目录状态。';
+    renderSheet(); paint();
+    toast(it.name + ' 已' + (s.upd ? '更新' : '刷入'));
+  } else {
+    s.lines.push({c:'w', v:'! ' + (out.trim() || '安装器没有返回结果')});
+    s.phase = 'error';
+    s.err = '安装器执行失败，可改用 Magisk 手动安装';
+    renderSheet();
+  }
+}
+window.RVDownloadDone = onDownloadOk;
+window.RVDownloadFailed = function(name, err){ onDownloadFail(err); };
+window.RVUpdateReady = function(name){ toast('安装包已下载，正在调起安装器'); };
+window.RVUpdateFailed = function(err){ toast('更新失败：' + err); };
+
+function flashSeq(it, s){
+  const seq = logFor(it, s.mode, s.upd);
+  let i = 0;
+  renderSheet();
+  if (state.timer) clearInterval(state.timer);
+  state.timer = setInterval(function(){
+    if (!state.sheet || state.sheet !== s){ clearInterval(state.timer); state.timer = null; return; }
+    if (i < seq.length){
+      s.lines.push(seq[i++]);
+      const t = document.getElementById('term');
+      if (t){
+        t.insertAdjacentHTML('beforeend', '<div class="'+seq[i-1].c+'">'+seq[i-1].v.replace(/</g,'&lt;')+'</div>');
+        t.scrollTop = t.scrollHeight;
+      }
+    } else {
+      clearInterval(state.timer); state.timer = null;
+      const manual = s.mode === 'manual';
+      if (!manual && !s.demo){
+        state.installed[it.id] = it.ver;
+        writeJSON(KEY_INS, state.installed);
+      }
+      s.phase = 'done';
+      if (s.demo){
+        s.doneTitle = '演示完成';
+        s.doneSub = '浏览器预览不会真正写入设备；装成 APK 后，同一套流程会调用 Magisk。';
+      } else if (manual){
+        s.doneTitle = '已导出 zip';
+        s.doneSub = '文件已保存到 Downloads，可到 Magisk / KernelSU 里手动安装。';
+      } else {
+        s.doneTitle = (s.upd ? '已更新到 v' : '已刷入 v') + it.ver;
+        s.doneSub = '模板已写入模块目录，重启设备后生效。';
+      }
+      renderSheet(); paint();
+      toast(s.demo ? '流程演示完成' : (manual ? 'zip 已保存到 Download' : (it.name + ' 已' + (s.upd ? '更新' : '刷入'))));
+    }
+  }, 430);
+}
+
+/* ===== toast ===== */
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+function copyText(txt){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => toast('命令已复制'), () => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('命令已复制'); } catch (e) { toast('复制失败，请长按选择'); }
+  document.body.removeChild(ta);
+}
+
+/* ===== 事件 ===== */
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const id = el.dataset.id;
+
+  if (act === 'cat'){ state.cat = el.dataset.cat; paint(); }
+  else if (act === 'sort'){ state.sort = el.dataset.sort; paint(); }
+  else if (act === 'dtab'){ state.dtab = el.dataset.tab; paint(); }
+  else if (act === 'mod-check'){ fetchMod(el.dataset.id, true); toast('正在读取模块目录…'); }
+  else if (act === 'mod-toggle'){
+    const id = el.dataset.id, m = state.mods[id];
+    if (!m || !m.dir){ toast('还没读到模块目录，先点刷新'); return; }
+    if (!NATIVE || !NATIVE.moduleToggle){ toast('浏览器预览无法开关模块'); return; }
+    let out = '';
+    try { out = NATIVE.moduleToggle(m.dir, el.dataset.enable === '1') || ''; } catch (e){ out = String(e); }
+    const ok = /enabled|disabled/i.test(out);
+    toast(ok ? (el.dataset.enable === '1' ? '已启用，重启后生效' : '已停用，重启后生效') : '操作失败：' + (out.trim() || '无返回'));
+    fetchMod(id, true);
+  }
+  else if (act === 'mod-remove'){
+    const id = el.dataset.id, m = state.mods[id];
+    if (!m || !m.dir){ toast('还没读到模块目录，先点刷新'); return; }
+    if (!NATIVE || !NATIVE.moduleRemove){ toast('浏览器预览无法卸载模块'); return; }
+    let out = '';
+    try { out = NATIVE.moduleRemove(m.dir) || ''; } catch (e){ out = String(e); }
+    toast(/queued/i.test(out) ? '已排队卸载，重启后在管理器里消失' : '操作失败：' + (out.trim() || '无返回'));
+    fetchMod(id, true);
+  }
+  else if (act === 'ltab'){ state.ltab = el.dataset.tab; paint(); }
+  else if (act === 'ltab2'){ state.ltab2 = el.dataset.tab; paint(); }
+  else if (act === 'check-installer'){ checkInstaller(); }
+  else if (act === 'open-src'){ openSource(); }
+  else if (act === 'src-use'){ useSource(el.dataset.src); }
+  else if (act === 'src-refresh'){ refreshSource(); }
+  else if (act === 'src-save-custom'){
+    const inp = document.getElementById('src-url');
+    let v = (inp && inp.value || '').trim();
+    if (v && !/\/$/.test(v)) v += '/';
+    if (v && !/^https?:\/\//i.test(v)){ toast('地址需要以 http(s):// 开头'); return; }
+    state.srcUrl = v;
+    writeJSON('rv.srcurl.v1', v);
+    state.src = v ? 'custom' : 'gitee';
+    writeJSON('rv.src.v1', state.src);
+    state.modal = null; document.getElementById('layer').innerHTML = '';
+    paint(); hydrate().then(() => toast(v ? '已使用自定义源' : '已恢复 Gitee 主源'));
+  }
+  else if (act === 'goto'){ location.hash = '#/detail/' + id; }
+  else if (act === 'install'){
+    openSheet(id);
+  }
+  else if (act === 'fav'){
+    if (state.fav.has(id)){ state.fav.delete(id); toast('已取消收藏'); }
+    else { state.fav.add(id); toast('已加入收藏'); }
+    writeJSON(KEY_FAV, Array.from(state.fav));
+    paint();
+    const btn = document.querySelector('.dock .fav');
+    if (btn) btn.setAttribute('aria-pressed', String(state.fav.has(id)));
+  }
+  else if (act === 'mode'){ state.sheet.mode = el.dataset.mode; renderSheet(); }
+  else if (act === 'run'){ runInstall(); }
+  else if (act === 'sheet-close'){ closeSheet(); }
+  else if (act === 'mask'){ if (e.target === el) closeSheet(); }
+  else if (act === 'copy'){ copyText(el.dataset.copy); }
+  else if (act === 'clear-q'){ state.q = ''; paint(); const q = document.getElementById('q'); if (q) q.focus(); }
+  else if (act === 'pick-q'){ state.q = el.dataset.q; paint(); }
+  else if (act === 'toggle-auto'){
+    state.ui.autoUpdate = !state.ui.autoUpdate;
+    writeJSON(KEY_UI, state.ui);
+    paint(); toast(state.ui.autoUpdate ? '已开启自动检查更新' : '已关闭自动检查更新');
+  }
+  else if (act === 'reset'){
+    state.fav.clear(); state.installed = {}; state.ui = { autoUpdate:true }; state.lib = {};
+    writeJSON(KEY_FAV, []); writeJSON(KEY_INS, {}); writeJSON(KEY_UI, state.ui); writeJSON('rv.lib.v1', {});
+    paint(); toast('本地记录已清空');
+  }
+  else if (act === 'toast'){ toast(el.dataset.msg || ''); }
+  else if (act === 'pick-mirror'){
+    state.mirror = el.dataset.mid;
+    writeJSON('rv.mirror.v1', state.mirror);
+    paint(); toast('已选择 ' + getMirror(state.mirror).name);
+  }
+  else if (act === 'test-speed'){ testMirrors(); }
+  else if (act === 'save-custom'){
+    const inp = document.getElementById('mirror-custom');
+    let v = (inp && inp.value || '').trim();
+    if (v && !/\/$/.test(v)) v += '/';
+    if (v && !/^https?:\/\//i.test(v)){ toast('地址需要以 http(s):// 开头'); return; }
+    state.customMirror = v;
+    writeJSON('rv.custommirror.v1', v);
+    state.mirror = v ? 'custom' : 'gitee';
+    writeJSON('rv.mirror.v1', state.mirror);
+    paint(); toast(v ? '自定义镜像已保存' : '已恢复官方直连');
+  }
+  else if (act === 'check-update'){ checkUpdate(true); }
+  else if (act === 'do-update'){ doUpdate(); }
+  else if (act === 'open-ann'){ if (state.ann[0]) openAnn(state.ann[0]); }
+  else if (act === 'open-ann-latest'){ if (state.ann[0]) openAnn(state.ann[0]); }
+  else if (act === 'dismiss-ann'){
+    const a = currentAnn(); if (a){ state.dismissed.add(a.id); writeJSON('rv.ann.dismissed.v1', Array.from(state.dismissed)); paint(); }
+  }
+  else if (act === 'modal-close'){ closeModal(); }
+  else if (act === 'modal-mask'){ if (e.target === el) closeModal(); }
+});
+
+document.addEventListener('input', function(e){
+  if (e.target && e.target.id === 'q'){
+    state.q = e.target.value;
+    const box = document.getElementById('search-results');
+    if (box) box.innerHTML = resultsHTML(searchResult(state.q));
+    const clear = document.querySelector('.field .clear');
+    if (state.q && !clear){
+      const btn = document.createElement('button');
+      btn.className = 'clear'; btn.dataset.act = 'clear-q'; btn.setAttribute('aria-label','清空');
+      btn.innerHTML = ic('close',12);
+      document.querySelector('.field').appendChild(btn);
+    } else if (!state.q && clear){ clear.remove(); }
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    if (state.sheet) closeSheet();
+    if (state.modal) closeModal();
+  }
+});
+
+window.addEventListener('hashchange', function(){
+  if (state.sheet) closeSheet();
+  if (state.modal) closeModal();
+  const seg = (location.hash || '#/home').replace(/^#/, '').split('/');
+  if (seg[0] === 'detail'){
+    const sub = (location.hash.split('#')[2] || '');
+    state.dtab = sub === 'flash' ? 'flash' : 'about';
+  }
+  paint();
+});
+
+/* 启动 */
+paint();
+hydrate().then(function(){
+  const u = state.update;
+  if (u && u.versionCode > APP.code && state.ui.autoUpdate && state.updSkip !== u.versionCode) openUpdate(u);
+});
+window.RVBack = function(){
+  const raw = (location.hash || '#/home').replace(/^#/, '');
+  if (raw === '/home' || raw === '') return false;
+  history.back();
+  return true;
+};
+
+</script>
+</body>
+</html>
