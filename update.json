@@ -1,15 +1,15 @@
 {
- "versionCode": 10,
- "versionName": "1.0.9",
+ "versionCode": 11,
+ "versionName": "1.0.10",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.9.apk",
- "size": "101 KB",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.10.apk",
+ "size": "105 KB",
  "notes": [
-  "新增 12 个天玑 9300+ / Mali-G720 / HyperOS 3 专用模板（新分类「天玑调校」）",
-  "每个都带真实脚本：先探测节点再写，原值备份，卸载或 action.sh 还原",
-  "含固定性能模式、Mali OPP 锁频、温控放宽、24GB 内存策略、144Hz、Doze、旁路供电等",
-  "修复「今天」被算成「昨天」的日期误差"
+  "新增「生效验证」：直接读系统当前值，判断模块到底有没有起作用",
+  "144Hz 会同时比对 peak / min 刷新率与实际合成帧率；24G 内存策略核对三个 sysctl",
+  "温控放宽会分列「已放宽的 zone」与「电池 zone 是否被动」，避免误判",
+  "其余模板用目录 + disable + 日志兜底验证，并支持一键看日志"
  ]
 }

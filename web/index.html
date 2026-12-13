@@ -1101,6 +1101,157 @@ function moduleBlock(it){
     + '<div class="note" style="margin-top:10px"><span class="nh">' + ic('info',13) + ' 说明</span><p>停用等价于在模块目录里放一个 disable 文件，重启后不再挂载；启用把它删掉。管理器的开关如果变灰，可以直接用这里操作。</p></div>'
     + '</div>';
 }
+/* ===== 生效验证：直接问系统，不猜 ===== */
+state.chk = {};
+const CHECKS = {
+  'mtk-power': [
+    {label:'固定性能模式', cmd:'cmd power get-fixed-performance-mode-enabled', test:'has', expect:'true', hint:'true'},
+    {label:'PPM 策略', cmd:'cat /proc/ppm/policy_status 2>/dev/null', test:'info'}
+  ],
+  'mali-steady': [
+    {label:'fix_target_opp_index', cmd:'cat /proc/gpufreqv2/fix_target_opp_index 2>/dev/null', test:'eq', expect:'0', hint:'0'},
+    {label:'锁定频率', cmd:'cat /proc/gpufreqv2/fix_target_freq 2>/dev/null', test:'info'}
+  ],
+  'dt-thermal': [
+    {label:'已放宽的 zone', cmd:'for z in /sys/class/thermal/thermal_zone*; do echo $(cat $z/type 2>/dev/null)=$(cat $z/mode 2>/dev/null); done', test:'has', expect:'=disabled', hint:'存在 xxx=disabled'},
+    {label:'电池 / 充电 zone', cmd:'for z in /sys/class/thermal/thermal_zone*; do t=$(cat $z/type 2>/dev/null); case $t in *batt*|*charg*|*usb*) echo $t=$(cat $z/mode 2>/dev/null);; esac; done', test:'blank', hint:'应为空（未被动）'}
+  ],
+  'mem24': [
+    {label:'vm.swappiness', cmd:'cat /proc/sys/vm/swappiness', test:'eq', expect:'60', hint:'60'},
+    {label:'vm.vfs_cache_pressure', cmd:'cat /proc/sys/vm/vfs_cache_pressure', test:'eq', expect:'80', hint:'80'},
+    {label:'vm.watermark_scale_factor', cmd:'cat /proc/sys/vm/watermark_scale_factor', test:'eq', expect:'8', hint:'8'}
+  ],
+  'refresh144': [
+    {label:'peak_refresh_rate', cmd:'settings get system peak_refresh_rate', test:'num_gte', expect:'140', hint:'≥ 140'},
+    {label:'min_refresh_rate', cmd:'settings get system min_refresh_rate', test:'num_gte', expect:'140', hint:'≥ 140'},
+    {label:'实际合成帧率', cmd:'dumpsys SurfaceFlinger 2>/dev/null | grep -m1 -oE "fps=[0-9.]+"', test:'info'}
+  ],
+  'doze-off': [
+    {label:'deviceidle 状态', cmd:'dumpsys deviceidle enabled 2>/dev/null', test:'eq', expect:'0', hint:'0 = 已关闭'},
+    {label:'游戏白名单', cmd:'dumpsys deviceidle whitelist 2>/dev/null | grep -cE "miHoYo|tmgp"', test:'info'}
+  ],
+  'bypass-charge': [
+    {label:'input_suspend', cmd:'cat /sys/class/power_supply/battery/input_suspend 2>/dev/null', test:'eq', expect:'1', hint:'1 = 停充'},
+    {label:'当前充电状态', cmd:'cat /sys/class/power_supply/battery/status 2>/dev/null', test:'info'}
+  ],
+  'wifi-stable': [
+    {label:'wifi_scan_always_enabled', cmd:'settings get global wifi_scan_always_enabled', test:'eq', expect:'0', hint:'0'},
+    {label:'wifi_sleep_policy', cmd:'settings get global wifi_sleep_policy', test:'eq', expect:'2', hint:'2'}
+  ],
+  'dnd-game': [
+    {label:'zen_mode', cmd:'settings get global zen_mode', test:'ne', expect:'0', hint:'非 0 即生效'},
+    {label:'免打扰详情', cmd:'dumpsys notification 2>/dev/null | grep -m1 -i "zen"', test:'info'}
+  ],
+  'io-boost': [
+    {label:'调度器', cmd:'cat /sys/block/sda/queue/scheduler 2>/dev/null', test:'has', expect:'[none]', hint:'[none]'},
+    {label:'read_ahead_kb', cmd:'cat /sys/block/sda/queue/read_ahead_kb 2>/dev/null', test:'eq', expect:'512', hint:'512'}
+  ],
+  'dex-game': [
+    {label:'已装游戏', cmd:'pm list packages 2>/dev/null | grep -cE "com.miHoYo.Yuanshen|com.miHoYo.hkrpg|com.tencent.tmgp.sgame"', test:'info'},
+    {label:'编译日志条目', cmd:'grep -c compiled /data/adb/rootvault/dex-game.log 2>/dev/null', test:'num_gte', expect:'1', hint:'≥ 1'}
+  ],
+  'bg-keep': [
+    {label:'微信在 deviceidle 白名单', cmd:'dumpsys deviceidle whitelist 2>/dev/null | grep -c com.tencent.mm', test:'num_gte', expect:'1', hint:'≥ 1'},
+    {label:'微信后台运行', cmd:'cmd appops get com.tencent.mm RUN_IN_BACKGROUND 2>/dev/null', test:'has', expect:'allow', hint:'allow'}
+  ]
+};
+function checksFor(id){
+  if (CHECKS[id] && CHECKS[id].length) return CHECKS[id];
+  return [
+    {label:'模块目录', cmd:'ls -d /data/adb/modules/' + id + ' /data/adb/modules_update/' + id + ' 2>/dev/null', test:'has', expect:'/data/adb/modules', hint:'目录存在'},
+    {label:'disable 文件', cmd:'ls /data/adb/modules/' + id + '/disable /data/adb/modules_update/' + id + '/disable 2>/dev/null', test:'blank', hint:'不存在 = 已启用'},
+    {label:'日志行数', cmd:'wc -l < /data/adb/rootvault/' + id + '.log 2>/dev/null', test:'info'}
+  ];
+}
+let chkSeq = 0, chkMap = {};
+function chkRows(it){
+  const c = state.chk[it.id];
+  const defs = checksFor(it.id);
+  if (!c) return '<p class="muted" style="font-size:12.5px;line-height:1.6;margin:0 0 10px">会直接读系统当前值（settings / proc / dumpsys），不是看模块文件在不在。</p>';
+  if (c.busy) return '<p class="muted" style="font-size:12.5px;margin:0">正在向系统查询…</p>';
+  return c.rows.map(r => {
+    const bad = r.ok === false;
+    const color = r.ok === true ? '#6FBF73' : bad ? '#E05A4E' : '#9AA79F';
+    const word = r.ok === true ? '生效' : bad ? '未生效' : '参考';
+    return '<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)">'
+      + '<span style="flex:1;min-width:0"><b style="font-size:12.5px;display:block;color:#E8E4DC">' + r.label + '</b>'
+      + '<span style="display:block;font-family:var(--mono);font-size:11px;color:' + (bad ? '#E08A80' : '#8E8B84') + ';word-break:break-all;margin-top:2px">' + (r.out || '（空）') + '</span>'
+      + (r.hint && r.ok !== true ? '<span style="display:block;font-size:10.5px;color:#6F6C66;margin-top:2px">期望 ' + r.hint + '</span>' : '')
+      + '</span><em style="font-style:normal;font-size:10.5px;color:' + color + ';border:1px solid ' + color + '55;border-radius:4px;padding:2px 6px;flex:none">' + word + '</em></div>';
+  }).join('')
+    + '<p class="muted" style="font-size:11px;margin:8px 0 0">检测于 ' + new Date(c.at).toLocaleTimeString('zh-CN',{hour12:false}) + ' · 重启后系统状态会重置，需要重新验证</p>';
+}
+function verifyBlock(it){
+  if (!NATIVE || !NATIVE.runChecks) return '';
+  const c = state.chk[it.id];
+  const has = true;
+  return '<div class="block"><h3>生效验证</h3>'
+    + '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>别猜，直接问系统</b><span>读当前的 settings / proc / dumpsys 值</span></div>'
+    + '<span style="display:flex;gap:8px;flex:none">'
+    + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="mod-verify" data-id="' + it.id + '"' + (has ? '' : ' disabled') + '>' + (c && !c.busy ? '再测一次' : '验证是否生效') + '</button>'
+    + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="mod-log" data-id="' + it.id + '">看日志</button>'
+    + '</span></div>'
+    + '<div style="margin-top:10px">' + chkRows(it) + '</div>'
+    + (c && c.log ? '<pre style="margin:10px 0 0;padding:10px;background:#0B0B0C;border:1px solid rgba(255,255,255,.08);border-radius:8px;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:#9AA79F;white-space:pre-wrap;max-height:200px;overflow:auto">' + String(c.log).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre>' : '')
+    + '</div>';
+}
+function cmpCheck(test, out, expect){
+  const o = String(out || '').trim(), e = String(expect || '').trim();
+  if (test === 'info') return null;
+  if (test === 'blank') return o.length === 0;
+  if (test === 'has') return o.indexOf(e) >= 0;
+  if (test === 'ne') return o !== e && o.length > 0;
+  if (test === 'num_gte'){
+    const a = parseFloat((o.match(/-?[0-9.]+/) || [''])[0]), b = parseFloat(e);
+    return isFinite(a) && isFinite(b) && a >= b;
+  }
+  const na = parseFloat(o), nb = parseFloat(e);
+  if (isFinite(na) && isFinite(nb) && /^-?[0-9.]+$/.test(o)) return na === nb;
+  return o === e;
+}
+function verifyNow(id){
+  if (!NATIVE || !NATIVE.runChecks){ toast('要在 APK 里才能读本机状态'); return; }
+  const defs = checksFor(id);
+  state.chk[id] = {busy:true, at:Date.now(), rows:[], log:''};
+  const key = 'vc' + (++chkSeq);
+  chkMap[key] = id;
+  try { NATIVE.runChecks(JSON.stringify(defs.map(d => ({label:d.label, cmd:d.cmd}))), key); }
+  catch (e){ state.chk[id] = {busy:false, at:Date.now(), rows:[], log:''}; toast('检测调用失败'); }
+  paint();
+}
+function showLog(id){
+  if (!NATIVE || !NATIVE.runChecks){ toast('要在 APK 里才能读日志'); return; }
+  const key = 'vl' + (++chkSeq);
+  chkMap[key] = id;
+  state.chk[id] = Object.assign({busy:false, at:Date.now(), rows:[]}, state.chk[id] || {}, {logBusy:true});
+  try { NATIVE.runChecks(JSON.stringify([{label:'log', cmd:'tail -n 25 /data/adb/rootvault/' + id + '.log 2>/dev/null || echo 还没有日志，重启后再看'}]), key); }
+  catch (e){ toast('读取失败'); }
+  paint();
+}
+window.RVChecksDone = function(key, json){
+  const id = chkMap[key] || '';
+  let arr = [];
+  try { arr = JSON.parse(json || '[]'); } catch (e) {}
+  if (!id) return;
+  const cur = state.chk[id] || {};
+  if (cur.logBusy){
+    cur.log = (arr[0] && arr[0].out) || '（空）';
+    cur.logBusy = false;
+    state.chk[id] = cur;
+    paint();
+    return;
+  }
+  const defs = checksFor(id);
+  const rows = defs.map((d, i) => {
+    const out = (arr[i] && arr[i].out) || '';
+    return {label:d.label, out:out, hint:d.hint || d.expect || '', ok:cmpCheck(d.test, out, d.expect)};
+  });
+  state.chk[id] = {busy:false, at:Date.now(), rows:rows, log:cur.log || ''};
+  const bad = rows.filter(r => r.ok === false).length;
+  const good = rows.filter(r => r.ok === true).length;
+  toast(bad ? (good + ' 项生效 · ' + bad + ' 项没对上') : (good ? good + ' 项全部生效' : '已读取，见参考值'));
+  paint();
+};
 let instSeq = 0;
 function checkInstaller(){
   if (!NATIVE || !NATIVE.installerInfo){
@@ -1236,7 +1387,7 @@ function viewDetail(id){
       + '</dl></div>';
   } else if (state.dtab === 'flash'){
     const steps = (it.steps && it.steps.length ? it.steps : DEFAULT_STEPS);
-    body = moduleBlock(it) + '<div class="block"><h3>刷入前确认</h3>'
+    body = moduleBlock(it) + verifyBlock(it) + '<div class="block"><h3>刷入前确认</h3>'
       + '<div class="note"><span class="nh">'+ic('info',13)+' 前置条件</span><p>'+it.req+'</p></div></div>'
       + '<div class="block"><h3>刷入步骤</h3><div class="steps">'
       + steps.map((s,i) => '<div class="step"><span class="step-n">'+String(i+1).padStart(2,'0')+'</span><div class="step-b"><b>'+s.t+'</b>'
@@ -1702,6 +1853,8 @@ document.addEventListener('click', function(e){
   if (act === 'cat'){ state.cat = el.dataset.cat; paint(); }
   else if (act === 'sort'){ state.sort = el.dataset.sort; paint(); }
   else if (act === 'dtab'){ state.dtab = el.dataset.tab; paint(); }
+  else if (act === 'mod-verify'){ verifyNow(el.dataset.id); }
+  else if (act === 'mod-log'){ showLog(el.dataset.id); }
   else if (act === 'mod-check'){ fetchMod(el.dataset.id, true); toast('正在读取模块目录…'); }
   else if (act === 'mod-toggle'){
     const id = el.dataset.id, m = state.mods[id];
