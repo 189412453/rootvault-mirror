@@ -2,7 +2,7 @@
  "schema": 3,
  "updated": "2026-12-13",
  "repo": "zongzeyu01/rootvault",
- "tag": "v1.2.1",
+ "tag": "v1.2.2",
  "templates": [
   {
    "id": "qingyun",
@@ -103,8 +103,8 @@
    "asset": "templates/qingyun.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "e6a2584cb2cd318e67961be607f3231f3f86f822c0630708b7053b38d455bd99",
+   "tag": "v1.2.2",
+   "sha256": "b9d1a532bd47bf76f3b24ad68929ad8e82103e78fe88143ef1feac64bab8098b",
    "bytes": 3862
   },
   {
@@ -198,8 +198,8 @@
    "asset": "templates/frostfall.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "7e84d25473145be32951721ab29da92a726a13af8318a62793c305e04d9499c6",
+   "tag": "v1.2.2",
+   "sha256": "cc92776ad46e4924c5b530a63dadadbf0a97100ff1bf1d79c59dca5bfad2311f",
    "bytes": 2712
   },
   {
@@ -290,8 +290,8 @@
    "asset": "templates/polar.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "6a137909b2f82ae42f273929d35063053945e1ec5456c991bd6a08a7b39a138a",
+   "tag": "v1.2.2",
+   "sha256": "bd423efa14a57680c9c480d54f20a8116d142e2d4f04d660e3c9cbe1aae0ae00",
    "bytes": 2655
   },
   {
@@ -384,8 +384,8 @@
    "asset": "templates/cleartone.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "75a39e4d2b45834c67ea33bcf9e01e593894b81f6e9505514d9dc022eb8f928a",
+   "tag": "v1.2.2",
+   "sha256": "2f45563f2b596b955ffc9c89ddea6d7d7f0e7db0e302efffc567907580282fa0",
    "bytes": 2531
   },
   {
@@ -469,8 +469,8 @@
    "asset": "templates/gale.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "555c6015396c71ffde970ef91ed4ce6c412137aeb4852ce6bbdbc9e725e79cee",
+   "tag": "v1.2.2",
+   "sha256": "a2b2b03cac82fee9254145ca2720b4a2a59719d1dedef5b1a826536b3176ca78",
    "bytes": 2543
   },
   {
@@ -562,8 +562,8 @@
    "asset": "templates/ironwall.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "17e0fed55fcf3585fd9807cf010a33bdbe200602f86a61995a85664f71615f9a",
+   "tag": "v1.2.2",
+   "sha256": "f61be5ba28d4f5f61e68a7de7dff9b02246a3602ad27ba3ec0befc49d3e3f344",
    "bytes": 2575
   },
   {
@@ -648,8 +648,8 @@
    "asset": "templates/tide.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "2bf204bf8bcb96de21cdb67cd273c1f89b91a1cfb09396e8707aab5554518b77",
+   "tag": "v1.2.2",
+   "sha256": "179306be4db42c6c56974543b44da42d8c4ed4cd886a02d054861d10c44442fc",
    "bytes": 3721
   },
   {
@@ -734,8 +734,8 @@
    "asset": "templates/hush.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "f0bbbbd61e671460804c056dd647b439d1ccf80ef1d98d5d2285559df4e3bb27",
+   "tag": "v1.2.2",
+   "sha256": "acd7798cd1d4fa1c593e81fe8f840769a64989307e73a090556e4895d65963a2",
    "bytes": 2549
   },
   {
@@ -820,8 +820,8 @@
    "asset": "templates/canoe.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "6fadb33510448d810061d33d9028c996dfa418e706ebc59ffdc1041ed395add6",
+   "tag": "v1.2.2",
+   "sha256": "61daee91c1a875605105fb20be46ee577a9f9d5a9ecbfa7797d3963faaf13a33",
    "bytes": 3671
   },
   {
@@ -906,8 +906,8 @@
    "asset": "templates/pulse.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "feacfb84a7b9fc17419d49ae260b0328deac911bd658ee8b0a2e1e29a67de21a",
+   "tag": "v1.2.2",
+   "sha256": "33bf9deea56937887fd739807a55931e4905e7aa9bbc70bc443f515150eaf96f",
    "bytes": 3636
   },
   {
@@ -1000,8 +1000,8 @@
    "asset": "templates/inkfont.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "ec216da66a68eb7494b7ad9b88b88fca9c886053b120499aee0bb5ab1d49c22d",
+   "tag": "v1.2.2",
+   "sha256": "d1361f05cf847bcb8e8157e57f0ee735994962662e42019d5ddd72a1732b75ee",
    "bytes": 2639
   },
   {
@@ -1084,8 +1084,8 @@
    "asset": "templates/olddream.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "aa272ba79e6e1d9fed67adb98052f44c0cb3f3de75824015b17179cc8a447d28",
+   "tag": "v1.2.2",
+   "sha256": "bd7563e19debb9df10ee5ccb56e509904b6b71c5f458210315fbc210be7458c2",
    "bytes": 2584
   },
   {
@@ -1170,8 +1170,8 @@
    "asset": "templates/echo.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "93bc8bc1469ab7abfb7fa7ace950f29705c2612d17c09b7016c2613ab6309053",
+   "tag": "v1.2.2",
+   "sha256": "dfbb465a6f2c083a78bdfaf4245c08056eac9b0d99a2269cdf7e18f5849bc094",
    "bytes": 2540
   },
   {
@@ -1263,8 +1263,8 @@
    "asset": "templates/pioneer.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "23589ba16a372ada5649d4f75d025eb61fc966d3b3adf7a403ffdbce8bb238f2",
+   "tag": "v1.2.2",
+   "sha256": "3f6e0afc642f5be5592380844a800d4c7599d125135f5a32e3870ced171655f0",
    "bytes": 2478
   },
   {
@@ -1350,8 +1350,8 @@
    "asset": "templates/forge.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "225fad44cb6c4729bead744796df9e581b425ced60a83ccc31aac98d5cf23147",
+   "tag": "v1.2.2",
+   "sha256": "f7d6f530b01154937638874d62eaa87567ebd0113574a7f5590d30e5fe1b3cf4",
    "bytes": 2548
   },
   {
@@ -1435,8 +1435,8 @@
    "asset": "templates/minimal.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "ba8ac78503f5d82e028ccf398b250736ef96709dce0f90c9d1114ebb9a6b75fa",
+   "tag": "v1.2.2",
+   "sha256": "9161e3375e3dd93d0b0ee9c72e731353e8764b05884aa5b2fed33124337c936b",
    "bytes": 2540
   },
   {
@@ -1515,8 +1515,8 @@
    "asset": "templates/ksukit.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "f962105d6735d2d6dab5d18b70bd9ac6957e1c1411265c614e31661e1a0c65d2",
+   "tag": "v1.2.2",
+   "sha256": "0dfc5003563be996e4844e3b74d93a773bde338e0607d41e1cef1b06099bf20e",
    "bytes": 2489
   },
   {
@@ -1596,8 +1596,8 @@
    "asset": "templates/tortoise.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "d2efcb083940586c9aa3fce8fc2a9da3705ed437632a42f40b3d8f65f5e5da11",
+   "tag": "v1.2.2",
+   "sha256": "801656f943becc0e9af2aea418a387dc06792d4776b99f7bab7fbfac84f5a9f8",
    "bytes": 2469
   },
   {
@@ -1684,8 +1684,8 @@
    "asset": "templates/titan.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "359eebe2320fe8a183cb90718657757add32a94985ae30c2e0d85a72e61f4782",
+   "tag": "v1.2.2",
+   "sha256": "2c8a94f381f73a171f3a29f763cb26e64b91c68e0f3082aba9a8103d59aa2b02",
    "bytes": 3687
   },
   {
@@ -1772,8 +1772,8 @@
    "asset": "templates/scx.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "b76b1c11efaba049b0a152961dea5c9b9f8234a147e033314ba5f528c7f058b9",
+   "tag": "v1.2.2",
+   "sha256": "be8fe6ebbf9dfaeda7d985c320e0eb2845281b5929dadea995ac37ae0be9c629",
    "bytes": 3697
   },
   {
@@ -1860,8 +1860,8 @@
    "asset": "templates/gfxlock.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "f52f877cb867c224716a4d9f59ce1ebedbbb6ac8392ba155464e7d7eb1e2a56a",
+   "tag": "v1.2.2",
+   "sha256": "66aa95d3d594894b3c42c851dee96525b195ba3f57eb0a38f075c5a2ad2dc64c",
    "bytes": 3642
   },
   {
@@ -1948,8 +1948,8 @@
    "asset": "templates/boostctl.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "d80426bd0bffbb89f36ee078b3f56fae65204b7c2449333aafcfe5186a8f164e",
+   "tag": "v1.2.2",
+   "sha256": "1a8b10024b7c83df71bb11c7439692f451e115e38412af02a8775cadade32e37",
    "bytes": 3631
   },
   {
@@ -2036,8 +2036,8 @@
    "asset": "templates/underclock.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "25a183176011451b8b143d3a264ba0cbc5d229c3c3ee2dba41c3c824abe5e39c",
+   "tag": "v1.2.2",
+   "sha256": "ccd76c7607196767d820d1cb6142242434156dbda0071ad1234b08e39a1d6c1a",
    "bytes": 3627
   },
   {
@@ -2124,8 +2124,8 @@
    "asset": "templates/icebox.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "8cafc30ed566fe3f42de091733bf3c95aece5f9cae46692d4f945f0391e51957",
+   "tag": "v1.2.2",
+   "sha256": "aa941fc9b4d071038531212edd989a6ec1cb60b01c1caf222b5697e07d1b35c0",
    "bytes": 2549
   },
   {
@@ -2212,8 +2212,8 @@
    "asset": "templates/fanctl.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "4927faed191af8817b2e372a98538329884a32c7f093a47f9497f617bd9542c6",
+   "tag": "v1.2.2",
+   "sha256": "beacb3411c76d86bd2184f4ff4922e0dc98af89130ffa9001bb8ab56dd6559f2",
    "bytes": 2498
   },
   {
@@ -2300,8 +2300,8 @@
    "asset": "templates/coolcharge.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "89ee1c01765da309eca2972260f58d828e05457366fa9d4eaf078a4ef4e0d26c",
+   "tag": "v1.2.2",
+   "sha256": "3d3fab792ff1a1100d7a9116dfbc1340fceabd0bd148aa47b25a6b65de65eff8",
    "bytes": 2521
   },
   {
@@ -2388,8 +2388,8 @@
    "asset": "templates/nightcool.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "8325aeca1cf35dd4dc6c590a15ceff65fdeec46de9754297fda2a5bc58e5dea0",
+   "tag": "v1.2.2",
+   "sha256": "b874d279a51f9ba7b18103be25a224afff656664b2ab6a6734af512bf95ca78c",
    "bytes": 2476
   },
   {
@@ -2476,8 +2476,8 @@
    "asset": "templates/bootanim.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "168284d708415b66a45a89b15280dbf6bf8c9687433c4787e853945b2a32af07",
+   "tag": "v1.2.2",
+   "sha256": "abcbb129314a7d76d3d2c617f642ac47e720891732ebeb0a43387c1462ab4275",
    "bytes": 2489
   },
   {
@@ -2564,8 +2564,8 @@
    "asset": "templates/iconpack.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "3a5624b72ccd6153824a327771b26d9d0ec72f4e6c6e53542c9e0713cf670b6f",
+   "tag": "v1.2.2",
+   "sha256": "d09337b6d569c33cb02972b08f9779102a744744a711cd7a83512b68f90f2cd9",
    "bytes": 2531
   },
   {
@@ -2652,8 +2652,8 @@
    "asset": "templates/statusbar.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "c67a35e33fb0fb95c08e41b950b7be671cbc5f02410f4dfedf132137f5e83bb6",
+   "tag": "v1.2.2",
+   "sha256": "9b1d01112b979dd8467f32e208e5584bdd657a540913e33257705c6271799d29",
    "bytes": 2534
   },
   {
@@ -2740,8 +2740,8 @@
    "asset": "templates/fontswap.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "72bfd6a7e8dc3261c0d450904992f213a31fa20352c6296c2fa8e0a9a630bcfb",
+   "tag": "v1.2.2",
+   "sha256": "abbf496b320b4e8305b9d3bd3e41561bcf2bcbafd30c5a8b32e01afaff38f8b2",
    "bytes": 2474
   },
   {
@@ -2828,8 +2828,8 @@
    "asset": "templates/haptic.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "49d91fd56bc3bf7dcaf80e623ef086741075cdbad4ca3118c9fa8cb8c03bf4cb",
+   "tag": "v1.2.2",
+   "sha256": "a5dbb1241e90172fad8f87e4ffe8c80f5b06868f8e10ad878518af506cae8a3b",
    "bytes": 2486
   },
   {
@@ -2916,8 +2916,8 @@
    "asset": "templates/gesture.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "81da42079486f52eb99de14fafe8e89674fa424493740043461eaa0cc362f493",
+   "tag": "v1.2.2",
+   "sha256": "d15385160509a31d602629d22dd7521bc3515d7b4a83e82dcf107786ba067704",
    "bytes": 2480
   },
   {
@@ -3004,8 +3004,8 @@
    "asset": "templates/viper.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "8ab2f2f57982445d1bc06da135ea16a2b0b276d619966c9d46d85e97c6c46391",
+   "tag": "v1.2.2",
+   "sha256": "2975d3da262ec7566532d4cace1f8662ac82b8b3657a051c388c7bf14624d6b1",
    "bytes": 2439
   },
   {
@@ -3092,8 +3092,8 @@
    "asset": "templates/dolby.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "1378aa4253234b022097379b1828397701efc9d77cc0137809f8d0947de50863",
+   "tag": "v1.2.2",
+   "sha256": "2cfa05cca513a174e6a8aa64003bfc0ede5e2193c0091748d2cecbf4faa4193c",
    "bytes": 2411
   },
   {
@@ -3180,8 +3180,8 @@
    "asset": "templates/volstep.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "d93bfb3a261b0249f66428055729ffa30794042e47b4e9f80e4cf3d80a726264",
+   "tag": "v1.2.2",
+   "sha256": "39837ef31fb7e277d715ba62710635e169b68f9eebc4259f424b3a892450bb02",
    "bytes": 2348
   },
   {
@@ -3268,8 +3268,8 @@
    "asset": "templates/micboost.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "beb90dcbd0e343f9d1fe0d5bd71cfa22a2c8359cfd9caea7a764cf2902a3934f",
+   "tag": "v1.2.2",
+   "sha256": "31c290767377865b0efc171af06830ebd3cf0787aad20b157483192f9abf6617",
    "bytes": 2384
   },
   {
@@ -3356,8 +3356,8 @@
    "asset": "templates/dns.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "ea1f8a3162b2feb1cab5e4819c15ff935975c5792be6d222c317a75ddb8757bb",
+   "tag": "v1.2.2",
+   "sha256": "1a2e5dc17454fd2718a2b69c4bf4858a9dd0ab6072c6fcfb17d03e74431c121a",
    "bytes": 2437
   },
   {
@@ -3444,8 +3444,8 @@
    "asset": "templates/bbr.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "f47bd423b5fd1974f0fbee9ca51ab7818f5c71b0d629195110ac5e11678c9ee7",
+   "tag": "v1.2.2",
+   "sha256": "a9fdedd4591518b523255700059238f32f35b943457ababa9b3a8f9ebf5c7a88",
    "bytes": 2411
   },
   {
@@ -3532,8 +3532,8 @@
    "asset": "templates/adhosts.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "e697ca2cf31eeb2210f0d4e500c23c708c77468a99209f6871670221f4bbf9a3",
+   "tag": "v1.2.2",
+   "sha256": "5d23872f04c74b51a6e34cda89d9aa98802afd5ceb7d58d912a8a8bcb200dee5",
    "bytes": 2458
   },
   {
@@ -3620,8 +3620,8 @@
    "asset": "templates/wifiboost.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "4c56da4d6d768dbce7bbf3980c574cdb3a7f47fad8ee976e8c227e6111df72d8",
+   "tag": "v1.2.2",
+   "sha256": "7b40e02229d94cf7fd06d2eb83dfb6c6181803f23a364fb922d1eba47f2199ed",
    "bytes": 2426
   },
   {
@@ -3708,8 +3708,8 @@
    "asset": "templates/logkit.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "9e47db56000ce548c745773c129612562243ed0bc62985cee59bf481035338f6",
+   "tag": "v1.2.2",
+   "sha256": "102670540a8da3653c26619daf9156d135304af24e45bfc516f263a4397edacc",
    "bytes": 2398
   },
   {
@@ -3796,8 +3796,8 @@
    "asset": "templates/propedit.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "bf83464b56b23f445cfc85892cea5f95f949a9bd9460fdeb545c1674b2e69370",
+   "tag": "v1.2.2",
+   "sha256": "6160a4b17aa160c66659ce6d04f31200f1c202f75af29f4242cab39102af4c06",
    "bytes": 2421
   },
   {
@@ -3884,8 +3884,8 @@
    "asset": "templates/zygist.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "b044c86774d7734723fa9f10f20a48de5c4e94aa17aa7de036a5012ab8353982",
+   "tag": "v1.2.2",
+   "sha256": "596d08e1e51441a72a2d879e1e588d9ad5b44aef72bcc62c9ba4ddcd0b96a3fc",
    "bytes": 2369
   },
   {
@@ -3972,8 +3972,8 @@
    "asset": "templates/ovlmake.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "152821d13e38dc33fad1626643cdb73d4c5b9403d5d78edb0bf4180619f034cf",
+   "tag": "v1.2.2",
+   "sha256": "1803de73124b27a7e589b0177eb10a7aea7e11c2cc60988c3a9216814efa51bd",
    "bytes": 2422
   },
   {
@@ -4060,8 +4060,8 @@
    "asset": "templates/backupx.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "af8e5e6815c294fcc3306148c1644da04553cf47850c3c616e4ee6d7719085e8",
+   "tag": "v1.2.2",
+   "sha256": "f4772f1df6731c92ec68e404ede25e141059dbf6ee5aec16c6131e0fe4923dae",
    "bytes": 2379
   },
   {
@@ -4148,8 +4148,8 @@
    "asset": "templates/dexopt.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "d239b834e72267aa40bf94759a9c37f52061f55abf4d5b4d439e5b3773581aa2",
+   "tag": "v1.2.2",
+   "sha256": "29653827ebb3055d27a852b0aa61dae1c37a8fb918a265f8f1271f208b284ab1",
    "bytes": 2375
   },
   {
@@ -4236,8 +4236,8 @@
    "asset": "templates/trim.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "9ae40fb3dc3b136fcaa216b1b32764213f35ebc8ef9cf6bd57c2bf9442046763",
+   "tag": "v1.2.2",
+   "sha256": "fbc9853e0a71ae10de0907f55c41864c3b199a1a19c55b1b51294a8f5077914f",
    "bytes": 2366
   },
   {
@@ -4324,8 +4324,8 @@
    "asset": "templates/battcal.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "6ccd0eb42dc9a7eb76dc5f7b8d5cf33a2bde60f11303da087d2b8b6a8dd42d64",
+   "tag": "v1.2.2",
+   "sha256": "70395f4684531b633bc9d4ea5e282688060ea2c66e7f1ce18fd32bbc53358d2a",
    "bytes": 2364
   },
   {
@@ -4412,8 +4412,8 @@
    "asset": "templates/dosbox.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "fa5f7089af52eeae5f706a8c9559773ba66e6e47efdef84ded24ca00ab65b2e9",
+   "tag": "v1.2.2",
+   "sha256": "1ea965fe5c60587755380690fb8579572691927e6a3a1d1e6c177febc464e3f9",
    "bytes": 2421
   },
   {
@@ -4502,9 +4502,9 @@
    "asset": "templates/mtk-power.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "da3f174ba4d6205cca3371423c12843b662a5b58d05bcfe739508fb5b642f370",
-   "bytes": 3889
+   "tag": "v1.2.2",
+   "sha256": "fc695ff902191bebd479436591ab62e429cb0ea96b039abb049903cebf62efb0",
+   "bytes": 3906
   },
   {
    "id": "mali-steady",
@@ -4593,9 +4593,9 @@
    "asset": "templates/mali-steady.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "2aca9dcc05fc4b7fb88eb748de3e54488be6d94df3b048b5677e5f09bcecc745",
-   "bytes": 3850
+   "tag": "v1.2.2",
+   "sha256": "5965bed70809b0530e94b1342c0d3317b92239017e177b354ca4276ff171bb7f",
+   "bytes": 3863
   },
   {
    "id": "dt-thermal",
@@ -4604,7 +4604,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.3",
-   "size": "3.7 KB",
+   "size": "3.8 KB",
    "dl": 59300,
    "stars": 2210,
    "date": "2026-12-13",
@@ -4684,9 +4684,9 @@
    "asset": "templates/dt-thermal.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "7e3e1dfefd5f740b6a58023ef0a344d7c02c92cdec80d1d4b9082fa3bb096f54",
-   "bytes": 3829
+   "tag": "v1.2.2",
+   "sha256": "777271d05a5e6ff7a7da19fdcbc8f39567487ea49d0b1a3cb79d49202de9665f",
+   "bytes": 3842
   },
   {
    "id": "mem24",
@@ -4773,9 +4773,9 @@
    "asset": "templates/mem24.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "d96f789c46689eb152dcd65b2b895930a8b11dbb9c1e20876133f2ddfc6c770a",
-   "bytes": 3946
+   "tag": "v1.2.2",
+   "sha256": "1da7026d87cf13de8a391c6d55f1f7763c27954fc54b5927bc7298c7d7b73e45",
+   "bytes": 3960
   },
   {
    "id": "refresh144",
@@ -4784,7 +4784,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.2",
-   "size": "3.5 KB",
+   "size": "3.6 KB",
    "dl": 52100,
    "stars": 1960,
    "date": "2026-12-13",
@@ -4861,9 +4861,9 @@
    "asset": "templates/refresh144.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "038437f2825fbb895192ce2af1ad8edff79ff3e69e6ea6fa6018fa9b6ff549db",
-   "bytes": 3598
+   "tag": "v1.2.2",
+   "sha256": "7f5d6dc6890bf08fa6320e94fadf1afc0076a569830a0cd6986edc5d0f136bff",
+   "bytes": 3707
   },
   {
    "id": "doze-off",
@@ -4946,9 +4946,9 @@
    "asset": "templates/doze-off.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "6960754748cfde298f4ee1ab5471e0f79a47f1256e29caa7f7305e5d9c1de66b",
-   "bytes": 3584
+   "tag": "v1.2.2",
+   "sha256": "a6ab3164973f5bae6a05da46373d5d85c18e9024eb57c991e03aa249d3c769af",
+   "bytes": 3604
   },
   {
    "id": "bypass-charge",
@@ -5035,9 +5035,9 @@
    "asset": "templates/bypass-charge.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "c91be95081e13cfffa502d252fb15308e2457e53dbe3654e28ae3021b35d2512",
-   "bytes": 3662
+   "tag": "v1.2.2",
+   "sha256": "adee20ffa89d1ca062b0ddb46c384ad72eb41f031d761783b3642303ee5c77f6",
+   "bytes": 3681
   },
   {
    "id": "wifi-stable",
@@ -5046,7 +5046,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.1",
-   "size": "3.4 KB",
+   "size": "3.6 KB",
    "dl": 41200,
    "stars": 1510,
    "date": "2026-12-13",
@@ -5118,9 +5118,9 @@
    "asset": "templates/wifi-stable.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "9c26d06e14f09fe88b7274fe22e7efab469e7584039df17e8d2d42c8809d7809",
-   "bytes": 3512
+   "tag": "v1.2.2",
+   "sha256": "354fcc6750a79f784afa00769295a694b78b251fa2c6dd35e592dbab3d0f0ca7",
+   "bytes": 3711
   },
   {
    "id": "dnd-game",
@@ -5129,7 +5129,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.0",
-   "size": "3.3 KB",
+   "size": "3.4 KB",
    "dl": 36400,
    "stars": 1280,
    "date": "2026-12-13",
@@ -5201,9 +5201,9 @@
    "asset": "templates/dnd-game.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "8cf0278d3a608b0c897c004821c1f63122228c9e1d493559d80dabddb909d864",
-   "bytes": 3423
+   "tag": "v1.2.2",
+   "sha256": "20368afdd35fea491a040c8fe3bc0e34ab011112829958757236df410d9c9a68",
+   "bytes": 3488
   },
   {
    "id": "io-boost",
@@ -5289,9 +5289,9 @@
    "asset": "templates/io-boost.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "254b5007e0b926a3a3a7a014d0924d8a6294dabe03650f6f76aa7eb1b9743595",
-   "bytes": 3571
+   "tag": "v1.2.2",
+   "sha256": "c5cfa8cddbec8de42ff745a5b5682720f1f8668f55ef3b46364662ff9f1f11b8",
+   "bytes": 3588
   },
   {
    "id": "dex-game",
@@ -5377,9 +5377,9 @@
    "asset": "templates/dex-game.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "faee94802a4d81ac8ff28a66094530cd92b02dfc25683b783101c615625dffd8",
-   "bytes": 3711
+   "tag": "v1.2.2",
+   "sha256": "299ec5a49346dd655830ac0e79add25c3c3c493cc4baf6f24a4d01bfc73f9b3a",
+   "bytes": 3729
   },
   {
    "id": "bg-keep",
@@ -5388,7 +5388,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.2",
-   "size": "3.5 KB",
+   "size": "3.6 KB",
    "dl": 39700,
    "stars": 1340,
    "date": "2026-12-13",
@@ -5461,9 +5461,9 @@
    "asset": "templates/bg-keep.zip",
    "host": "github",
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.2.1",
-   "sha256": "f80954460365b430ff5d698d9ab9712eeecc86a9d9ceb466a50b0467a07765d1",
-   "bytes": 3620
+   "tag": "v1.2.2",
+   "sha256": "609ed0560c83e59167be2571ce108dd7a44c7eb6fd9803231a7c77efbd6fd72b",
+   "bytes": 3636
   }
  ],
  "mirrors": [

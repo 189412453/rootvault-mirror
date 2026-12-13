@@ -1,14 +1,14 @@
 {
- "versionCode": 12,
- "versionName": "1.0.11",
+ "versionCode": 13,
+ "versionName": "1.0.12",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.11.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.12.apk",
  "size": "105 KB",
  "notes": [
-  "验证结果区分「没改过」与「改过但已还原」：新增备份快照一栏",
-  "修复日志目录未创建导致日志为空",
-  "天玑模板统一改为 v1.2.1 载荷"
+  "修复关键缺陷：每次开机重新备份会把「原值」覆盖成已改后的值，导致卸载还原失效",
+  "144Hz 卸载现在稳定回到刷入前的值（含出厂 null 的情况用 delete 还原）",
+  "Wi-Fi、免打扰同步修复；还原会顺手打开 Wi-Fi 省电"
  ]
 }
