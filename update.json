@@ -1,15 +1,14 @@
 {
- "versionCode": 22,
- "versionName": "1.0.21",
+ "versionCode": 23,
+ "versionName": "1.0.22",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.21.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.22.apk",
  "size": "117 KB",
  "notes": [
-  "套件拆成四档预设：游戏 / 日常 / 省电 / 关闭，切档先还原再应用，不叠加",
-  "App 的「游戏模式」卡直接四个按钮切档，不用进管理器",
-  "套件版本升到 1.0.1：新增 rv.sh preset game|daily|saver|off，restore-all 遍历全部 12 项",
-  "切档只写运行时参数，不重启、不碰内核，临时 root 不会掉"
+  "「我的」页公告从设置列表中间挪出来，变成独立区块，带日期与最新标记，最多显示三条，点开看全文",
+  "修掉 button 自带居中：设置行里的副标题不再偏右",
+  "应用库与下载镜像合并成一组，不再被公告隔断"
  ]
 }

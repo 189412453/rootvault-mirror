@@ -398,7 +398,7 @@ body[data-route="detail"] .tabbar{display:none}
 .lib-stats .hot b{color:var(--accent)}
 .setting{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:13px 16px;border-bottom:1px solid var(--line);
+  padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;
 }
 .setting .s-l{display:flex;flex-direction:column;gap:2px;min-width:0}
 .setting b{font-size:12.5px;font-weight:500}
@@ -1714,6 +1714,19 @@ function viewHome(){
 }
 
 /* ===== 详情 ===== */
+function annSection(){
+  const list = (state.ann || []).slice(0, 3);
+  if (!list.length) return '';
+  const lv = {info:'更新', warn:'注意', danger:'风险'};
+  return '<div class="sec-head" style="padding-top:24px"><h2>公告</h2><small>notice · ' + state.ann.length + '</small></div>'
+    + '<div class="panel-b">'
+    + list.map(function(a, i){
+        return '<button class="setting" data-act="open-ann" data-i="' + i + '" style="align-items:flex-start">'
+          + '<div class="s-l"><b>' + a.title + '</b><span>' + a.date + ' · ' + (lv[a.level] || '更新') + (i === 0 ? ' · 最新' : '') + '</span></div>'
+          + '<span class="meta" style="align-self:center">' + ic('arrow', 14) + '</span></button>';
+      }).join('')
+    + '</div>';
+}
 function viewDetail(id){
   const it = byId(id);
   if (!it) return '<div class="empty"><b>模板不存在</b><span>它可能已被作者下架，或链接有误。</span><a class="btn btn-ghost" href="#/home">回到首页</a></div>';
@@ -1904,9 +1917,9 @@ function viewLibrary(){
     +   '<div><b>'+favs.length+'</b><span>收藏</span></div>'
     +   '<div class="hot"><b>'+updates.length+'</b><span>可更新</span></div>'
     + '</div>'
-    + '<a class="setting" href="#/lib"><div class="s-l"><b>应用库</b><span>' + (installed.length ? installed.length + ' 个已刷入 · ' + updates.length + ' 个可更新' : '刷过或只下载过的模板都会记在这里') + '</span></div><span class="meta">' + ic('arrow',14) + '</span></a>'
+    + annSection()
     + '<div class="panel-b">'
-    +   '<button class="setting" data-act="open-ann-latest"><div class="s-l"><b>公告</b><span>' + (state.ann[0] ? state.ann[0].date + ' · ' + state.ann[0].title : '暂无公告') + '</span></div><span class="meta">' + ic('arrow',14) + '</span></button>'
+    +   '<a class="setting" href="#/lib"><div class="s-l"><b>应用库</b><span>' + (installed.length ? installed.length + ' 个已刷入 · ' + updates.length + ' 个可更新' : '刷过或只下载过的模板都会记在这里') + '</span></div><span class="meta">' + ic('arrow',14) + '</span></a>'
     +   '<a class="setting" href="#/mirror"><div class="s-l"><b>下载镜像</b><span>' + getMirror(state.mirror).name + ' · 测速与自定义前缀</span></div><span class="meta">' + ic('arrow',14) + '</span></a>'
     + '</div>'
     + '<div class="sec-head" style="padding-top:24px"><h2>游戏模式</h2><small>one tap</small></div>'
@@ -2333,6 +2346,7 @@ document.addEventListener('click', function(e){
   else if (act === 'do-update'){ doUpdate(); }
   else if (act === 'open-ann'){ if (state.ann[0]) openAnn(state.ann[0]); }
   else if (act === 'open-ann-latest'){ if (state.ann[0]) openAnn(state.ann[0]); }
+  else if (act === 'open-ann'){ const a = state.ann[parseInt(el.dataset.i, 10)]; if (a) openAnn(a); }
   else if (act === 'dismiss-ann'){
     const a = currentAnn(); if (a){ state.dismissed.add(a.id); writeJSON('rv.ann.dismissed.v1', Array.from(state.dismissed)); paint(); }
   }
