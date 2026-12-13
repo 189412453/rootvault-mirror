@@ -1,14 +1,14 @@
 {
- "versionCode": 23,
- "versionName": "1.0.22",
+ "versionCode": 24,
+ "versionName": "1.0.23",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.22.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.23.apk",
  "size": "117 KB",
  "notes": [
-  "「我的」页公告从设置列表中间挪出来，变成独立区块，带日期与最新标记，最多显示三条，点开看全文",
-  "修掉 button 自带居中：设置行里的副标题不再偏右",
-  "应用库与下载镜像合并成一组，不再被公告隔断"
+  "天玑套件升到 1.0.2：WebUI 底部新增「软重启」，走 ctl.restart zygote，不关机、root 不掉",
+  "套件可以脱开 App：直接在管理器里安装 rv-suite.zip，点「打开」就是完整控制面板",
+  "rv.sh 新增 soft 子命令，命令行也能软重启"
  ]
 }
