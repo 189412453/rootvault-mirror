@@ -1,15 +1,15 @@
 {
- "versionCode": 21,
- "versionName": "1.0.20",
+ "versionCode": 22,
+ "versionName": "1.0.21",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.20.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.21.apk",
  "size": "117 KB",
  "notes": [
-  "新增「天玑套件（12 合 1）」：12 个天玑模板合成一个模块 rv-mtk-suite，管理器里只有一行",
-  "套件带 WebUI：管理器里点「打开」，12 个开关 + 一键游戏模式 + 全部还原",
-  "一键游戏模式改成装这一个套件，不再是 4 个模块排队",
-  "全部还原会先跑套件的 action.sh，再兜底逐个老模块还原"
+  "套件拆成四档预设：游戏 / 日常 / 省电 / 关闭，切档先还原再应用，不叠加",
+  "App 的「游戏模式」卡直接四个按钮切档，不用进管理器",
+  "套件版本升到 1.0.1：新增 rv.sh preset game|daily|saver|off，restore-all 遍历全部 12 项",
+  "切档只写运行时参数，不重启、不碰内核，临时 root 不会掉"
  ]
 }
