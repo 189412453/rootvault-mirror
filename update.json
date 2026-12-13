@@ -1,15 +1,14 @@
 {
- "versionCode": 16,
- "versionName": "1.0.15",
+ "versionCode": 17,
+ "versionName": "1.0.16",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.15.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.16.apk",
  "size": "113 KB",
  "notes": [
-  "刷入成功后自动重启：可选 不重启 / 软重启 / 完全重启，默认完全重启",
-  "软重启只重启系统框架（stop/start，失败回退 kill system_server），不会重新挂载新模块",
-  "重启前给 5 秒倒计时，可点「取消」中止",
-  "单次刷入与一键批量刷入都会触发"
+  "新增「就地执行」：解压模板后直接 su 跑脚本，不装模块、不重启，适合临时 root",
+  "「就地还原」跑同包脚本，随时把值写回",
+  "刷入后动作默认改为不重启（临时 root 选完全重启会掉 root）"
  ]
 }

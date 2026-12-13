@@ -1086,7 +1086,7 @@ function moduleBlock(it){
   const m = state.mods[it.id];
   if (!m){ fetchMod(it.id); }
   const stateTxt = !m ? '读取中…'
-    : !m.found ? (m.root === false ? '未检测到 root，读不到模块目录' : '模块目录里没找到 ' + it.id + '（可能还在 modules_update，重启后合并）')
+    : !m.found ? (m.root === false ? '未检测到 root，读不到模块目录' : '没找到模块目录（临时 root 不必装模块，用下面「就地执行」）')
     : (m.removing ? '已排队卸载，重启后移除' : m.disabled ? '已停用（重启后彻底不加载）' : (m.pending ? '待重启合并到 /data/adb/modules' : '已启用'));
   const dir = m && m.dir ? m.dir : '';
   const btn = (act, label, extra) => '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="' + act + '" data-id="' + it.id + '" ' + (extra || '') + '>' + label + '</button>';
@@ -1177,6 +1177,52 @@ function fetchAuto(id){
   autoMap[key] = id;
   try { NATIVE.runChecks(JSON.stringify([{label:'cfg', cmd:'cat /data/adb/rootvault/' + id + '.auto 2>/dev/null'}]), key); } catch (e) {}
 }
+state.payload = {};
+state.pendingPayload = null;
+function payloadBlock(it){
+  if (!NATIVE || !NATIVE.runPayload) return '';
+  if (!(CHECKS[it.id] || []).length) return '';
+  const p = state.payload[it.id];
+  const busy = p && p.busy;
+  return '<div class="block"><h3>就地执行 · 临时 Root</h3>'
+    + '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>' + (busy ? '正在执行…' : (p && p.last ? p.last : '不需要重启，也不装模块')) + '</b><span>解压模板后直接用 su 跑它的脚本，立刻写进系统</span></div>'
+    + '<span style="display:flex;gap:8px;flex:none">'
+    + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="payload-apply" data-id="' + it.id + '"' + (busy ? ' disabled' : '') + '>立即生效</button>'
+    + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="payload-restore" data-id="' + it.id + '"' + (busy ? ' disabled' : '') + '>就地还原</button>'
+    + '</span></div>'
+    + '<div class="note" style="margin-top:10px"><span class="nh">' + ic('info',13) + ' 适配临时 root</span><p>临时 root 一重启就掉，模块装进去也等不到开机挂载。这条路完全跳过模块管理器：下载 zip → 解到缓存 → <b>su 执行 bin/apply.sh</b>，立即生效；「就地还原」跑同包的脚本还原。缺点是不跨重启，重启后需要再点一次。</p></div>'
+    + '</div>';
+}
+function payloadRun(id, action){
+  if (!NATIVE || !NATIVE.runPayload){ toast('要在 APK 里执行'); return; }
+  const it = byId(id);
+  const key = state.payload[id] && state.payload[id].zip;
+  state.payload[id] = Object.assign({}, state.payload[id] || {}, {busy: true});
+  paint();
+  if (key){
+    try { NATIVE.runPayload(key, id, action, 'pl_' + id + '_' + Date.now()); } catch (e){ finishPayload(id, 'ERR 调用失败'); }
+    return;
+  }
+  state.pendingPayload = {id: id, action: action};
+  try { NATIVE.download(buildUrl(it), it.id + '-' + it.ver + '.zip', false); }
+  catch (e){ finishPayload(id, 'ERR 下载失败'); }
+}
+function finishPayload(id, out){
+  const t = String(out || '').trim();
+  const bad = /^ERR/.test(t);
+  state.payload[id] = Object.assign({}, state.payload[id] || {}, {
+    busy: false,
+    last: bad ? ('失败：' + t.slice(4, 60)) : ('已完成 · ' + new Date().toLocaleTimeString('zh-CN', {hour12: false}))
+  });
+  toast(bad ? '执行失败，看日志' : '已执行，下面会重测一次');
+  paint();
+  if (!bad) setTimeout(function(){ verifyNow(id); }, 500);
+}
+const PAYKEYS = {};
+window.RVRunPayloadDone = function(key, out){
+  const id = PAYKEYS[key] || String(key).split('_')[1];
+  finishPayload(id, out);
+};
 function autoBlock(it){
   if (!NATIVE || !NATIVE.runChecks) return '';
   if (!(CHECKS[it.id] || []).length) return '';
@@ -1209,9 +1255,9 @@ function setAuto(id, mode, minutes){
 let rbTimer = null;
 function afterFlashMode(){
   const m = state.ui && state.ui.afterFlash;
-  if (m === 'none') return 'none';
   if (m === 'soft') return 'soft';
-  return 'full';
+  if (m === 'full') return 'full';
+  return 'none';
 }
 function setAfterFlash(mode){
   state.ui.afterFlash = mode;
@@ -1587,7 +1633,7 @@ function viewDetail(id){
       + '</dl></div>';
   } else if (state.dtab === 'flash'){
     const steps = (it.steps && it.steps.length ? it.steps : DEFAULT_STEPS);
-    body = moduleBlock(it) + verifyBlock(it) + autoBlock(it) + '<div class="block"><h3>刷入前确认</h3>'
+    body = moduleBlock(it) + payloadBlock(it) + verifyBlock(it) + autoBlock(it) + '<div class="block"><h3>刷入前确认</h3>'
       + '<div class="note"><span class="nh">'+ic('info',13)+' 前置条件</span><p>'+it.req+'</p></div></div>'
       + '<div class="block"><h3>刷入步骤</h3><div class="steps">'
       + steps.map((s,i) => '<div class="step"><span class="step-n">'+String(i+1).padStart(2,'0')+'</span><div class="step-b"><b>'+s.t+'</b>'
@@ -1763,7 +1809,7 @@ function viewLibrary(){
     +   '<div class="setting"><div class="s-l"><b>运行设备</b><span>' + devText + '</span></div><span class="meta">' + (NATIVE ? 'NATIVE' : 'WEB') + '</span></div>'
     +   '<div class="setting"><div class="s-l"><b>模块管理器</b><span>' + installerText() + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="check-installer">检测</button></div>'
     +   '<div class="setting"><div class="s-l"><b>模板源</b><span>' + (state.online ? '在线索引 · ' : '内置快照 · ') + DB.length + ' 个模板 · ' + (state.src === 'mirror' ? 'GitHub 镜像' : 'Gitee 主源') + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="open-src">管理</button></div>'
-    +   '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'soft' ? '软重启 · 只重启系统框架，不重新挂载模块' : afterFlashMode() === 'full' ? '完全重启 · 新模块才会挂载' : '不做动作，由你手动重启') + '</span></div>'
+    +   '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'soft' ? '软重启 · 只重启系统框架，不重新挂载模块' : afterFlashMode() === 'full' ? '完全重启 · 新模块才会挂载；临时 root 会掉' : '不做动作，由你手动重启') + '</span></div>'
     +     '<span style="display:flex;gap:6px;flex:none">'
     +     ['none:不重启','soft:软重启','full:完全重启'].map(function(x){var a=x.split(':');return '<button class="btn btn-ghost" style="min-height:30px;padding:0 8px;font-size:11px'+(afterFlashMode()===a[0]?';border-color:#FF6B35;color:#FF6B35':'')+'" data-act="after-flash" data-mode="'+a[0]+'">'+a[1]+'</button>';}).join('')
     +     '</span></div>'
@@ -1985,7 +2031,17 @@ function onDownloadOk(name, path){
     renderSheet();
   }
 }
-window.RVDownloadDone = function(name, path){ if (state.batch && state.batch.phase === 'download'){ onBatchDownload(name, path); return; } onDownloadOk(name, path); };
+window.RVDownloadDone = function(name, path){
+  if (state.pendingPayload){
+    const pend = state.pendingPayload; state.pendingPayload = null;
+    state.payload[pend.id] = Object.assign({}, state.payload[pend.id] || {}, {zip: path});
+    try { NATIVE.runPayload(path, pend.id, pend.action, 'pl_' + pend.id + '_' + Date.now()); }
+    catch (e){ finishPayload(pend.id, 'ERR 调用失败'); }
+    return;
+  }
+  if (state.batch && state.batch.phase === 'download'){ onBatchDownload(name, path); return; }
+  onDownloadOk(name, path);
+};
 window.RVDownloadFailed = function(name, err){ onDownloadFail(err); };
 window.RVUpdateReady = function(name){ toast('安装包已下载，正在调起安装器'); };
 window.RVUpdateFailed = function(err){ toast('更新失败：' + err); };
@@ -2061,6 +2117,8 @@ document.addEventListener('click', function(e){
   else if (act === 'sort'){ state.sort = el.dataset.sort; paint(); }
   else if (act === 'dtab'){ state.dtab = el.dataset.tab; paint(); }
   else if (act === 'mod-restore'){ runRestore(el.dataset.id); }
+  else if (act === 'payload-apply'){ payloadRun(el.dataset.id, 'apply'); }
+  else if (act === 'payload-restore'){ payloadRun(el.dataset.id, 'uninstall'); }
   else if (act === 'auto-set'){ setAuto(el.dataset.id, el.dataset.mode, parseInt(el.dataset.min || '0', 10)); }
   else if (act === 'batch-run'){ batchStart(); }
   else if (act === 'after-flash'){ setAfterFlash(el.dataset.mode); }
@@ -2131,7 +2189,7 @@ document.addEventListener('click', function(e){
     paint(); toast(state.ui.autoUpdate ? '已开启自动检查更新' : '已关闭自动检查更新');
   }
   else if (act === 'reset'){
-    state.fav.clear(); state.installed = {}; state.ui = { autoUpdate:true, afterFlash:'full' }; state.lib = {};
+    state.fav.clear(); state.installed = {}; state.ui = { autoUpdate:true, afterFlash:'none' }; state.lib = {};
     writeJSON(KEY_FAV, []); writeJSON(KEY_INS, {}); writeJSON(KEY_UI, state.ui); writeJSON('rv.lib.v1', {});
     paint(); toast('本地记录已清空');
   }
