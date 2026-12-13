@@ -1,17 +1,15 @@
 {
- "versionCode": 6,
- "versionName": "1.0.5",
+ "versionCode": 7,
+ "versionName": "1.0.6",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.5.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.6.apk",
  "size": "93 KB",
  "notes": [
-  "模板库扩到 50 个，全部为真实可下载的 Magisk 模块",
-  "列表改为 Komi 式卡片：框架、平台、星标、刷入量、更新时间与 Read",
-  "新增排行榜（趋势 / 热门 / 最新 / 收藏）与应用库（记录刷入、下载与可更新）",
-  "「我的」里的安装器检测改为真机执行 su / magisk -v / ksud -V",
-  "模板源支持 Gitee 主源、GitHub 镜像与自定义索引地址",
-  "修复列表体积显示为 0 KB、详情页更新时间换行"
+  "刷入方式新增 SukiSU 与 APatch（ksud module install / apd module install）",
+  "模块管理器检测能识别 SukiSU（版本属性、内核串、管理器包名三路判断）",
+  "「安装器」改名为「模块管理器」，避免和 root 安装器混淆",
+  "模板库 50 个、排行榜、应用库、镜像与公告保持上一版"
  ]
 }

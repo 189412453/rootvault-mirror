@@ -1,5 +1,12 @@
 [
  {
+  "id": "rv-2026-12-13-v106",
+  "level": "info",
+  "date": "2026-12-13",
+  "title": "1.0.6：支持 SukiSU / APatch 刷入",
+  "body": "之前的刷入弹层只有 Magisk、KernelSU 和手动导出，用 SukiSU（含 SukiSU Nova）时只能走 KernelSU 那条路。这一版把 SukiSU 与 APatch 单列出来：\n\n1. SukiSU 走 ksud module install，和 SukiSU Nova 的管理器一致；APatch 走 apd module install。\n2. 「我的 → 模块管理器 → 检测」现在能认出 SukiSU：读 ro.sukisu.version、内核串里的 SukiSU，以及 sukisu/kernelsu/magisk/apatch 这几个管理器包名，三路任一命中就显示 SUKISU。\n3. 这个字段本来指的就是 root 模块管理器（Magisk / KernelSU / SukiSU / APatch），不是「装 root 的工具」，所以名字改成了「模块管理器」。"
+ },
+ {
   "id": "rv-2026-12-13-v105",
   "level": "info",
   "date": "2026-12-13",
