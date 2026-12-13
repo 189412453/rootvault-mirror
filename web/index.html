@@ -1256,15 +1256,14 @@ function setAuto(id, mode, minutes){
 let rbTimer = null;
 function afterFlashMode(){
   const m = state.ui && state.ui.afterFlash;
-  if (m === 'soft') return 'soft';
-  if (m === 'full') return 'full';
+  if (m === 'ui' || m === 'framework' || m === 'full') return m;
   return 'none';
 }
 function setAfterFlash(mode){
   state.ui.afterFlash = mode;
   writeJSON(KEY_UI, state.ui);
   paint();
-  toast(mode === 'soft' ? '刷入后将软重启（仅重启系统框架）' : mode === 'full' ? '刷入后将完全重启' : '刷入后不自动重启');
+  toast(mode === 'ui' ? '刷入后将重启界面（约 5 秒，不黑屏）' : mode === 'framework' ? '刷入后将重启应用框架（黑屏 30–60 秒，属正常）' : mode === 'full' ? '刷入后将完全重启' : '刷入后不自动重启');
 }
 function scheduleRestart(){
   const mode = afterFlashMode();
@@ -1279,7 +1278,7 @@ function scheduleRestart(){
   el.style.cssText = 'position:fixed;left:12px;right:12px;top:64px;z-index:80;display:flex;align-items:center;gap:10px;'
     + 'padding:12px 14px;background:#1A1A1C;border:1px solid rgba(255,107,53,.5);border-radius:12px;'
     + 'font:12.5px/1.5 Roboto,PingFang SC,sans-serif;color:#E8E4DC;box-shadow:0 6px 24px rgba(0,0,0,.5)';
-  el.innerHTML = '<span style="flex:1;min-width:0">' + (mode === 'soft' ? '已刷入，<b>5</b> 秒后软重启系统框架' : '已刷入，<b>5</b> 秒后重启设备')
+  el.innerHTML = '<span style="flex:1;min-width:0">' + (mode === 'ui' ? '已刷入，<b>5</b> 秒后重启界面' : mode === 'framework' ? '已刷入，<b>5</b> 秒后重启应用框架（会黑屏 30–60 秒）' : '已刷入，<b>5</b> 秒后重启设备')
     + '</span><button data-act="rb-cancel" style="flex:none;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#E8E4DC;font-size:12px">取消</button>';
   document.body.appendChild(el);
   rbTimer = setInterval(function(){
@@ -1289,7 +1288,7 @@ function scheduleRestart(){
     if (n <= 0){
       clearInterval(rbTimer); rbTimer = null;
       el.remove();
-      toast(mode === 'soft' ? '正在软重启…' : '正在重启…');
+      toast(mode === 'ui' ? '正在重启界面…' : mode === 'framework' ? '正在重启应用框架，黑屏是正常的…' : '正在重启…');
       try { NATIVE.systemRestart(mode, 'rb1'); } catch (e){ toast('重启调用失败'); }
     }
   }, 1000);
@@ -1841,10 +1840,11 @@ function viewLibrary(){
     +   '<div class="setting"><div class="s-l"><b>运行设备</b><span>' + devText + '</span></div><span class="meta">' + (NATIVE ? 'NATIVE' : 'WEB') + '</span></div>'
     +   '<div class="setting"><div class="s-l"><b>模块管理器</b><span>' + installerText() + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="check-installer">检测</button></div>'
     +   '<div class="setting"><div class="s-l"><b>模板源</b><span>' + (state.online ? '在线索引 · ' : '内置快照 · ') + DB.length + ' 个模板 · ' + (state.src === 'mirror' ? 'GitHub 镜像' : 'Gitee 主源') + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="open-src">管理</button></div>'
-    +   '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'soft' ? '软重启 · 只重启系统框架，不重新挂载模块' : afterFlashMode() === 'full' ? '完全重启 · 新模块才会挂载；临时 root 会掉' : '不做动作，由你手动重启') + '</span></div>'
-    +     '<span style="display:flex;gap:6px;flex:none">'
-    +     ['none:不重启','soft:软重启','full:完全重启'].map(function(x){var a=x.split(':');return '<button class="btn btn-ghost" style="min-height:30px;padding:0 8px;font-size:11px'+(afterFlashMode()===a[0]?';border-color:#FF6B35;color:#FF6B35':'')+'" data-act="after-flash" data-mode="'+a[0]+'">'+a[1]+'</button>';}).join('')
-    +     '</span></div>'
+    +   '<div class="setting" style="display:block"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'ui' ? '重启界面 · 只重启 SystemUI，约 5 秒' : afterFlashMode() === 'framework' ? '重启框架 · 黑屏 30–60 秒，不重新挂载模块' : afterFlashMode() === 'full' ? '完全重启 · 新模块才会挂载' : '不做动作，由你手动重启') + '</span></div>'
+    +     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'
+    +     ['none:不重启','ui:重启界面','framework:重启框架','full:完全重启'].map(function(x){var a=x.split(':');return '<button class="btn btn-ghost" style="min-height:30px;padding:0 8px;font-size:11px'+(afterFlashMode()===a[0]?';border-color:#FF6B35;color:#FF6B35':'')+'" data-act="after-flash" data-mode="'+a[0]+'">'+a[1]+'</button>';}).join('')
+    +     '</div></div>'
+    +   '<div class="setting"><div class="s-l"><b>已弃用 stop/start</b><span>旧版会杀掉 App 自身进程，导致停在黑屏</span></div></div>'
     +   '<div class="setting"><div class="s-l"><b>自动检查更新</b><span>后台每周检查一次</span></div><button class="switch" role="switch" aria-checked="'+!!state.ui.autoUpdate+'" aria-label="自动检查更新" data-act="toggle-auto"></button></div>'
     +   '<div class="setting"><div class="s-l"><b>清空本地记录</b><span>只清除本机收藏与安装标记</span></div><button class="danger-txt" data-act="reset">清空</button></div>'
     + '</div>'

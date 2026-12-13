@@ -1,14 +1,14 @@
 {
- "versionCode": 18,
- "versionName": "1.0.17",
+ "versionCode": 19,
+ "versionName": "1.0.18",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.17.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.18.apk",
  "size": "113 KB",
  "notes": [
-  "一键批量刷入改为「先下载全部，再一次 su 会话装完」，SukiSU Nova 的临时授权只弹一次",
-  "root 检测补 SukiSU Nova：读 ro.sukisu.nova/ultra 属性、ksud 路径与 /data/adb/ksu",
-  "环境页识别名显示 SUKISU NOVA 版本"
+  "修复「软重启」导致黑屏/看起来关机：旧的 stop/start 会杀掉 App 自身进程，start 永远没执行",
+  "重启方式改为三档：重启界面（kill systemui，约 5 秒）/ 重启框架（setprop ctl.restart zygote，黑屏 30–60 秒）/ 完全重启",
+  "默认仍是不重启，避免误触"
  ]
 }
