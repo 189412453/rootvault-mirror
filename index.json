@@ -94,9 +94,11 @@
     "游戏"
    ],
    "asset": "templates/qingyun.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "764b22c76fea652e9a36e9ec111bee823a72659d04e5a62e17357543175c683a",
-   "bytes": 1545
+   "bytes": 1545,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "frostfall",
@@ -181,9 +183,11 @@
     "游戏"
    ],
    "asset": "templates/frostfall.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "8bb074669acc4f86c71771fae09c428fa10a1497f580e2030190d5684ea1da27",
-   "bytes": 1569
+   "bytes": 1569,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "polar",
@@ -265,9 +269,11 @@
     "美化"
    ],
    "asset": "templates/polar.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "7bac61477301f5fc3564d92459692e75b177365ee42e1fd0aed7a86a4e100109",
-   "bytes": 1518
+   "bytes": 1518,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "cleartone",
@@ -351,9 +357,11 @@
     "耳机"
    ],
    "asset": "templates/cleartone.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "39b9210dbc9056839093d39650cb9b61e314e70c738817c7b1fda047d12b0076",
-   "bytes": 1505
+   "bytes": 1505,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "gale",
@@ -428,9 +436,11 @@
     "弱网"
    ],
    "asset": "templates/gale.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "e26fbec2931a37256ecf2770188ed09ec2345b7af5c41bb0c880cfd5c61fb20a",
-   "bytes": 1476
+   "bytes": 1476,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "ironwall",
@@ -513,9 +523,11 @@
     "隐私"
    ],
    "asset": "templates/ironwall.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "1f316fdf760c9403635daa1beb25b1e0290d8c91165c9dc5a37be1e75f03b22b",
-   "bytes": 1505
+   "bytes": 1505,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "tide",
@@ -591,9 +603,11 @@
     "zram"
    ],
    "asset": "templates/tide.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "7d431f4a6fcb8daa69e48475133a7d6592e385cce1257f62df4830b71600fc7f",
-   "bytes": 1505
+   "bytes": 1505,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "hush",
@@ -669,9 +683,11 @@
     "冻结"
    ],
    "asset": "templates/hush.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "710534f6986ee5d2932c970b40d73c568af4be70374c1fa74ab85cdda229919e",
-   "bytes": 1437
+   "bytes": 1437,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "canoe",
@@ -747,9 +763,11 @@
     "游戏"
    ],
    "asset": "templates/canoe.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "2d534b509e4a3acb3eb93c5a3b1a7958c1fbf252e7fac59386b657592c12957d",
-   "bytes": 1481
+   "bytes": 1481,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "pulse",
@@ -825,9 +843,11 @@
     "跟手"
    ],
    "asset": "templates/pulse.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "d92f398b8c05d94796355fce8f757d1443ccebdb052dd35618af1408fc64e63b",
-   "bytes": 1399
+   "bytes": 1399,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "inkfont",
@@ -911,9 +931,11 @@
     "排版"
    ],
    "asset": "templates/inkfont.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "c916860000156641f30ca83b27ea3512f99d8a0cc42666f2ba061393bb611ccb",
-   "bytes": 1497
+   "bytes": 1497,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "olddream",
@@ -987,9 +1009,11 @@
     "美化"
    ],
    "asset": "templates/olddream.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "9231145e2dcbc8cd689adb7b037c03fa2b86b6c4bf45b1b443f2f3f48f437846",
-   "bytes": 1411
+   "bytes": 1411,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "echo",
@@ -1065,9 +1089,11 @@
     "线性马达"
    ],
    "asset": "templates/echo.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "fb6a422eb4c4f0de385de95f577c2890ad47c0c330b60598263a585a1a4608ce",
-   "bytes": 1431
+   "bytes": 1431,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "pioneer",
@@ -1150,9 +1176,11 @@
     "分区"
    ],
    "asset": "templates/pioneer.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "b844e6dc4383cc57fecfd8f1409361083a982f665d3156d62b7bae1d44f246b4",
-   "bytes": 1441
+   "bytes": 1441,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "forge",
@@ -1229,9 +1257,11 @@
     "模板"
    ],
    "asset": "templates/forge.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "79094e96856c2f02294887feaba2bb408f72920011b2cd91f7be96ccff2662ec",
-   "bytes": 1461
+   "bytes": 1461,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "minimal",
@@ -1306,9 +1336,11 @@
     "入门"
    ],
    "asset": "templates/minimal.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "964bcfaf88ea1c2d23604d7d2be40f76ca825b81fd23e3bb1f7a7743da809778",
-   "bytes": 1488
+   "bytes": 1488,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "ksukit",
@@ -1378,9 +1410,11 @@
     "开发"
    ],
    "asset": "templates/ksukit.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "b1adb3172259658c32409717baa91093cacc4ead1091e22fe570611652096400",
-   "bytes": 1419
+   "bytes": 1419,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   },
   {
    "id": "tortoise",
@@ -1451,9 +1485,11 @@
     "校验"
    ],
    "asset": "templates/tortoise.zip",
-   "host": "gitee",
+   "host": "github",
    "sha256": "e188d62eed3e9514bafb1148177dbec8dc3f5faa65feecde6894be5fa2d621b0",
-   "bytes": 1451
+   "bytes": 1451,
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.0.0"
   }
  ],
  "mirrors": [
@@ -1470,7 +1506,7 @@
    "id": "ghfast",
    "name": "ghfast.top",
    "desc": "GitHub 加速节点",
-   "prefix": "https://ghfast.top/https://github.com/",
+   "prefix": "https://ghfast.top/",
    "host": "github",
    "probe": "https://ghfast.top/"
   },
@@ -1478,7 +1514,7 @@
    "id": "moeyy",
    "name": "github.moeyy.xyz",
    "desc": "GitHub 加速节点",
-   "prefix": "https://github.moeyy.xyz/https://github.com/",
+   "prefix": "https://github.moeyy.xyz/",
    "host": "github",
    "probe": "https://github.moeyy.xyz/"
   },
@@ -1486,15 +1522,24 @@
    "id": "ghproxy",
    "name": "gh-proxy.com",
    "desc": "GitHub 加速节点",
-   "prefix": "https://gh-proxy.com/https://github.com/",
+   "prefix": "https://gh-proxy.com/",
    "host": "github",
    "probe": "https://gh-proxy.com/"
+  },
+  {
+   "id": "ghpnet",
+   "name": "ghproxy.net",
+   "desc": "GitHub 加速节点",
+   "prefix": "https://ghproxy.net/",
+   "host": "github",
+   "official": false,
+   "probe": "https://ghproxy.net/"
   },
   {
    "id": "ghps",
    "name": "ghps.cc",
    "desc": "GitHub 加速节点",
-   "prefix": "https://ghps.cc/https://github.com/",
+   "prefix": "https://ghps.cc/",
    "host": "github",
    "probe": "https://ghps.cc/"
   },
