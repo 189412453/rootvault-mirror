@@ -1,14 +1,14 @@
 {
- "versionCode": 3,
- "versionName": "1.0.2",
+ "versionCode": 4,
+ "versionName": "1.0.3",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.2.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.3.apk",
  "notes": [
-  "模板新增 GitHub 镜像源，社区加速线路（gh-proxy / ghproxy.net / jsdelivr 等）真实生效",
-  "修复镜像前缀重复拼接导致下载地址无效的问题",
-  "线路下载失败自动回退官方直连，并在终端打印回退记录"
+  "更新弹窗不再被旧的提示条遮住文案",
+  "模板改用 GitHub 镜像源，社区加速线路真实生效",
+  "线路下载失败自动回退官方直连"
  ],
  "size": "77 KB"
 }
