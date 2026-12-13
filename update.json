@@ -1,16 +1,15 @@
 {
- "versionCode": 8,
- "versionName": "1.0.7",
+ "versionCode": 9,
+ "versionName": "1.0.8",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.7.apk",
- "size": "93 KB",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.8.apk",
+ "size": "97 KB",
  "notes": [
-  "修检查更新：请求加时间戳绕过 Gitee raw 缓存，不会再读到旧 update.json",
-  "同时查询 Gitee 与 GitHub 两个源，取 versionCode 更高的那份",
-  "启动后如果开着自动检查且发现新版本，直接弹出更新卡片",
-  "「我的」版本卡显示远端索引版本，方便判断是不是真的取到了",
-  "SukiSU / APatch 刷入、50 个模板、排行榜、应用库保持上一版"
+  "详情 → 刷入 新增「本机模块」：显示模块目录、启用/停用/待重启状态",
+  "可以直接在 App 里停用或启用模块（写 / 删 disable 文件），管理器开关变灰时也能操作",
+  "支持排队卸载（写 remove 文件），重启后模块消失",
+  "刷入完成提示补充：重启前管理器可能只显示卸载"
  ]
 }
