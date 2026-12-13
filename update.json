@@ -1,15 +1,16 @@
 {
- "versionCode": 7,
- "versionName": "1.0.6",
+ "versionCode": 8,
+ "versionName": "1.0.7",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.6.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.7.apk",
  "size": "93 KB",
  "notes": [
-  "刷入方式新增 SukiSU 与 APatch（ksud module install / apd module install）",
-  "模块管理器检测能识别 SukiSU（版本属性、内核串、管理器包名三路判断）",
-  "「安装器」改名为「模块管理器」，避免和 root 安装器混淆",
-  "模板库 50 个、排行榜、应用库、镜像与公告保持上一版"
+  "修检查更新：请求加时间戳绕过 Gitee raw 缓存，不会再读到旧 update.json",
+  "同时查询 Gitee 与 GitHub 两个源，取 versionCode 更高的那份",
+  "启动后如果开着自动检查且发现新版本，直接弹出更新卡片",
+  "「我的」版本卡显示远端索引版本，方便判断是不是真的取到了",
+  "SukiSU / APatch 刷入、50 个模板、排行榜、应用库保持上一版"
  ]
 }
