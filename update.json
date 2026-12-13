@@ -1,15 +1,14 @@
 {
- "versionCode": 11,
- "versionName": "1.0.10",
+ "versionCode": 12,
+ "versionName": "1.0.11",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.10.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.11.apk",
  "size": "105 KB",
  "notes": [
-  "新增「生效验证」：直接读系统当前值，判断模块到底有没有起作用",
-  "144Hz 会同时比对 peak / min 刷新率与实际合成帧率；24G 内存策略核对三个 sysctl",
-  "温控放宽会分列「已放宽的 zone」与「电池 zone 是否被动」，避免误判",
-  "其余模板用目录 + disable + 日志兜底验证，并支持一键看日志"
+  "验证结果区分「没改过」与「改过但已还原」：新增备份快照一栏",
+  "修复日志目录未创建导致日志为空",
+  "天玑模板统一改为 v1.2.1 载荷"
  ]
 }

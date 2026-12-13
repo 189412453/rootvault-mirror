@@ -1160,7 +1160,8 @@ function checksFor(id){
   return [
     {label:'模块目录', cmd:'ls -d /data/adb/modules/' + id + ' /data/adb/modules_update/' + id + ' 2>/dev/null', test:'has', expect:'/data/adb/modules', hint:'目录存在'},
     {label:'disable 文件', cmd:'ls /data/adb/modules/' + id + '/disable /data/adb/modules_update/' + id + '/disable 2>/dev/null', test:'blank', hint:'不存在 = 已启用'},
-    {label:'日志行数', cmd:'wc -l < /data/adb/rootvault/' + id + '.log 2>/dev/null', test:'info'}
+    {label:'日志行数', cmd:'wc -l < /data/adb/rootvault/' + id + '.log 2>/dev/null', test:'info'},
+    {label:'备份快照', cmd:'ls -1 /data/adb/rootvault/backup/' + id + '/ 2>/dev/null | head -5', test:'info'}
   ];
 }
 let chkSeq = 0, chkMap = {};
