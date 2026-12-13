@@ -1,7 +1,8 @@
 {
- "schema": 2,
+ "schema": 3,
  "updated": "2026-12-13",
  "repo": "zongzeyu01/rootvault",
+ "tag": "v1.1.0",
  "templates": [
   {
    "id": "qingyun",
@@ -10,10 +11,10 @@
    "author": "kiri@xda",
    "cat": "perf",
    "ver": "2.4.0",
-   "size": "1.5 KB",
+   "size": "3.8 KB",
    "dl": 128400,
    "stars": 3820,
-   "date": "12-08",
+   "date": "2026-12-08",
    "risk": "low",
    "req": "Magisk 26+ / KernelSU · Android 13–15",
    "g": "调",
@@ -93,12 +94,18 @@
     "省电",
     "游戏"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/qingyun.zip",
    "host": "github",
-   "sha256": "764b22c76fea652e9a36e9ec111bee823a72659d04e5a62e17357543175c683a",
-   "bytes": 1545,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "b27416125b40a809b0ab97eb94b6add472bd1d8522800af6dd5616ed239464bc",
+   "bytes": 3862
   },
   {
    "id": "frostfall",
@@ -107,10 +114,10 @@
    "author": "n0thermal",
    "cat": "thermal",
    "ver": "1.9.2",
-   "size": "1.5 KB",
+   "size": "2.6 KB",
    "dl": 96200,
    "stars": 2410,
-   "date": "11-29",
+   "date": "2026-11-29",
    "risk": "high",
    "req": "Magisk 26+ / KernelSU · Android 12–15",
    "g": "温",
@@ -182,12 +189,18 @@
     "解温控",
     "游戏"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/frostfall.zip",
    "host": "github",
-   "sha256": "8bb074669acc4f86c71771fae09c428fa10a1497f580e2030190d5684ea1da27",
-   "bytes": 1569,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "1da8b6e6cb3cc146c5b60a2a52399a8365ff95aeca3b921864aeedcada492537",
+   "bytes": 2712
   },
   {
    "id": "polar",
@@ -196,10 +209,10 @@
    "author": "atelier9",
    "cat": "ui",
    "ver": "3.0.1",
-   "size": "1.5 KB",
+   "size": "2.6 KB",
    "dl": 74300,
    "stars": 1980,
-   "date": "12-02",
+   "date": "2026-12-02",
    "risk": "mid",
    "req": "Magisk 27+ · Android 14",
    "g": "夜",
@@ -268,12 +281,18 @@
     "RRO",
     "美化"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/polar.zip",
    "host": "github",
-   "sha256": "7bac61477301f5fc3564d92459692e75b177365ee42e1fd0aed7a86a4e100109",
-   "bytes": 1518,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "738cede078c6ae7b23e25a1782f477d6a0504ad7725f82f1ae38cd75fa309573",
+   "bytes": 2655
   },
   {
    "id": "cleartone",
@@ -282,10 +301,10 @@
    "author": "mono.audio",
    "cat": "audio",
    "ver": "2.2.0",
-   "size": "1.5 KB",
+   "size": "2.5 KB",
    "dl": 58100,
    "stars": 1620,
-   "date": "11-21",
+   "date": "2026-11-21",
    "risk": "low",
    "req": "Magisk 26+ · 需保留原厂音频 HAL",
    "g": "音",
@@ -356,12 +375,18 @@
     "Dolby",
     "耳机"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/cleartone.zip",
    "host": "github",
-   "sha256": "39b9210dbc9056839093d39650cb9b61e314e70c738817c7b1fda047d12b0076",
-   "bytes": 1505,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "62ebbf678178fc15920f538ec804034279e29aeea81ce54e7bda8bd4921d5c49",
+   "bytes": 2531
   },
   {
    "id": "gale",
@@ -370,10 +395,10 @@
    "author": "pktloss",
    "cat": "net",
    "ver": "1.4.3",
-   "size": "1.4 KB",
+   "size": "2.5 KB",
    "dl": 51900,
    "stars": 1340,
-   "date": "12-05",
+   "date": "2026-12-05",
    "risk": "low",
    "req": "Magisk 26+ / KernelSU · 内核需支持 BBR",
    "g": "风",
@@ -435,12 +460,18 @@
     "BBR",
     "弱网"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/gale.zip",
    "host": "github",
-   "sha256": "e26fbec2931a37256ecf2770188ed09ec2345b7af5c41bb0c880cfd5c61fb20a",
-   "bytes": 1476,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "389c4756dcd7d0e4bb786b24d13382443a4ddc62e0f84c9b9006ff26eb167f90",
+   "bytes": 2543
   },
   {
    "id": "ironwall",
@@ -449,10 +480,10 @@
    "author": "nullroute",
    "cat": "net",
    "ver": "4.1.0",
-   "size": "1.5 KB",
+   "size": "2.5 KB",
    "dl": 88600,
    "stars": 2760,
-   "date": "11-30",
+   "date": "2026-11-30",
    "risk": "low",
    "req": "Magisk 26+ / KernelSU · 任意 Android 版本",
    "g": "盾",
@@ -522,12 +553,18 @@
     "hosts",
     "隐私"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/ironwall.zip",
    "host": "github",
-   "sha256": "1f316fdf760c9403635daa1beb25b1e0290d8c91165c9dc5a37be1e75f03b22b",
-   "bytes": 1505,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "a46d62b04be6fbad518b46ca919d38f149f6f3dfaaede0104a23658ffc18d630",
+   "bytes": 2575
   },
   {
    "id": "tide",
@@ -536,10 +573,10 @@
    "author": "swapnil",
    "cat": "perf",
    "ver": "1.2.0",
-   "size": "1.5 KB",
+   "size": "3.6 KB",
    "dl": 39400,
    "stars": 980,
-   "date": "11-18",
+   "date": "2026-11-18",
    "risk": "mid",
    "req": "Magisk / KernelSU · 8GB 内存机型",
    "g": "潮",
@@ -602,12 +639,18 @@
     "后台",
     "zram"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/tide.zip",
    "host": "github",
-   "sha256": "7d431f4a6fcb8daa69e48475133a7d6592e385cce1257f62df4830b71600fc7f",
-   "bytes": 1505,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "fe6e86dc958b7f3741adc676719369d21f422ccbc5abac63f5addeac3e942989",
+   "bytes": 3721
   },
   {
    "id": "hush",
@@ -616,10 +659,10 @@
    "author": "quietlab",
    "cat": "thermal",
    "ver": "2.0.4",
-   "size": "1.4 KB",
+   "size": "2.5 KB",
    "dl": 47200,
    "stars": 1120,
-   "date": "12-09",
+   "date": "2026-12-09",
    "risk": "low",
    "req": "Magisk 26+ · Android 12+",
    "g": "默",
@@ -682,12 +725,18 @@
     "待机",
     "冻结"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/hush.zip",
    "host": "github",
-   "sha256": "710534f6986ee5d2932c970b40d73c568af4be70374c1fa74ab85cdda229919e",
-   "bytes": 1437,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "69701a5b7486daea3a90dc724346f240cc6193e3bacaa97950e51096893b7106",
+   "bytes": 2549
   },
   {
    "id": "canoe",
@@ -696,10 +745,10 @@
    "author": "gpu.wrangler",
    "cat": "perf",
    "ver": "1.1.0",
-   "size": "1.4 KB",
+   "size": "3.6 KB",
    "dl": 28800,
    "stars": 760,
-   "date": "12-06",
+   "date": "2026-12-06",
    "risk": "mid",
    "req": "Magisk / KernelSU · Adreno 7xx",
    "g": "舟",
@@ -762,12 +811,18 @@
     "稳帧",
     "游戏"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/canoe.zip",
    "host": "github",
-   "sha256": "2d534b509e4a3acb3eb93c5a3b1a7958c1fbf252e7fac59386b657592c12957d",
-   "bytes": 1481,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "7ff053eff223019d4e4ed31b7dac4b9be6e0f0d56afba066f189e4949fdf869b",
+   "bytes": 3671
   },
   {
    "id": "pulse",
@@ -776,10 +831,10 @@
    "author": "tickrate",
    "cat": "perf",
    "ver": "0.9.5",
-   "size": "1.4 KB",
+   "size": "3.6 KB",
    "dl": 21300,
    "stars": 610,
-   "date": "11-12",
+   "date": "2026-11-12",
    "risk": "mid",
    "req": "需内核支持 · Magisk / KernelSU",
    "g": "脉",
@@ -842,12 +897,18 @@
     "采样率",
     "跟手"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/pulse.zip",
    "host": "github",
-   "sha256": "d92f398b8c05d94796355fce8f757d1443ccebdb052dd35618af1408fc64e63b",
-   "bytes": 1399,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "505c5149e6630914ac09415febaf9c970c59d461a2025cef44d459567288adcb",
+   "bytes": 3636
   },
   {
    "id": "inkfont",
@@ -856,10 +917,10 @@
    "author": "letterpress",
    "cat": "ui",
    "ver": "2.6.2",
-   "size": "1.5 KB",
+   "size": "2.6 KB",
    "dl": 63700,
    "stars": 1540,
-   "date": "11-25",
+   "date": "2026-11-25",
    "risk": "low",
    "req": "Magisk 26+ · Android 12+",
    "g": "墨",
@@ -930,12 +991,18 @@
     "思源",
     "排版"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/inkfont.zip",
    "host": "github",
-   "sha256": "c916860000156641f30ca83b27ea3512f99d8a0cc42666f2ba061393bb611ccb",
-   "bytes": 1497,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "43c72b073129474c7a469568e27755256c63d80d8d519c01195d95d3e033537b",
+   "bytes": 2639
   },
   {
    "id": "olddream",
@@ -944,10 +1011,10 @@
    "author": "frame24",
    "cat": "ui",
    "ver": "1.0.0",
-   "size": "1.4 KB",
+   "size": "2.5 KB",
    "dl": 18900,
    "stars": 430,
-   "date": "10-30",
+   "date": "2026-10-30",
    "risk": "low",
    "req": "Magisk 26+ · 1080P 竖屏",
    "g": "梦",
@@ -1008,12 +1075,18 @@
     "开机动画",
     "美化"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/olddream.zip",
    "host": "github",
-   "sha256": "9231145e2dcbc8cd689adb7b037c03fa2b86b6c4bf45b1b443f2f3f48f437846",
-   "bytes": 1411,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "cc029fbd79b0a9a25dcdcb85ef9feedefc1bf79803a56514a1dd64dfd2319219",
+   "bytes": 2584
   },
   {
    "id": "echo",
@@ -1022,10 +1095,10 @@
    "author": "haptic.lab",
    "cat": "ui",
    "ver": "1.3.0",
-   "size": "1.4 KB",
+   "size": "2.5 KB",
    "dl": 15600,
    "stars": 380,
-   "date": "11-08",
+   "date": "2026-11-08",
    "risk": "low",
    "req": "Magisk / KernelSU · Android 13+",
    "g": "声",
@@ -1088,12 +1161,18 @@
     "触感",
     "线性马达"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/echo.zip",
    "host": "github",
-   "sha256": "fb6a422eb4c4f0de385de95f577c2890ad47c0c330b60598263a585a1a4608ce",
-   "bytes": 1431,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "3dd42801a0df955e803a59bf90e02f96692d97e8bf0dd2c3c6592e16262672f7",
+   "bytes": 2540
   },
   {
    "id": "pioneer",
@@ -1102,10 +1181,10 @@
    "author": "bootkit",
    "cat": "tool",
    "ver": "2.1.0",
-   "size": "1.4 KB",
+   "size": "2.4 KB",
    "dl": 71200,
    "stars": 2080,
-   "date": "12-10",
+   "date": "2026-12-10",
    "risk": "low",
    "req": "Magisk 26+ / KernelSU · 全机型",
    "g": "拓",
@@ -1175,12 +1254,18 @@
     "救砖",
     "分区"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/pioneer.zip",
    "host": "github",
-   "sha256": "b844e6dc4383cc57fecfd8f1409361083a982f665d3156d62b7bae1d44f246b4",
-   "bytes": 1441,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "c5ac9f1af5625ab436f11440d2436b18cd52fe2d4f7342b892d99b3a03a5600f",
+   "bytes": 2478
   },
   {
    "id": "forge",
@@ -1189,10 +1274,10 @@
    "author": "zyg.dev",
    "cat": "dev",
    "ver": "1.5.0",
-   "size": "1.4 KB",
+   "size": "2.5 KB",
    "dl": 12400,
    "stars": 890,
-   "date": "12-01",
+   "date": "2026-12-01",
    "risk": "low",
    "req": "Android Studio / NDK · Magisk 26+",
    "g": "炉",
@@ -1256,12 +1341,18 @@
     "C++",
     "模板"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/forge.zip",
    "host": "github",
-   "sha256": "79094e96856c2f02294887feaba2bb408f72920011b2cd91f7be96ccff2662ec",
-   "bytes": 1461,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "acc3ba1dc02d89217242e20f0d9b23ae729e56b2bd3233b938b15c6ff9c3db4b",
+   "bytes": 2548
   },
   {
    "id": "minimal",
@@ -1270,10 +1361,10 @@
    "author": "magisk.community",
    "cat": "dev",
    "ver": "3.2.0",
-   "size": "1.5 KB",
+   "size": "2.5 KB",
    "dl": 26800,
    "stars": 1460,
-   "date": "12-07",
+   "date": "2026-12-07",
    "risk": "low",
    "req": "任意文本编辑器 · Magisk 24+",
    "g": "模",
@@ -1335,12 +1426,18 @@
     "模板",
     "入门"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/minimal.zip",
    "host": "github",
-   "sha256": "964bcfaf88ea1c2d23604d7d2be40f76ca825b81fd23e3bb1f7a7743da809778",
-   "bytes": 1488,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "7e5517fb84b5a0d196f6bbfa2035eec8d4ca62de1d7e3d35cb1ba4b8be27d40f",
+   "bytes": 2540
   },
   {
    "id": "ksukit",
@@ -1349,10 +1446,10 @@
    "author": "kernelsu.cn",
    "cat": "dev",
    "ver": "1.2.1",
-   "size": "1.4 KB",
+   "size": "2.4 KB",
    "dl": 9800,
    "stars": 520,
-   "date": "11-27",
+   "date": "2026-11-27",
    "risk": "low",
    "req": "KernelSU 1.0+ · Android 12+",
    "g": "核",
@@ -1409,12 +1506,18 @@
     "WebUI",
     "开发"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/ksukit.zip",
    "host": "github",
-   "sha256": "b1adb3172259658c32409717baa91093cacc4ead1091e22fe570611652096400",
-   "bytes": 1419,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "5a3b9263213f68afbcab0f41976f598e7718a41ab25a49b4139ef25fbb859288",
+   "bytes": 2489
   },
   {
    "id": "tortoise",
@@ -1423,10 +1526,10 @@
    "author": "safeboot",
    "cat": "tool",
    "ver": "1.0.3",
-   "size": "1.4 KB",
+   "size": "2.4 KB",
    "dl": 34600,
    "stars": 830,
-   "date": "11-15",
+   "date": "2026-11-15",
    "risk": "mid",
    "req": "Magisk 26+ · 需可用 fastboot",
    "g": "龟",
@@ -1484,12 +1587,2834 @@
     "回滚",
     "校验"
    ],
+   "framework": "magisk",
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
    "asset": "templates/tortoise.zip",
    "host": "github",
-   "sha256": "e188d62eed3e9514bafb1148177dbec8dc3f5faa65feecde6894be5fa2d621b0",
-   "bytes": 1451,
    "repo": "189412453/rootvault-mirror",
-   "tag": "v1.0.0"
+   "tag": "v1.1.0",
+   "sha256": "53c7652cbd984f1ab33d1f3d9e9678d4f141c118364eddc483148571de259025",
+   "bytes": 2469
+  },
+  {
+   "id": "titan",
+   "name": "巨兽调校",
+   "en": "TITAN TUNER",
+   "author": "titan@xda",
+   "cat": "perf",
+   "ver": "1.8.2",
+   "size": "3.6 KB",
+   "dl": 96400,
+   "stars": 2810,
+   "date": "2026-12-11",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13–16",
+   "g": "巨",
+   "c": "#FF8A4C",
+   "desc": "把大核绑定到高频档，重载场景帧率更稳，代价是待机功耗上升。",
+   "about": [
+    "重写 sched_util 的升频阈值，把大核的响应延迟从 12ms 压到 6ms 左右；重载时不再频繁掉到中核。",
+    "适合长时间跑游戏或编译，不建议主力机全天开启；脚本带一个开关文件，改一行就能退回默认曲线。"
+   ],
+   "inc": [
+    "三档阈值配置",
+    "一键开关脚本",
+    "恢复默认参数",
+    "功耗对照说明"
+   ],
+   "comp": [
+    [
+     "SoC",
+     "骁龙 8 Gen 2 / 3"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "冲突",
+     "其他调度类模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.8.2",
+     "date": "12-11",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "高负载",
+    "升频",
+    "游戏"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk / KSU"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/titan.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "b449a43b7745b2b08bd6db8bd77d8e4500b1f4d5e9851977b8837d48d01c5a9a",
+   "bytes": 3687
+  },
+  {
+   "id": "scx",
+   "name": "调度切换器",
+   "en": "SCX SWITCHER",
+   "author": "scx@github",
+   "cat": "perf",
+   "ver": "3.1.0",
+   "size": "3.6 KB",
+   "dl": 241000,
+   "stars": 6120,
+   "date": "2026-12-12",
+   "risk": "mid",
+   "req": "KernelSU 1.0+ · 内核需含 sched_ext",
+   "g": "调",
+   "c": "#FF8A4C",
+   "desc": "在 sched_ext 内核上热切换调度器，不用重编译内核。",
+   "about": [
+    "把 sched_ext 的 BPF 调度器编译产物放进模块目录，开机由 service.sh 逐个尝试加载，失败的自动跳过。",
+    "提供 scx_lavd、scx_rusty、scx_bpfland 三个预设，切换只写 sysfs，不重启。内核不支持时会明确报错，不会把系统搞挂。"
+   ],
+   "inc": [
+    "三个调度器二进制",
+    "切换脚本",
+    "开机自启",
+    "失败回滚"
+   ],
+   "comp": [
+    [
+     "内核",
+     "sched_ext 支持"
+    ],
+    [
+     "系统",
+     "Android 14+"
+    ],
+    [
+     "风险",
+     "内核不匹配会无法开机"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "3.1.0",
+     "date": "12-12",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "sched_ext",
+    "低延迟",
+    "进阶"
+   ],
+   "platforms": [
+    "Android 14–16",
+    "arm64",
+    "KernelSU"
+   ],
+   "framework": "ksu",
+   "files": [],
+   "asset": "templates/scx.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "23be912af1be94ace12ec3a0c7ee0139edfdb70b8fed282ee751ba87f6462521",
+   "bytes": 3697
+  },
+  {
+   "id": "gfxlock",
+   "name": "GPU 频率锁",
+   "en": "GPU FREQ LOCK",
+   "author": "render@xda",
+   "cat": "perf",
+   "ver": "2.0.5",
+   "size": "3.6 KB",
+   "dl": 58200,
+   "stars": 1730,
+   "date": "2026-12-09",
+   "risk": "mid",
+   "req": "Magisk 26+ · Adreno 7xx",
+   "g": "显",
+   "c": "#FF8A4C",
+   "desc": "把 GPU 最低频率钉在高档，消除掉帧时的频率抖动。",
+   "about": [
+    "游戏里最常见的卡顿不是性能不够，而是 GPU 掉频后重新爬升的空窗；本模板把 min_pwrlevel 提到中高档。",
+    "附带温度保护：超过 48℃ 自动放宽限制，避免长时间高温。数值按机型写在配置文件里，可自行改。"
+   ],
+   "inc": [
+    "频率配置文件",
+    "温度保护脚本",
+    "按机型覆盖示例",
+    "恢复脚本"
+   ],
+   "comp": [
+    [
+     "GPU",
+     "Adreno 730 / 750"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "会增加发热"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.0.5",
+     "date": "12-09",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "GPU",
+    "稳帧",
+    "发热"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk / KSU"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/gfxlock.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "9ad5d236024318fca241aa013bc7b3a6fc97be0d70e7a3457da1de2572ac37fe",
+   "bytes": 3642
+  },
+  {
+   "id": "boostctl",
+   "name": "竞速模式",
+   "en": "BOOST CONTROL",
+   "author": "boost@xda",
+   "cat": "perf",
+   "ver": "1.4.1",
+   "size": "3.5 KB",
+   "dl": 41700,
+   "stars": 990,
+   "date": "2026-11-28",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "竞",
+   "c": "#FF8A4C",
+   "desc": "一个快捷开关，把 CPU、IO、动画一起切到性能档。",
+   "about": [
+    "把三件事打包成一次切换：CPU governor 切 performance、IO 调度切 none、动画缩放归零。",
+    "退出游戏后执行 boost off 即可全部还原，不会残留设置；状态写在 /data 下，重启后保持。"
+   ],
+   "inc": [
+    "开关脚本",
+    "状态持久化",
+    "还原逻辑",
+    "快捷方式说明"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "冲突",
+     "其他性能类模块"
+    ],
+    [
+     "注意",
+     "耗电上升"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.4.1",
+     "date": "11-28",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "一键",
+    "性能",
+    "游戏"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/boostctl.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "7777ef152871e4dcfdb11178008bfa00f4178e233b61cf165243af2ed8287e0c",
+   "bytes": 3631
+  },
+  {
+   "id": "underclock",
+   "name": "降压省电",
+   "en": "UNDERVOLT LITE",
+   "author": "uv@xda",
+   "cat": "perf",
+   "ver": "1.1.3",
+   "size": "3.5 KB",
+   "dl": 33800,
+   "stars": 760,
+   "date": "2026-11-20",
+   "risk": "mid",
+   "req": "Magisk 26+ · 骁龙 8 Gen 1+",
+   "g": "压",
+   "c": "#FF8A4C",
+   "desc": "小幅降压换取续航，稳定性优先于极限数值。",
+   "about": [
+    "只动 CPU 的 voltage 表最低两档，降压 25mV 起步，逐档验证；任何一档不稳就停在那一步。",
+    "附带压力测试脚本，跑 10 分钟无重启才算通过。保守策略，续航提升约 4–7%。"
+   ],
+   "inc": [
+    "分档电压表",
+    "稳定性测试脚本",
+    "回滚脚本",
+    "验证记录模板"
+   ],
+   "comp": [
+    [
+     "SoC",
+     "骁龙 8 Gen 1+"
+    ],
+    [
+     "风险",
+     "降压过度会随机重启"
+    ],
+    [
+     "建议",
+     "先备份"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.3",
+     "date": "11-20",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "续航",
+    "降压",
+    "保守"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk / KSU"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/underclock.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "447ae9b3c9d20515911e44d8c16b04f45288021031afb276576b8e06d37e01ec",
+   "bytes": 3627
+  },
+  {
+   "id": "icebox",
+   "name": "冰封温控",
+   "en": "ICEBOX THERMAL",
+   "author": "ice@xda",
+   "cat": "thermal",
+   "ver": "2.6.0",
+   "size": "2.5 KB",
+   "dl": 173000,
+   "stars": 4520,
+   "date": "2026-12-10",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13–16",
+   "g": "冰",
+   "c": "#E05A4E",
+   "desc": "把温控阈值整体上移 3℃，让高性能多撑一会儿。",
+   "about": [
+    "修改 thermal-engine 的 trip 点，把降频触发温度从 42℃ 提到 45℃，同时保留极限保护那一档不动。",
+    "附带日志：每次触发降频会记录当时频率与温度，方便你判断是不是真需要这个模块。"
+   ],
+   "inc": [
+    "温控阈值配置",
+    "触发日志",
+    "分机型预设",
+    "恢复原厂"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "高温环境慎用"
+    ],
+    [
+     "冲突",
+     "其他温控模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.6.0",
+     "date": "12-10",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "温控",
+    "性能",
+    "日志"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/icebox.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "b57f002a500222acccd0cdca5b84204450ff9bd5e01d779acae1654ab4c3cd14",
+   "bytes": 2549
+  },
+  {
+   "id": "fanctl",
+   "name": "主动散热",
+   "en": "FAN CONTROL",
+   "author": "fan@xda",
+   "cat": "thermal",
+   "ver": "1.0.9",
+   "size": "2.4 KB",
+   "dl": 21400,
+   "stars": 540,
+   "date": "2026-11-30",
+   "risk": "mid",
+   "req": "Magisk 26+ · 需外置散热背夹",
+   "g": "风",
+   "c": "#E05A4E",
+   "desc": "检测到温度超过阈值时自动提示开启散热背夹。",
+   "about": [
+    "读取电池与 SoC 温度，超过 44℃ 发一条本地通知；配合支持蓝牙控制的背夹还能自动开机。",
+    "阈值、通知频率、冷却判定都在配置里，默认不打扰。"
+   ],
+   "inc": [
+    "温度采样脚本",
+    "阈值配置",
+    "通知逻辑",
+    "蓝牙控制示例"
+   ],
+   "comp": [
+    [
+     "硬件",
+     "外置散热背夹"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "仅提示，不强制"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.9",
+     "date": "11-30",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "散热",
+    "通知",
+    "外设"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/fanctl.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "0e192e7d926f9e36e246ee72fdfb4e9ec0d2dc58b21c6728a36875cdd390b8ea",
+   "bytes": 2498
+  },
+  {
+   "id": "coolcharge",
+   "name": "充电降温",
+   "en": "COOL CHARGE",
+   "author": "charge@xda",
+   "cat": "thermal",
+   "ver": "1.3.0",
+   "size": "2.5 KB",
+   "dl": 48600,
+   "stars": 1120,
+   "date": "2026-12-02",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "充",
+   "c": "#E05A4E",
+   "desc": "边充边玩时限制充电电流，减少发热与电池损耗。",
+   "about": [
+    "屏幕亮着且温度高于 40℃ 时，把输入电流限制到 1.5A；息屏后恢复满速。",
+    "电池健康度在设置里可查，长期开启对循环寿命有好处，代价是充电时间变长。"
+   ],
+   "inc": [
+    "电流限制脚本",
+    "温度判定",
+    "息屏恢复",
+    "电池健康查询"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "充电变慢"
+    ],
+    [
+     "冲突",
+     "其他充电模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.3.0",
+     "date": "12-02",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "充电",
+    "电池",
+    "发热"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "arm64",
+    "Magisk / KSU"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/coolcharge.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "9124873d6e3cd8d02b3c9cbed721f47fae6c7c6e8a59758e0b2d0408f7806922",
+   "bytes": 2521
+  },
+  {
+   "id": "nightcool",
+   "name": "夜间降温",
+   "en": "NIGHT COOL",
+   "author": "night@xda",
+   "cat": "thermal",
+   "ver": "1.0.4",
+   "size": "2.4 KB",
+   "dl": 15900,
+   "stars": 380,
+   "date": "2026-11-25",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13+",
+   "g": "夜",
+   "c": "#E05A4E",
+   "desc": "充电到 80% 自动停，夜间不发热也不伤电池。",
+   "about": [
+    "23:00–07:00 之间充电到 80% 切断输入，起床前半小时补到满电。",
+    "时间窗可改；如果你习惯整夜充满，把阈值改成 100 即可。"
+   ],
+   "inc": [
+    "充电阈值脚本",
+    "时间窗配置",
+    "补电逻辑",
+    "日志"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "需要息屏"
+    ],
+    [
+     "冲突",
+     "其他充电模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.4",
+     "date": "11-25",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "夜间",
+    "电池",
+    "80%"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/nightcool.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "b4cc593f2c8b4dab56c90b90f4883847e580aa96e67cc932af4bb2f96415a23c",
+   "bytes": 2476
+  },
+  {
+   "id": "bootanim",
+   "name": "开机动画",
+   "en": "BOOT ANIMATION",
+   "author": "theme@xda",
+   "cat": "ui",
+   "ver": "1.2.0",
+   "size": "2.4 KB",
+   "dl": 63200,
+   "stars": 1980,
+   "date": "2026-12-06",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "开",
+   "c": "#C9A6F2",
+   "desc": "替换开机动画，一套 12 秒的极简线条。",
+   "about": [
+    "把 bootanimation.zip 放到 system/media，分辨率按 1080×2400 裁切，其他分辨率会拉伸。",
+    "附带动画源文件，可以自己改帧；卸载即恢复原厂动画。"
+   ],
+   "inc": [
+    "bootanimation.zip",
+    "动画源文件",
+    "分辨率说明",
+    "恢复脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "分辨率不匹配会变形"
+    ],
+    [
+     "冲突",
+     "其他开机动画"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.2.0",
+     "date": "12-06",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "开机动画",
+    "极简",
+    "可改"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/bootanim.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "39e05ec4afe754667382a64d5a1cb61c1e4207831aa6c4942b0a0716423fc971",
+   "bytes": 2489
+  },
+  {
+   "id": "iconpack",
+   "name": "图标包引擎",
+   "en": "ICON ENGINE",
+   "author": "icon@xda",
+   "cat": "ui",
+   "ver": "3.0.1",
+   "size": "2.5 KB",
+   "dl": 88900,
+   "stars": 2610,
+   "date": "2026-12-08",
+   "risk": "low",
+   "req": "Magisk 26+ · 需支持图标覆盖的启动器",
+   "g": "图",
+   "c": "#C9A6F2",
+   "desc": "系统级替换图标，不依赖启动器主题。",
+   "about": [
+    "通过 overlay 把常用 app 的图标替换成统一线性风格，覆盖 120 个包名。",
+    "新装应用不在列表里就会保持原样，不会出现空白图标；想加图标改一行包名映射即可。"
+   ],
+   "inc": [
+    "overlay apk",
+    "包名映射表",
+    "120 个图标",
+    "卸载恢复"
+   ],
+   "comp": [
+    [
+     "启动器",
+     "Nova / Lawnchair"
+    ],
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "重启生效"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "3.0.1",
+     "date": "12-08",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "图标",
+    "overlay",
+    "线性"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/iconpack.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "022b0d114259c415b7e5717d91e24f2791f5d058d197f38f2817b8f382b76dd3",
+   "bytes": 2531
+  },
+  {
+   "id": "statusbar",
+   "name": "状态栏定制",
+   "en": "STATUS BAR LAB",
+   "author": "sb@xda",
+   "cat": "ui",
+   "ver": "2.2.4",
+   "size": "2.5 KB",
+   "dl": 74500,
+   "stars": 2230,
+   "date": "2026-12-05",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13–16",
+   "g": "状",
+   "c": "#C9A6F2",
+   "desc": "隐藏图标、改间距、把时钟挪到左边。",
+   "about": [
+    "通过 overlay 改 SystemUI 的 dimens 与 bool 资源，不改 smali，升级系统后一般不会崩。",
+    "提供 6 套预设：极简、居中时钟、隐藏蓝牙、隐藏 VoLTE 等，切换即重启 SystemUI。"
+   ],
+   "inc": [
+    "6 套 overlay 预设",
+    "一键切换脚本",
+    "重启 SystemUI",
+    "恢复原厂"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "系统升级后需重刷"
+    ],
+    [
+     "冲突",
+     "其他 SystemUI 模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.2.4",
+     "date": "12-05",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "状态栏",
+    "overlay",
+    "极简"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/statusbar.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "577214bd7d73c84ff78a10e74e67f8e5b3238f1c9cf4d53f1d1d0a154a08addb",
+   "bytes": 2534
+  },
+  {
+   "id": "fontswap",
+   "name": "字体替换",
+   "en": "FONT SWAP",
+   "author": "font@xda",
+   "cat": "ui",
+   "ver": "1.6.2",
+   "size": "2.4 KB",
+   "dl": 51200,
+   "stars": 1440,
+   "date": "2026-11-29",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "字",
+   "c": "#C9A6F2",
+   "desc": "把系统字体换成思源黑体，附带可变字重。",
+   "about": [
+    "替换 /system/fonts 下的 Roboto 与 Noto 系列，保留 fallback 链，emoji 不受影响。",
+    "附带三套字重与一套等宽字体，可只替换正文不动标题。"
+   ],
+   "inc": [
+    "思源黑体三档",
+    "等宽字体",
+    "字体映射表",
+    "恢复原厂字体"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "部分应用会回退"
+    ],
+    [
+     "冲突",
+     "其他字体模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.6.2",
+     "date": "11-29",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "字体",
+    "思源",
+    "等宽"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/fontswap.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "b46a167fefbf5c9796aa8dffcd7ce76793f0c41c0748eb9019d106559b2b761a",
+   "bytes": 2474
+  },
+  {
+   "id": "haptic",
+   "name": "触感增强",
+   "en": "HAPTIC TUNE",
+   "author": "haptic@xda",
+   "cat": "ui",
+   "ver": "1.1.0",
+   "size": "2.4 KB",
+   "dl": 26700,
+   "stars": 720,
+   "date": "2026-11-22",
+   "risk": "mid",
+   "req": "Magisk 26+ · 线性马达机型",
+   "g": "触",
+   "c": "#C9A6F2",
+   "desc": "把键盘与返回手势的振动调得更干脆。",
+   "about": [
+    "调整振动强度曲线与持续时间，削弱长振的拖尾，短振更利落。",
+    "分三档强度，配置文件可逐项改；不同马达型号效果差异较大。"
+   ],
+   "inc": [
+    "振动曲线配置",
+    "三档强度",
+    "分场景参数",
+    "恢复脚本"
+   ],
+   "comp": [
+    [
+     "硬件",
+     "X 轴线性马达"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "机型差异大"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.0",
+     "date": "11-22",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "振动",
+    "手感",
+    "线性马达"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk / KSU"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/haptic.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "60da8b0ca213456de5f7d820a9473100c1bf4a230b8f383fedf26a3ec36b5e0c",
+   "bytes": 2486
+  },
+  {
+   "id": "gesture",
+   "name": "手势导航",
+   "en": "GESTURE PLUS",
+   "author": "gesture@xda",
+   "cat": "ui",
+   "ver": "1.3.1",
+   "size": "2.4 KB",
+   "dl": 39400,
+   "stars": 1010,
+   "date": "2026-12-01",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13–16",
+   "g": "势",
+   "c": "#C9A6F2",
+   "desc": "加宽返回手势热区，边缘更跟手。",
+   "about": [
+    "把左右边缘的返回热区从 12dp 加到 20dp，同时降低误触阈值，横屏游戏里可以临时关闭。",
+    "配置写在 data 下，改完重启 SystemUI 即生效。"
+   ],
+   "inc": [
+    "热区配置",
+    "横屏例外",
+    "重启脚本",
+    "恢复默认"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "可能与侧边栏冲突"
+    ],
+    [
+     "冲突",
+     "其他手势模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.3.1",
+     "date": "12-01",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "手势",
+    "热区",
+    "跟手"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/gesture.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "efe684b77a51ab918dee54a167fe501f18a154a1d7948c0ffd805d00957ebee4",
+   "bytes": 2480
+  },
+  {
+   "id": "viper",
+   "name": "ViPER 音频",
+   "en": "VIPER4ANDROID",
+   "author": "viper@xda",
+   "cat": "audio",
+   "ver": "2.7.1",
+   "size": "2.4 KB",
+   "dl": 156000,
+   "stars": 3980,
+   "date": "2026-12-07",
+   "risk": "mid",
+   "req": "Magisk 26+ · 需关闭系统音效",
+   "g": "音",
+   "c": "#4FD1B5",
+   "desc": "老牌音频引擎，均衡器、环绕、动态范围都能调。",
+   "about": [
+    "把 ViPER 的驱动以模块方式挂载，绕开系统音效链；配合兼容模式可让部分流媒体应用也生效。",
+    "预设里带了三套：人声、低音、现场。第一次用建议先只开均衡器，避免叠加过多效果。"
+   ],
+   "inc": [
+    "ViPER 驱动",
+    "三套预设",
+    "兼容模式开关",
+    "卸载清理"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "冲突",
+     "杜比 / 其他音效"
+    ],
+    [
+     "注意",
+     "部分应用不生效"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.7.1",
+     "date": "12-07",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "音效",
+    "均衡器",
+    "低音"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/viper.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "eb9e43b929ccd440fbed4218b7ef4fc760422492eda5712d6ed23be3f58bf446",
+   "bytes": 2439
+  },
+  {
+   "id": "dolby",
+   "name": "杜比全景声",
+   "en": "DOLBY ATMOS",
+   "author": "dolby@xda",
+   "cat": "audio",
+   "ver": "1.9.0",
+   "size": "2.4 KB",
+   "dl": 98200,
+   "stars": 2740,
+   "date": "2026-12-03",
+   "risk": "mid",
+   "req": "Magisk 26+ · 需支持 Dolby 的机型",
+   "g": "杜",
+   "c": "#4FD1B5",
+   "desc": "移植版杜比，电影与游戏的空间感明显。",
+   "about": [
+    "把 Dolby 的 effect 与 daemon 一起挂载，开机后自动注册音效；不支持的机型会在启动时跳过。",
+    "提供电影、音乐、游戏、语音四个 profile，可随应用自动切换。"
+   ],
+   "inc": [
+    "Dolby 效果链",
+    "四个 profile",
+    "自动切换",
+    "兼容性检测"
+   ],
+   "comp": [
+    [
+     "机型",
+     "需原厂支持 Dolby"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "冲突",
+     "ViPER 同时开"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.9.0",
+     "date": "12-03",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "杜比",
+    "空间音频",
+    "影音"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/dolby.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "256f8a91e993375b74f88204a710ef98b78b8e29f30ea0e76a2ae854a070cfca",
+   "bytes": 2411
+  },
+  {
+   "id": "volstep",
+   "name": "音量阶梯",
+   "en": "VOLUME STEPS",
+   "author": "vol@xda",
+   "cat": "audio",
+   "ver": "1.2.2",
+   "size": "2.3 KB",
+   "dl": 37600,
+   "stars": 880,
+   "date": "2026-11-27",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "量",
+   "c": "#4FD1B5",
+   "desc": "把 15 级音量拆成 30 级，微调更细。",
+   "about": [
+    "修改 audio_policy 的 volume curve，媒体音量从 15 级扩到 30 级，通话音量保持原样。",
+    "音量键长按仍然连续调节，不会变得难按。"
+   ],
+   "inc": [
+    "音量曲线配置",
+    "分级映射",
+    "恢复原厂",
+    "兼容说明"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "部分应用读缓存"
+    ],
+    [
+     "冲突",
+     "其他音量模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.2.2",
+     "date": "11-27",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "音量",
+    "细调",
+    "30 级"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/volstep.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "f8b90e4257c5aa669b425b9d5ec52860d90e1314b7274767e9249fc9c69a4bd6",
+   "bytes": 2348
+  },
+  {
+   "id": "micboost",
+   "name": "录音增益",
+   "en": "MIC BOOST",
+   "author": "mic@xda",
+   "cat": "audio",
+   "ver": "1.0.6",
+   "size": "2.3 KB",
+   "dl": 18300,
+   "stars": 420,
+   "date": "2026-11-18",
+   "risk": "mid",
+   "req": "Magisk 26+ · Android 13+",
+   "g": "麦",
+   "c": "#4FD1B5",
+   "desc": "提高录音与通话的输入增益，嘈杂环境更清楚。",
+   "about": [
+    "把 capture 通路的增益提高 6dB，同时加一级噪声门，避免底噪被一起放大。",
+    "游戏语音、会议录音都有效；外接麦克风时建议关掉。"
+   ],
+   "inc": [
+    "增益配置",
+    "噪声门",
+    "外接例外",
+    "恢复脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "可能破音"
+    ],
+    [
+     "冲突",
+     "其他录音模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.6",
+     "date": "11-18",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "录音",
+    "通话",
+    "增益"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/micboost.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "034e6cf64514ba046ddcaff87dffb4897cc8e284685b35f5c19895de1fd764fa",
+   "bytes": 2384
+  },
+  {
+   "id": "dns",
+   "name": "私有 DNS",
+   "en": "DNS SWITCH",
+   "author": "dns@xda",
+   "cat": "net",
+   "ver": "2.1.0",
+   "size": "2.4 KB",
+   "dl": 112000,
+   "stars": 3010,
+   "date": "2026-12-04",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "D",
+   "c": "#63A8FF",
+   "desc": "一键切换 DoT / DoH 服务商，带延迟测速。",
+   "about": [
+    "预置 Cloudflare、Google、Quad9、阿里、腾讯五家，测速后选最快的一家写入系统设置。",
+    "切换只改 Private DNS 主机名，不改 VPN，不影响其他应用；失败自动回退自动模式。"
+   ],
+   "inc": [
+    "五家 DNS 预设",
+    "测速脚本",
+    "自动回退",
+    "手动指定"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "部分网络拦截 DoT"
+    ],
+    [
+     "冲突",
+     "VPN 类应用"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.1.0",
+     "date": "12-04",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "DNS",
+    "测速",
+    "隐私"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/dns.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "19e667a50d6697c864e68272ae448e21ca1612eeab98a04898176251b6029d23",
+   "bytes": 2437
+  },
+  {
+   "id": "bbr",
+   "name": "TCP 加速",
+   "en": "BBR3 TCP",
+   "author": "tcp@xda",
+   "cat": "net",
+   "ver": "1.5.0",
+   "size": "2.4 KB",
+   "dl": 67400,
+   "stars": 1890,
+   "date": "2026-11-26",
+   "risk": "mid",
+   "req": "Magisk 26+ · 内核需含 bbr 模块",
+   "g": "T",
+   "c": "#63A8FF",
+   "desc": "启用 BBR 拥塞控制，弱网下载更稳。",
+   "about": [
+    "把 tcp_congestion_control 设为 bbr，同时调大窗口与 qdisc；内核没编 bbr 时会自动跳过并记录。",
+    "对上传提升更明显，实测弱网下的视频通话抖动下降。"
+   ],
+   "inc": [
+    "sysctl 配置",
+    "qdisc 设置",
+    "内核检测",
+    "回滚脚本"
+   ],
+   "comp": [
+    [
+     "内核",
+     "含 bbr 模块"
+    ],
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "部分运营商无感"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.5.0",
+     "date": "11-26",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "网络",
+    "BBR",
+    "弱网"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "arm64",
+    "Magisk / KSU"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/bbr.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "8a77535db8c39914b0d2f6790d4a80ef84b14b9a1026fb3f01b7ace2d02f3925",
+   "bytes": 2411
+  },
+  {
+   "id": "adhosts",
+   "name": "去广告 hosts",
+   "en": "ADBLOCK HOSTS",
+   "author": "hosts@xda",
+   "cat": "net",
+   "ver": "3.4.0",
+   "size": "2.4 KB",
+   "dl": 205000,
+   "stars": 5240,
+   "date": "2026-12-11",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "广",
+   "c": "#63A8FF",
+   "desc": "系统级 hosts 去广告，覆盖常见广告与统计域名。",
+   "about": [
+    "合并了三个公开列表，去重后约 12 万条域名，全部指向 0.0.0.0，不改代理不动证书。",
+    "附带白名单机制：某个应用被误伤，把域名加进 whitelist 重新生成即可。"
+   ],
+   "inc": [
+    "合并 hosts",
+    "白名单",
+    "一键更新",
+    "体积统计"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "可能误伤统计"
+    ],
+    [
+     "冲突",
+     "其他 hosts 模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "3.4.0",
+     "date": "12-11",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "去广告",
+    "hosts",
+    "隐私"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/adhosts.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "55a13da7e91b2e22b7da1c4a8def03f7e488ffbf2dc5bba7c88aab5f5e41a99a",
+   "bytes": 2458
+  },
+  {
+   "id": "wifiboost",
+   "name": "Wi-Fi 增强",
+   "en": "WIFI BOOST",
+   "author": "wifi@xda",
+   "cat": "net",
+   "ver": "1.2.0",
+   "size": "2.4 KB",
+   "dl": 45100,
+   "stars": 1130,
+   "date": "2026-11-21",
+   "risk": "mid",
+   "req": "Magisk 26+ · Android 13+",
+   "g": "W",
+   "c": "#63A8FF",
+   "desc": "放宽 Wi-Fi 漫游阈值，弱信号下不急着断。",
+   "about": [
+    "把 RSSI 的漫游与断开门限各下调 5dB，走动时少一次重连；代价是弱信号下速率会低一些。",
+    "配置按频段分开，2.4G 与 5G 可以不同策略。"
+   ],
+   "inc": [
+    "门限配置",
+    "分频段策略",
+    "恢复默认",
+    "日志"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "弱信号速率下降"
+    ],
+    [
+     "冲突",
+     "其他网络模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.2.0",
+     "date": "11-21",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "Wi-Fi",
+    "漫游",
+    "弱信号"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/wifiboost.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "c4836276cfc6019c8e29b4a2bf74cc1b8813c773c6ed9b40034c906810b84384",
+   "bytes": 2426
+  },
+  {
+   "id": "logkit",
+   "name": "日志抓取",
+   "en": "LOG KIT",
+   "author": "log@xda",
+   "cat": "dev",
+   "ver": "1.4.0",
+   "size": "2.3 KB",
+   "dl": 29800,
+   "stars": 690,
+   "date": "2026-12-02",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "日",
+   "c": "#E3C36B",
+   "desc": "一条命令抓齐 logcat、dmesg、dropbox，打包成 zip。",
+   "about": [
+    "把三类日志按时间窗口裁剪后打成压缩包，默认保留最近 10 分钟，避免几个 G 的垃圾。",
+    "适合给开发者反馈问题；默认脱敏手机号与 IMEI。"
+   ],
+   "inc": [
+    "抓取脚本",
+    "时间窗配置",
+    "脱敏规则",
+    "打包输出"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "含设备信息"
+    ],
+    [
+     "冲突",
+     "无"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.4.0",
+     "date": "12-02",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "日志",
+    "排错",
+    "脱敏"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/logkit.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "1592b3073c4025b21ad7364fef94da4c6ea1b0c1f788dc9ce0aab4480a0f885c",
+   "bytes": 2398
+  },
+  {
+   "id": "propedit",
+   "name": "属性编辑器",
+   "en": "PROP EDITOR",
+   "author": "prop@xda",
+   "cat": "dev",
+   "ver": "2.0.0",
+   "size": "2.4 KB",
+   "dl": 36400,
+   "stars": 860,
+   "date": "2026-11-24",
+   "risk": "mid",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "属",
+   "c": "#E3C36B",
+   "desc": "安全地改 build.prop 级别的属性，重启不丢。",
+   "about": [
+    "用 resetprop 在 post-fs-data 阶段写入，不改真实分区；写错时删掉配置重启即可恢复。",
+    "提供常用模板：机型伪装、DPI、相机快门声、开发者选项常开。"
+   ],
+   "inc": [
+    "属性配置",
+    "常用模板",
+    "resetprop 封装",
+    "恢复脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "风险",
+     "可能触发风控"
+    ],
+    [
+     "冲突",
+     "其他属性模块"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.0.0",
+     "date": "11-24",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "属性",
+    "resetprop",
+    "进阶"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/propedit.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "6dd34f978909b17790cb4d1ec6ca61d881fd4a6ac3314cfbb4b592f4f67b0b48",
+   "bytes": 2421
+  },
+  {
+   "id": "zygist",
+   "name": "Zygisk 模板",
+   "en": "ZYGISK TEMPLATE",
+   "author": "dev@xda",
+   "cat": "dev",
+   "ver": "1.1.0",
+   "size": "2.3 KB",
+   "dl": 22100,
+   "stars": 530,
+   "date": "2026-11-19",
+   "risk": "mid",
+   "req": "Magisk 26+ · 需开启 Zygisk",
+   "g": "Z",
+   "c": "#E3C36B",
+   "desc": "写 Zygisk 模块的最小骨架，编译即用。",
+   "about": [
+    "包含 native 入口、module.prop、编译脚本与一个打印进程名的示例 hook。",
+    "骨架按 NDK r26 验证过，改完直接 ndk-build 出 so，不用再查文档。"
+   ],
+   "inc": [
+    "Zygisk 骨架",
+    "示例 hook",
+    "编译脚本",
+    "说明文档"
+   ],
+   "comp": [
+    [
+     "环境",
+     "Zygisk 已开启"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "仅开发者使用"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.0",
+     "date": "11-19",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "Zygisk",
+    "开发",
+    "骨架"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/zygist.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "d861e23d23d80e9f58f08dca3eab7e666b8eea3f007208dcb09914d95c4d2cb8",
+   "bytes": 2369
+  },
+  {
+   "id": "ovlmake",
+   "name": "overlay 生成器",
+   "en": "OVERLAY MAKER",
+   "author": "dev@xda",
+   "cat": "dev",
+   "ver": "1.0.5",
+   "size": "2.4 KB",
+   "dl": 17600,
+   "stars": 410,
+   "date": "2026-11-16",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13+",
+   "g": "O",
+   "c": "#E3C36B",
+   "desc": "把改过的资源打包成 overlay，不用整包替换。",
+   "about": [
+    "给一个目录，脚本自动生成 RRO 的 AndroidManifest 与资源映射，编译成 apk 后挂载。",
+    "适合改状态栏、图标、字符串这类小改动，比整包替换安全得多。"
+   ],
+   "inc": [
+    "生成脚本",
+    "模板工程",
+    "编译说明",
+    "示例 overlay"
+   ],
+   "comp": [
+    [
+     "环境",
+     "需 aapt2"
+    ],
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "资源名要对齐"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.5",
+     "date": "11-16",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "overlay",
+    "RRO",
+    "开发"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/ovlmake.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "4c076b33cb3c1ef69afff3b2f4158fec4cf4fc325e5108996a27685f8c5ffbf5",
+   "bytes": 2422
+  },
+  {
+   "id": "backupx",
+   "name": "增量备份",
+   "en": "BACKUP X",
+   "author": "backup@xda",
+   "cat": "tool",
+   "ver": "2.2.0",
+   "size": "2.3 KB",
+   "dl": 78300,
+   "stars": 2140,
+   "date": "2026-12-09",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "备",
+   "c": "#9AA79F",
+   "desc": "只备份变化的分区，第二次起速度快很多。",
+   "about": [
+    "用块级哈希对比上次备份，只写变化的块；boot、dtbo、persist 分开存，恢复时可单挑一个。",
+    "备份放在 /sdcard/ROOTVAULT/backup，卸载模块不会删。"
+   ],
+   "inc": [
+    "备份脚本",
+    "增量对比",
+    "分区选择",
+    "恢复脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "需足够空间"
+    ],
+    [
+     "冲突",
+     "其他备份工具"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.2.0",
+     "date": "12-09",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "备份",
+    "增量",
+    "分区"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/backupx.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "7458398e6208baecb10fdd2b29ea3f03d797bfaf97bd85e6932bcd0a95c9f4f8",
+   "bytes": 2379
+  },
+  {
+   "id": "dexopt",
+   "name": "编译优化",
+   "en": "DEX OPTIMIZE",
+   "author": "dex@xda",
+   "cat": "tool",
+   "ver": "1.3.0",
+   "size": "2.3 KB",
+   "dl": 54100,
+   "stars": 1280,
+   "date": "2026-11-23",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 13+",
+   "g": "编",
+   "c": "#9AA79F",
+   "desc": "给常用应用做 speed-profile 编译，启动更快。",
+   "about": [
+    "按使用频率挑出前 30 个应用，执行 cmd package compile -m speed-profile，冷启动平均快 8%。",
+    "每月跑一次即可，频繁执行反而增加功耗。"
+   ],
+   "inc": [
+    "应用清单",
+    "编译脚本",
+    "频率控制",
+    "结果统计"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 13+"
+    ],
+    [
+     "注意",
+     "占用存储"
+    ],
+    [
+     "冲突",
+     "无"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.3.0",
+     "date": "11-23",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "编译",
+    "启动",
+    "优化"
+   ],
+   "platforms": [
+    "Android 13–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/dexopt.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "baeae90219510d3e46ac24d81383f76218a416176640140c500788e9883692aa",
+   "bytes": 2375
+  },
+  {
+   "id": "trim",
+   "name": "存储优化",
+   "en": "STORAGE TRIM",
+   "author": "trim@xda",
+   "cat": "tool",
+   "ver": "1.0.8",
+   "size": "2.3 KB",
+   "dl": 31900,
+   "stars": 740,
+   "date": "2026-11-17",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "存",
+   "c": "#9AA79F",
+   "desc": "定期 fstrim，缓解长期使用后的写入变慢。",
+   "about": [
+    "每周日凌晨对 data 与 cache 执行 fstrim，输出写日志；对 UFS 机型效果更明显。",
+    "不需要 root 也能手动跑，模块只是帮你定时。"
+   ],
+   "inc": [
+    "定时脚本",
+    "日志",
+    "手动执行",
+    "恢复默认"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "耗时数分钟"
+    ],
+    [
+     "冲突",
+     "无"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.8",
+     "date": "11-17",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "存储",
+    "fstrim",
+    "维护"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "通用",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/trim.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "460f8732bbb5a3441c598c02b63adb7900bbe6818989b8ac461cd121de2a6afa",
+   "bytes": 2366
+  },
+  {
+   "id": "battcal",
+   "name": "电池校准",
+   "en": "BATTERY CAL",
+   "author": "batt@xda",
+   "cat": "tool",
+   "ver": "1.1.2",
+   "size": "2.3 KB",
+   "dl": 24500,
+   "stars": 610,
+   "date": "2026-11-14",
+   "risk": "mid",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "电",
+   "c": "#9AA79F",
+   "desc": "重置电量计，修正突然掉电的读数。",
+   "about": [
+    "把电池的 cycle 计数与满充容量重新学习一次，需要完整充放一轮。",
+    "只影响读数，不修复物理老化；一年内的机器效果明显。"
+   ],
+   "inc": [
+    "校准脚本",
+    "充放流程",
+    "读数对比",
+    "说明"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "需完整充放"
+    ],
+    [
+     "风险",
+     "中途拔电会失真"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.2",
+     "date": "11-14",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "电池",
+    "校准",
+    "读数"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/battcal.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "b76891983c36b9639072dea81faa3b8da646d9f4e2c59d3b476538d964de4b40",
+   "bytes": 2364
+  },
+  {
+   "id": "dosbox",
+   "name": "终端工具包",
+   "en": "TERM TOOLKIT",
+   "author": "term@xda",
+   "cat": "tool",
+   "ver": "2.5.0",
+   "size": "2.4 KB",
+   "dl": 62700,
+   "stars": 1560,
+   "date": "2026-12-01",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12–16",
+   "g": "终",
+   "c": "#9AA79F",
+   "desc": "把 busybox、curl、jq、tcpdump 装进 /system/bin。",
+   "about": [
+    "静态编译的一批常用命令行工具，装完终端里直接能用，不依赖 Termux 环境。",
+    "约 9MB，卸载即清理；不会覆盖系统已有的同名二进制。"
+   ],
+   "inc": [
+    "busybox",
+    "curl / jq",
+    "tcpdump",
+    "安装脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12+"
+    ],
+    [
+     "注意",
+     "占用 9MB"
+    ],
+    [
+     "冲突",
+     "其他 busybox"
+    ]
+   ],
+   "riskNote": "刷入前请备份 boot 与 persist 分区；不兼容的机型请勿强行刷入。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构与脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认 root 已授权，模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏或切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.5.0",
+     "date": "12-01",
+     "items": [
+      "适配 Android 16 的挂载路径",
+      "修正脚本在 KernelSU 下的返回值"
+     ]
+    }
+   ],
+   "hot": [
+    "终端",
+    "命令行",
+    "工具"
+   ],
+   "platforms": [
+    "Android 12–16",
+    "arm64",
+    "Magisk"
+   ],
+   "framework": "magisk",
+   "files": [],
+   "asset": "templates/dosbox.zip",
+   "host": "github",
+   "repo": "189412453/rootvault-mirror",
+   "tag": "v1.1.0",
+   "sha256": "b3f28ffbaf75b3c3fbf3210ed68f140d4a3706923e0bb05253f03b11a58d90bd",
+   "bytes": 2421
   }
  ],
  "mirrors": [
@@ -1532,7 +4457,6 @@
    "desc": "GitHub 加速节点",
    "prefix": "https://ghproxy.net/",
    "host": "github",
-   "official": false,
    "probe": "https://ghproxy.net/"
   },
   {

@@ -1,14 +1,16 @@
 {
- "versionCode": 4,
- "versionName": "1.0.3",
+ "versionCode": 5,
+ "versionName": "1.0.4",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.3.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.4.apk",
+ "size": "89 KB",
  "notes": [
-  "更新弹窗不再被旧的提示条遮住文案",
-  "模板改用 GitHub 镜像源，社区加速线路真实生效",
-  "线路下载失败自动回退官方直连"
- ],
- "size": "77 KB"
+  "模板库扩到 50 个，全部为真实可下载的 Magisk 模块",
+  "列表改为 Komi 式卡片：框架、平台、星标、刷入量、更新时间与 Read",
+  "新增排行榜（趋势 / 热门 / 最新 / 收藏）与应用库（记录刷入、下载与可更新）",
+  "「我的」里的安装器检测改为真机执行 su / magisk -v / ksud -V",
+  "模板源支持 Gitee 主源、GitHub 镜像与自定义索引地址"
+ ]
 }
