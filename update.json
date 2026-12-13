@@ -1,15 +1,15 @@
 {
- "versionCode": 15,
- "versionName": "1.0.14",
+ "versionCode": 16,
+ "versionName": "1.0.15",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.14.apk",
- "size": "109 KB",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.15.apk",
+ "size": "113 KB",
  "notes": [
-  "「我的」新增一键游戏模式：天玑性能档 + Mali 稳帧 + 24G 内存 + 144Hz 顺序刷入",
-  "每个天玑模板新增「自动还原」：关闭 / 退出游戏 3 分钟后 / 计时 30·45·60 分钟",
-  "还原由模块开机自带的守护进程执行，App 不用常驻后台",
-  "新增「全部还原」：一次跑完所有已装天玑模板的 action.sh"
+  "刷入成功后自动重启：可选 不重启 / 软重启 / 完全重启，默认完全重启",
+  "软重启只重启系统框架（stop/start，失败回退 kill system_server），不会重新挂载新模块",
+  "重启前给 5 秒倒计时，可点「取消」中止",
+  "单次刷入与一键批量刷入都会触发"
  ]
 }

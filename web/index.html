@@ -1206,6 +1206,57 @@ function setAuto(id, mode, minutes){
   autoMap[key] = id;
   try { NATIVE.runChecks(JSON.stringify([{label:'set', cmd:'mkdir -p /data/adb/rootvault; ' + cmd}]), key); } catch (e){ toast('写入失败'); }
 }
+let rbTimer = null;
+function afterFlashMode(){
+  const m = state.ui && state.ui.afterFlash;
+  if (m === 'none') return 'none';
+  if (m === 'soft') return 'soft';
+  return 'full';
+}
+function setAfterFlash(mode){
+  state.ui.afterFlash = mode;
+  writeJSON(KEY_UI, state.ui);
+  paint();
+  toast(mode === 'soft' ? '刷入后将软重启（仅重启系统框架）' : mode === 'full' ? '刷入后将完全重启' : '刷入后不自动重启');
+}
+function scheduleRestart(){
+  const mode = afterFlashMode();
+  if (mode === 'none') return;
+  if (!NATIVE || !NATIVE.systemRestart){ toast('要在 APK 里才能自动重启'); return; }
+  if (rbTimer){ clearInterval(rbTimer); rbTimer = null; }
+  const old = document.getElementById('rbbar');
+  if (old) old.remove();
+  let n = 5;
+  const el = document.createElement('div');
+  el.id = 'rbbar';
+  el.style.cssText = 'position:fixed;left:12px;right:12px;top:64px;z-index:80;display:flex;align-items:center;gap:10px;'
+    + 'padding:12px 14px;background:#1A1A1C;border:1px solid rgba(255,107,53,.5);border-radius:12px;'
+    + 'font:12.5px/1.5 Roboto,PingFang SC,sans-serif;color:#E8E4DC;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+  el.innerHTML = '<span style="flex:1;min-width:0">' + (mode === 'soft' ? '已刷入，<b>5</b> 秒后软重启系统框架' : '已刷入，<b>5</b> 秒后重启设备')
+    + '</span><button data-act="rb-cancel" style="flex:none;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#E8E4DC;font-size:12px">取消</button>';
+  document.body.appendChild(el);
+  rbTimer = setInterval(function(){
+    n--;
+    const b = el.querySelector('b');
+    if (b) b.textContent = String(Math.max(n, 0));
+    if (n <= 0){
+      clearInterval(rbTimer); rbTimer = null;
+      el.remove();
+      toast(mode === 'soft' ? '正在软重启…' : '正在重启…');
+      try { NATIVE.systemRestart(mode, 'rb1'); } catch (e){ toast('重启调用失败'); }
+    }
+  }, 1000);
+}
+function cancelRestart(){
+  if (rbTimer){ clearInterval(rbTimer); rbTimer = null; }
+  const el = document.getElementById('rbbar');
+  if (el) el.remove();
+  toast('已取消重启，需要时手动重启');
+}
+window.RVRestartDone = function(key, out){
+  const t = String(out || '');
+  if (/denied|not found|inaccessible/i.test(t)) toast('重启命令被拒绝：' + t.slice(0, 30));
+};
 function batchStart(){
   if (!NATIVE || !NATIVE.download || !NATIVE.installModule){ toast('要在 APK 里执行批量刷入'); return; }
   state.batch = {ids: GAME_SET.slice(), i: 0, done: 0, fail: [], phase: 'download', cur: ''};
@@ -1220,6 +1271,7 @@ function batchNext(){
     b.phase = 'done'; b.cur = '';
     paint();
     toast(b.fail.length ? ('完成 ' + b.done + ' 个，失败 ' + b.fail.length + ' 个') : ('全部刷入成功，重启后生效'));
+    if (b.done > 0) scheduleRestart();
     return;
   }
   const it = byId(b.ids[b.i]);
@@ -1258,16 +1310,16 @@ function gameCard(){
   if (b && b.phase !== 'done'){
     const pct = Math.round((b.i / b.ids.length) * 100);
     prog = '<div style="margin-top:10px"><div style="height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden"><i style="display:block;height:3px;width:' + pct + '%;background:#FF6B35"></i></div>'
-      + '<div class="muted" style="font-size:11px;margin-top:6px">' + (b.phase === 'install' ? '正在写入 ' : '正在下载 ') + (b.cur || '') + ' · ' + (b.i + 1) + '/' + b.ids.length + '</div></div>';
+      + '<div class="muted" style="font-size:11px;margin-top:6px;padding:0 14px">' + (b.phase === 'install' ? '正在写入 ' : '正在下载 ') + (b.cur || '') + ' · ' + (b.i + 1) + '/' + b.ids.length + '</div></div>';
   } else if (b && b.phase === 'done'){
-    prog = '<div class="muted" style="font-size:11px;margin-top:8px">上一轮：成功 ' + b.done + ' 个' + (b.fail.length ? ' · 失败 ' + b.fail.length + ' 个' : '') + '，重启后生效</div>';
+    prog = '<div class="muted" style="font-size:11px;margin-top:8px;padding:0 14px 10px">上一轮：成功 ' + b.done + ' 个' + (b.fail.length ? ' · 失败 ' + b.fail.length + ' 个' : '') + '，重启后生效</div>';
   }
   return '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>一键游戏模式</b><span>' + names + '</span></div>'
     + '<span style="display:flex;gap:8px;flex:none">'
     + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="batch-run"' + (b && b.phase !== 'done' ? ' disabled' : '') + '>一键刷入</button>'
     + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="restore-all">全部还原</button>'
     + '</span></div>'
-    + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-top:8px">刷入是按顺序下载 + 安装，中途不用管；装完重启一次全部生效。还原可以随时点「全部还原」，不用卸载。</div>'
+    + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-top:8px;padding:0 14px 10px">刷入是按顺序下载 + 安装，中途不用管；装完重启一次全部生效。还原可以随时点「全部还原」，不用卸载。</div>'
     + prog;
 }
 let chkSeq = 0, chkMap = {};
@@ -1711,6 +1763,10 @@ function viewLibrary(){
     +   '<div class="setting"><div class="s-l"><b>运行设备</b><span>' + devText + '</span></div><span class="meta">' + (NATIVE ? 'NATIVE' : 'WEB') + '</span></div>'
     +   '<div class="setting"><div class="s-l"><b>模块管理器</b><span>' + installerText() + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="check-installer">检测</button></div>'
     +   '<div class="setting"><div class="s-l"><b>模板源</b><span>' + (state.online ? '在线索引 · ' : '内置快照 · ') + DB.length + ' 个模板 · ' + (state.src === 'mirror' ? 'GitHub 镜像' : 'Gitee 主源') + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="open-src">管理</button></div>'
+    +   '<div class="setting" style="align-items:flex-start"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'soft' ? '软重启 · 只重启系统框架，不重新挂载模块' : afterFlashMode() === 'full' ? '完全重启 · 新模块才会挂载' : '不做动作，由你手动重启') + '</span></div>'
+    +     '<span style="display:flex;gap:6px;flex:none">'
+    +     ['none:不重启','soft:软重启','full:完全重启'].map(function(x){var a=x.split(':');return '<button class="btn btn-ghost" style="min-height:30px;padding:0 8px;font-size:11px'+(afterFlashMode()===a[0]?';border-color:#FF6B35;color:#FF6B35':'')+'" data-act="after-flash" data-mode="'+a[0]+'">'+a[1]+'</button>';}).join('')
+    +     '</span></div>'
     +   '<div class="setting"><div class="s-l"><b>自动检查更新</b><span>后台每周检查一次</span></div><button class="switch" role="switch" aria-checked="'+!!state.ui.autoUpdate+'" aria-label="自动检查更新" data-act="toggle-auto"></button></div>'
     +   '<div class="setting"><div class="s-l"><b>清空本地记录</b><span>只清除本机收藏与安装标记</span></div><button class="danger-txt" data-act="reset">清空</button></div>'
     + '</div>'
@@ -1968,6 +2024,7 @@ function flashSeq(it, s){
       }
       renderSheet(); paint();
       toast(s.demo ? '流程演示完成' : (manual ? 'zip 已保存到 Download' : (it.name + ' 已' + (s.upd ? '更新' : '刷入'))));
+      if (!s.demo && !manual) scheduleRestart();
     }
   }, 430);
 }
@@ -2006,6 +2063,8 @@ document.addEventListener('click', function(e){
   else if (act === 'mod-restore'){ runRestore(el.dataset.id); }
   else if (act === 'auto-set'){ setAuto(el.dataset.id, el.dataset.mode, parseInt(el.dataset.min || '0', 10)); }
   else if (act === 'batch-run'){ batchStart(); }
+  else if (act === 'after-flash'){ setAfterFlash(el.dataset.mode); }
+  else if (act === 'rb-cancel'){ cancelRestart(); }
   else if (act === 'restore-all'){ restoreAll(); }
   else if (act === 'mod-verify'){ verifyNow(el.dataset.id); }
   else if (act === 'mod-log'){ showLog(el.dataset.id); }
@@ -2072,7 +2131,7 @@ document.addEventListener('click', function(e){
     paint(); toast(state.ui.autoUpdate ? '已开启自动检查更新' : '已关闭自动检查更新');
   }
   else if (act === 'reset'){
-    state.fav.clear(); state.installed = {}; state.ui = { autoUpdate:true }; state.lib = {};
+    state.fav.clear(); state.installed = {}; state.ui = { autoUpdate:true, afterFlash:'full' }; state.lib = {};
     writeJSON(KEY_FAV, []); writeJSON(KEY_INS, {}); writeJSON(KEY_UI, state.ui); writeJSON('rv.lib.v1', {});
     paint(); toast('本地记录已清空');
   }
