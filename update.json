@@ -1,14 +1,15 @@
 {
- "versionCode": 20,
- "versionName": "1.0.19",
+ "versionCode": 21,
+ "versionName": "1.0.20",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.19.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.20.apk",
  "size": "117 KB",
  "notes": [
-  "完全重启移出自动流程：它是硬重启，会让临时 root 消失，现在只能手动点两次确认",
-  "新增「开机重放」：就地执行过的模板会记住，重启后 root 一回来，首页出现横幅，一键把 N 项重新写回系统",
-  "刷入成功后只剩 不重启 / 重启界面 / 重启框架，三档都不碰内核，root 不会掉"
+  "新增「天玑套件（12 合 1）」：12 个天玑模板合成一个模块 rv-mtk-suite，管理器里只有一行",
+  "套件带 WebUI：管理器里点「打开」，12 个开关 + 一键游戏模式 + 全部还原",
+  "一键游戏模式改成装这一个套件，不再是 4 个模块排队",
+  "全部还原会先跑套件的 action.sh，再兜底逐个老模块还原"
  ]
 }

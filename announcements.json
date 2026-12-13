@@ -1,5 +1,12 @@
 [
  {
+  "id": "rv-2026-12-13-v120",
+  "level": "info",
+  "date": "2026-12-13",
+  "title": "1.0.20：12 个天玑模板合成一个模块",
+  "body": "按你说的，合成一个了。\n\n新的「天玑套件（12 合 1）」是一个模块：id rv-mtk-suite，管理器的模块列表里只有一行。装完点「打开」进 WebUI，12 个开关、一键游戏模式、全部还原都在那一页。\n\n· 开关写进模块的 config/enabled，重启后自动按开关应用\n· 不想重启就点「按开关全部应用」，当场跑 rv.sh apply-all 写进系统\n· 每项的备份和还原还是各管各的（/data/adb/rootvault/backup/&lt;id&gt;/），单项还原不会牵连别的\n· 命令行：sh /data/adb/modules/rv-mtk-suite/bin/rv.sh apply rv.sh restore 等子命令\n\n「一键游戏模式」现在装的就是这一个套件，不再是 4 个模块排队。"
+ },
+ {
   "id": "rv-2026-12-13-v119",
   "level": "info",
   "date": "2026-12-13",
