@@ -1,15 +1,15 @@
 {
- "versionCode": 14,
- "versionName": "1.0.13",
+ "versionCode": 15,
+ "versionName": "1.0.14",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.13.apk",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.14.apk",
  "size": "109 KB",
  "notes": [
-  "新增「立即还原」：不卸载也能把 144Hz 等写入值按备份写回原值，还原后自动重测",
-  "还原前先查备份，避免从未执行过 apply 时误删系统设置",
-  "合并 1.0.12 的基线修复：重启重跑 apply 不再把原值覆盖成 144",
-  "天玑模板统一为 v1.2.2 载荷，卸载脚本内置无备份即跳过"
+  "「我的」新增一键游戏模式：天玑性能档 + Mali 稳帧 + 24G 内存 + 144Hz 顺序刷入",
+  "每个天玑模板新增「自动还原」：关闭 / 退出游戏 3 分钟后 / 计时 30·45·60 分钟",
+  "还原由模块开机自带的守护进程执行，App 不用常驻后台",
+  "新增「全部还原」：一次跑完所有已装天玑模板的 action.sh"
  ]
 }
