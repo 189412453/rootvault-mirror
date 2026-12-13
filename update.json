@@ -1,0 +1,13 @@
+{
+ "versionCode": 2,
+ "versionName": "1.0.1",
+ "date": "2026-12-13",
+ "channel": "stable",
+ "force": false,
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.1.apk",
+ "notes": [
+  "「我的」新增运行设备信息（机型 / Android 版本）",
+  "下载失败时可直接跳转镜像页换线路重试",
+  "优化在线索引加载失败时的缓存回退"
+ ]
+}

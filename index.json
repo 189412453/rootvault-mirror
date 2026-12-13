@@ -1,0 +1,1510 @@
+{
+ "schema": 2,
+ "updated": "2026-12-13",
+ "repo": "zongzeyu01/rootvault",
+ "templates": [
+  {
+   "id": "qingyun",
+   "name": "青云调度",
+   "en": "QINGYUN SCHEDULER",
+   "author": "kiri@xda",
+   "cat": "perf",
+   "ver": "2.4.0",
+   "size": "1.5 KB",
+   "dl": 128400,
+   "stars": 3820,
+   "date": "12-08",
+   "risk": "low",
+   "req": "Magisk 26+ / KernelSU · Android 13–15",
+   "g": "调",
+   "c": "#FF8A4C",
+   "desc": "骁龙 8 Gen 3 的三档频率曲线预设，一个命令切场景。",
+   "about": [
+    "把 CPU / GPU 的调度策略拆成「日常、游戏、省电」三套 profile，写进 sysfs 的 scaling 节点，不改内核、不动分区。切换只改运行时参数，因此不需要重启。",
+    "游戏档把大核的升频阈值前移，同时给 GPU 留出更长的维持时间；日常档压掉小核的空转，待机唤醒次数会明显下降。所有曲线都按 8 Gen 3 的 DVFS 表标定，其他平台需要自行改表。"
+   ],
+   "inc": [
+    "三套 profile 配置文件",
+    "开机自启脚本（post-fs-data）",
+    "一键回滚脚本",
+    "频率曲线对照说明"
+   ],
+   "comp": [
+    [
+     "适用 SoC",
+     "骁龙 8 Gen 3 / 8 Gen 2"
+    ],
+    [
+     "内核",
+     "5.15 及以上"
+    ],
+    [
+     "安装器",
+     "Magisk 26+ / KernelSU 1.0+"
+    ],
+    [
+     "冲突",
+     "其他调度类模块、部分内核管理器"
+    ]
+   ],
+   "riskNote": "低风险。只改写运行时节点，重启即恢复默认；若出现异常，执行回滚脚本或删除模块目录。",
+   "steps": [
+    {
+     "t": "刷入模块",
+     "d": "下载 zip 后按下面命令安装，或直接在安装器里选择本地 zip。",
+     "cmd": "su -c magisk --install-module /sdcard/Download/qingyun-2.4.0.zip"
+    },
+    {
+     "t": "重启并确认挂载",
+     "d": "重启后在安装器模块列表看到 QINGYUN 2.4.0 即为生效。"
+    },
+    {
+     "t": "切换场景",
+     "d": "三档分别对应 daily / game / saver。",
+     "cmd": "su -c qy profile game"
+    },
+    {
+     "t": "需要时回滚",
+     "d": "回滚只清掉运行时改动，不删除模块。",
+     "cmd": "su -c qy rollback"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.4.0",
+     "date": "12-08",
+     "items": [
+      "新增 8 Gen 3 的 GPU 频率曲线",
+      "修正省电档在息屏后的唤醒延迟",
+      "安装脚本改为校验内核版本后再写入"
+     ]
+    },
+    {
+     "v": "2.3.1",
+     "date": "11-19",
+     "items": [
+      "修复切换 profile 后 governor 未刷新的问题"
+     ]
+    }
+   ],
+   "hot": [
+    "调度",
+    "8Gen3",
+    "省电",
+    "游戏"
+   ],
+   "asset": "templates/qingyun.zip",
+   "host": "gitee",
+   "sha256": "764b22c76fea652e9a36e9ec111bee823a72659d04e5a62e17357543175c683a",
+   "bytes": 1545
+  },
+  {
+   "id": "frostfall",
+   "name": "霜降温控",
+   "en": "FROSTFALL THERMAL",
+   "author": "n0thermal",
+   "cat": "thermal",
+   "ver": "1.9.2",
+   "size": "1.5 KB",
+   "dl": 96200,
+   "stars": 2410,
+   "date": "11-29",
+   "risk": "high",
+   "req": "Magisk 26+ / KernelSU · Android 12–15",
+   "g": "温",
+   "c": "#E05A4E",
+   "desc": "重写 thermal profile，解掉 42℃ 的降频墙，代价是机身更热。",
+   "about": [
+    "官方 thermal 配置在 42℃ 就开始压大核，游戏十分钟后帧率会掉三成。这个模板把阈值整体后移，并换成按 skin 温度分级的曲线，让性能释放更线性。",
+    "需要说明的是：它不会让手机变凉，只是把热量换成功率。夏天长时间游戏建议配合散热背夹，或者改用「省电档」。"
+   ],
+   "inc": [
+    "thermal-engine 配置替换",
+    "按机型分档的三套阈值",
+    "温度回读脚本"
+   ],
+   "comp": [
+    [
+     "适用机型",
+     "骁龙 8 系主流机型"
+    ],
+    [
+     "内核",
+     "需支持 thermal HAL 覆盖"
+    ],
+    [
+     "安装器",
+     "Magisk 26+ / KernelSU"
+    ],
+    [
+     "冲突",
+     "厂商温控服务、部分游戏加速器"
+    ]
+   ],
+   "riskNote": "高风险。解除温控会提高表面温度与电池衰减速度，长期高温可能触发硬件保护。刷入前请确认机型散热能力，并保留原配置备份。",
+   "steps": [
+    {
+     "t": "先备份原配置",
+     "d": "把 /vendor/etc/thermal-engine.conf 复制到内置存储。",
+     "cmd": "su -c cp /vendor/etc/thermal-engine.conf /sdcard/thermal.bak"
+    },
+    {
+     "t": "刷入模块并重启",
+     "d": "安装 zip 后重启，温度阈值才会重新加载。"
+    },
+    {
+     "t": "核对当前档位",
+     "d": "默认是平衡档，可切到激进档。",
+     "cmd": "su -c frost -l"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.9.2",
+     "date": "11-29",
+     "items": [
+      "新增 8 Gen 3 的分级曲线",
+      "修正高温回落后频率不回升的问题"
+     ]
+    },
+    {
+     "v": "1.8.0",
+     "date": "10-22",
+     "items": [
+      "支持 KernelSU 的 vendor 覆盖"
+     ]
+    }
+   ],
+   "hot": [
+    "温控",
+    "解温控",
+    "游戏"
+   ],
+   "asset": "templates/frostfall.zip",
+   "host": "gitee",
+   "sha256": "8bb074669acc4f86c71771fae09c428fa10a1497f580e2030190d5684ea1da27",
+   "bytes": 1569
+  },
+  {
+   "id": "polar",
+   "name": "极夜深色",
+   "en": "POLAR UI OVERLAY",
+   "author": "atelier9",
+   "cat": "ui",
+   "ver": "3.0.1",
+   "size": "1.5 KB",
+   "dl": 74300,
+   "stars": 1980,
+   "date": "12-02",
+   "risk": "mid",
+   "req": "Magisk 27+ · Android 14",
+   "g": "夜",
+   "c": "#C9A6F2",
+   "desc": "把系统 UI 的每一层深色重新对齐到同一套灰阶。",
+   "about": [
+    "厂商的深色模式经常是十几套灰拼起来的：通知栏偏蓝、设置页偏绿、拨号盘干脆不跟随。这个模板用一组 RRO 覆盖层把系统界面的底色、卡片、分割线统一到同一套中性灰。",
+    "覆盖层只改颜色资源，不替换布局，因此不会影响功能。升级系统大版本后需要重新刷入适配版本。"
+   ],
+   "inc": [
+    "SystemUI / Settings / Dialer 三个覆盖层",
+    "深色灰阶 token 表",
+    "逐应用开关说明"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 14（HyperOS / ColorOS 需对应版本）"
+    ],
+    [
+     "安装器",
+     "Magisk 27+"
+    ],
+    [
+     "冲突",
+     "其他主题覆盖层、部分厂商主题商店"
+    ]
+   ],
+   "riskNote": "中风险。覆盖层与应用版本强相关，系统更新后可能出现控件看不清，卸载覆盖层即可恢复。",
+   "steps": [
+    {
+     "t": "确认系统版本",
+     "d": "覆盖层按 build 号匹配，版本不符会刷入失败。",
+     "cmd": "getprop ro.build.display.id"
+    },
+    {
+     "t": "刷入并重启 SystemUI",
+     "d": "不需要整机重启，重启界面即可看到变化。",
+     "cmd": "su -c killall com.android.systemui"
+    },
+    {
+     "t": "单独关闭某一层",
+     "d": "在安装器的模块列表里禁用对应覆盖层。"
+    }
+   ],
+   "log": [
+    {
+     "v": "3.0.1",
+     "date": "12-02",
+     "items": [
+      "补齐 Android 14 QPR2 的新控件",
+      "修正通知卡片在低亮度下的对比度"
+     ]
+    },
+    {
+     "v": "2.9.4",
+     "date": "11-11",
+     "items": [
+      "新增拨号盘覆盖层"
+     ]
+    }
+   ],
+   "hot": [
+    "深色",
+    "主题",
+    "RRO",
+    "美化"
+   ],
+   "asset": "templates/polar.zip",
+   "host": "gitee",
+   "sha256": "7bac61477301f5fc3564d92459692e75b177365ee42e1fd0aed7a86a4e100109",
+   "bytes": 1518
+  },
+  {
+   "id": "cleartone",
+   "name": "澄音音频",
+   "en": "CLEARTONE TUNING",
+   "author": "mono.audio",
+   "cat": "audio",
+   "ver": "2.2.0",
+   "size": "1.5 KB",
+   "dl": 58100,
+   "stars": 1620,
+   "date": "11-21",
+   "risk": "low",
+   "req": "Magisk 26+ · 需保留原厂音频 HAL",
+   "g": "音",
+   "c": "#4FD1B5",
+   "desc": "一套克制的调音参数：人声靠前，低频收得住。",
+   "about": [
+    "不是那种一耳朵轰头的音效包。它只调整 Dolby / DTS 的几组参数：中频抬 1.5dB、低频的 Q 值收紧、空间化强度降到 30%，让耳机下的人声更贴耳。",
+    "对外放的效果有限，主要面向有线与蓝牙耳机。不同耳机的听感差异很大，建议先试听再决定是否常驻。"
+   ],
+   "inc": [
+    "Dolby 参数配置",
+    "DTS 参数配置",
+    "两套预设：人声 / 均衡",
+    "恢复默认脚本"
+   ],
+   "comp": [
+    [
+     "音频框架",
+     "Dolby Atmos / DTS:X"
+    ],
+    [
+     "系统",
+     "Android 12 及以上"
+    ],
+    [
+     "冲突",
+     "其他音效模块、部分音乐 App 的自带音效"
+    ]
+   ],
+   "riskNote": "低风险。只改音频参数文件，重启或卸载即恢复。音量过大时请注意听力保护。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.2.0",
+     "date": "11-21",
+     "items": [
+      "新增「均衡」预设",
+      "降低空间化强度，减少人声发虚"
+     ]
+    },
+    {
+     "v": "2.1.0",
+     "date": "10-30",
+     "items": [
+      "修正蓝牙耳机下低频过量"
+     ]
+    }
+   ],
+   "hot": [
+    "音效",
+    "Dolby",
+    "耳机"
+   ],
+   "asset": "templates/cleartone.zip",
+   "host": "gitee",
+   "sha256": "39b9210dbc9056839093d39650cb9b61e314e70c738817c7b1fda047d12b0076",
+   "bytes": 1505
+  },
+  {
+   "id": "gale",
+   "name": "疾风网络",
+   "en": "GALE TCP STACK",
+   "author": "pktloss",
+   "cat": "net",
+   "ver": "1.4.3",
+   "size": "1.4 KB",
+   "dl": 51900,
+   "stars": 1340,
+   "date": "12-05",
+   "risk": "low",
+   "req": "Magisk 26+ / KernelSU · 内核需支持 BBR",
+   "g": "风",
+   "c": "#63A8FF",
+   "desc": "BBR + fq_codel 的拥塞控制模板，弱网下重传明显下降。",
+   "about": [
+    "把默认的 cubic 换成 BBR，队列规则切到 fq_codel，并调整了 TCP 的初始窗口与重传参数。地铁、电梯这类高丢包场景下，视频起播会更快。",
+    "前提是内核编译了 BBR。刷入前会做一次能力检查，不支持时直接退出，不会改动任何参数。"
+   ],
+   "inc": [
+    "拥塞控制切换脚本",
+    "sysctl 参数模板",
+    "能力自检脚本",
+    "一键恢复"
+   ],
+   "comp": [
+    [
+     "内核",
+     "需启用 tcp_bbr"
+    ],
+    [
+     "系统",
+     "Android 11 及以上"
+    ],
+    [
+     "冲突",
+     "其他网络调优模块、部分 VPN 工具"
+    ]
+   ],
+   "riskNote": "低风险。参数在重启后失效，可随时恢复系统默认。",
+   "steps": [
+    {
+     "t": "检查内核是否支持 BBR",
+     "d": "没有输出就说明内核未编译该算法，模板会自动跳过。",
+     "cmd": "su -c sysctl net.ipv4.tcp_available_congestion_control"
+    },
+    {
+     "t": "刷入模板",
+     "d": "安装 zip 后会自动应用参数。"
+    },
+    {
+     "t": "验证当前算法",
+     "d": "确认已切换到 bbr。",
+     "cmd": "su -c sysctl net.ipv4.tcp_congestion_control"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.4.3",
+     "date": "12-05",
+     "items": [
+      "调整初始窗口，改善小文件传输",
+      "增加内核能力自检"
+     ]
+    }
+   ],
+   "hot": [
+    "网络",
+    "BBR",
+    "弱网"
+   ],
+   "asset": "templates/gale.zip",
+   "host": "gitee",
+   "sha256": "e26fbec2931a37256ecf2770188ed09ec2345b7af5c41bb0c880cfd5c61fb20a",
+   "bytes": 1476
+  },
+  {
+   "id": "ironwall",
+   "name": "铁壁拦截",
+   "en": "IRONWALL HOSTS",
+   "author": "nullroute",
+   "cat": "net",
+   "ver": "4.1.0",
+   "size": "1.5 KB",
+   "dl": 88600,
+   "stars": 2760,
+   "date": "11-30",
+   "risk": "low",
+   "req": "Magisk 26+ / KernelSU · 任意 Android 版本",
+   "g": "盾",
+   "c": "#63A8FF",
+   "desc": "合并去重的 hosts 模板，拦广告与统计域名，支持白名单。",
+   "about": [
+    "把几份公开的 hosts 列表做了合并去重，去掉已经失效的域名，只保留会实际发起请求的统计与广告域。总量压到 4 万条以内，解析开销可以忽略。",
+    "自带白名单机制：某些 App 依赖的登录、推送域名如果被误伤，把域名写进白名单后重新应用即可。"
+   ],
+   "inc": [
+    "合并后的 hosts 文件",
+    "白名单配置",
+    "增量更新脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 8 及以上"
+    ],
+    [
+     "安装器",
+     "Magisk 26+ / KernelSU"
+    ],
+    [
+     "冲突",
+     "其他 hosts 模块、部分 DNS 工具"
+    ]
+   ],
+   "riskNote": "低风险。个别 App 可能出现图片加载失败或登录异常，加入白名单即可。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "4.1.0",
+     "date": "11-30",
+     "items": [
+      "移除 1.2 万条失效域名",
+      "新增白名单合并逻辑"
+     ]
+    },
+    {
+     "v": "4.0.2",
+     "date": "11-02",
+     "items": [
+      "修正部分 CDN 域名被误拦"
+     ]
+    }
+   ],
+   "hot": [
+    "广告拦截",
+    "hosts",
+    "隐私"
+   ],
+   "asset": "templates/ironwall.zip",
+   "host": "gitee",
+   "sha256": "1f316fdf760c9403635daa1beb25b1e0290d8c91165c9dc5a37be1e75f03b22b",
+   "bytes": 1505
+  },
+  {
+   "id": "tide",
+   "name": "潮汐内存",
+   "en": "TIDE LMK PROFILE",
+   "author": "swapnil",
+   "cat": "perf",
+   "ver": "1.2.0",
+   "size": "1.5 KB",
+   "dl": 39400,
+   "stars": 980,
+   "date": "11-18",
+   "risk": "mid",
+   "req": "Magisk / KernelSU · 8GB 内存机型",
+   "g": "潮",
+   "c": "#FF8A4C",
+   "desc": "调整 LMK 与 zram 阈值，8GB 机器后台保活更稳。",
+   "about": [
+    "默认的 LMK 在内存吃紧时会一次性清掉整组后台，导致切回微信就重载。这个模板降低 lmkd 的杀进程激进度，同时把 zram 的压缩算法换成 zstd，用一点 CPU 换更多可用内存。",
+    "只对 8GB 及以下机型有意义；12GB 以上机型收益很小，反而可能增加耗电。"
+   ],
+   "inc": [
+    "lmkd 参数配置",
+    "zram 压缩参数",
+    "内存占用观测脚本"
+   ],
+   "comp": [
+    [
+     "内存",
+     "6–8 GB"
+    ],
+    [
+     "内核",
+     "需支持 zstd 压缩"
+    ],
+    [
+     "冲突",
+     "其他内存优化模块"
+    ]
+   ],
+   "riskNote": "中风险。过度放宽 LMK 可能导致系统卡顿，建议观察两天后再决定是否常驻。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.2.0",
+     "date": "11-18",
+     "items": [
+      "zram 切换到 zstd",
+      "新增内存压力观测脚本"
+     ]
+    }
+   ],
+   "hot": [
+    "内存",
+    "后台",
+    "zram"
+   ],
+   "asset": "templates/tide.zip",
+   "host": "gitee",
+   "sha256": "7d431f4a6fcb8daa69e48475133a7d6592e385cce1257f62df4830b71600fc7f",
+   "bytes": 1505
+  },
+  {
+   "id": "hush",
+   "name": "静默冻结",
+   "en": "HUSH FREEZER",
+   "author": "quietlab",
+   "cat": "thermal",
+   "ver": "2.0.4",
+   "size": "1.4 KB",
+   "dl": 47200,
+   "stars": 1120,
+   "date": "12-09",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12+",
+   "g": "默",
+   "c": "#E05A4E",
+   "desc": "息屏后冻结后台，待机功耗压到 0.3%/h。",
+   "about": [
+    "息屏 30 秒后，把不在白名单里的第三方应用切到 frozen 状态，亮屏再解冻。和「强行停止」不同，冻结保留进程状态，切回来不用重新加载。",
+    "即时通讯类应用需要加入白名单，否则会收不到推送。模板默认已包含主流 IM 的包名。"
+   ],
+   "inc": [
+    "冻结守护脚本",
+    "默认白名单（含主流 IM）",
+    "冻结日志查看命令"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12 及以上"
+    ],
+    [
+     "安装器",
+     "Magisk 26+"
+    ],
+    [
+     "冲突",
+     "其他冻结类工具、部分省电模式"
+    ]
+   ],
+   "riskNote": "低风险。未加入白名单的应用可能延迟收到通知。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.0.4",
+     "date": "12-09",
+     "items": [
+      "修复解锁后部分应用未解冻",
+      "白名单支持通配符"
+     ]
+    }
+   ],
+   "hot": [
+    "省电",
+    "待机",
+    "冻结"
+   ],
+   "asset": "templates/hush.zip",
+   "host": "gitee",
+   "sha256": "710534f6986ee5d2932c970b40d73c568af4be70374c1fa74ab85cdda229919e",
+   "bytes": 1437
+  },
+  {
+   "id": "canoe",
+   "name": "轻舟 GPU",
+   "en": "CANOE GPU TUNING",
+   "author": "gpu.wrangler",
+   "cat": "perf",
+   "ver": "1.1.0",
+   "size": "1.4 KB",
+   "dl": 28800,
+   "stars": 760,
+   "date": "12-06",
+   "risk": "mid",
+   "req": "Magisk / KernelSU · Adreno 7xx",
+   "g": "舟",
+   "c": "#FF8A4C",
+   "desc": "Adreno 驱动调参模板，稳帧优先于峰值。",
+   "about": [
+    "思路和常见的「超频」相反：把 GPU 的最高频点压下来一档，换来更长的维持时间。实测在原神这类持续负载下，二十分钟后的平均帧反而更高。",
+    "需要内核暴露 kgsl 的频率节点，部分厂商内核做了锁定，模板会提示不支持。"
+   ],
+   "inc": [
+    "kgsl 频率表覆盖",
+    "温控联动脚本",
+    "帧率观测命令"
+   ],
+   "comp": [
+    [
+     "GPU",
+     "Adreno 730 / 740 / 750"
+    ],
+    [
+     "内核",
+     "需开放 kgsl 节点"
+    ],
+    [
+     "冲突",
+     "GPU 超频模块、游戏加速器"
+    ]
+   ],
+   "riskNote": "中风险。修改 GPU 频率表可能引起花屏或驱动崩溃，出现异常请立即卸载并重启。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.1.0",
+     "date": "12-06",
+     "items": [
+      "新增 Adreno 750 频率表",
+      "修正降压档位"
+     ]
+    }
+   ],
+   "hot": [
+    "GPU",
+    "稳帧",
+    "游戏"
+   ],
+   "asset": "templates/canoe.zip",
+   "host": "gitee",
+   "sha256": "2d534b509e4a3acb3eb93c5a3b1a7958c1fbf252e7fac59386b657592c12957d",
+   "bytes": 1481
+  },
+  {
+   "id": "pulse",
+   "name": "脉动触控",
+   "en": "PULSE TOUCH",
+   "author": "tickrate",
+   "cat": "perf",
+   "ver": "0.9.5",
+   "size": "1.4 KB",
+   "dl": 21300,
+   "stars": 610,
+   "date": "11-12",
+   "risk": "mid",
+   "req": "需内核支持 · Magisk / KernelSU",
+   "g": "脉",
+   "c": "#FF8A4C",
+   "desc": "把触控采样提到 240Hz，滑动更跟手。",
+   "about": [
+    "通过改写触控 IC 的报告率参数，把默认的 120Hz 提到 240Hz。实际体验在快速滑动和射击类游戏里最明显。",
+    "高采样率会增加触控 IC 的功耗，部分机型在高刷+高采样同开时会更容易发热。模板提供按场景切换。"
+   ],
+   "inc": [
+    "触控采样配置",
+    "场景切换脚本",
+    "恢复默认参数"
+   ],
+   "comp": [
+    [
+     "触控 IC",
+     "需支持 240Hz 上报"
+    ],
+    [
+     "内核",
+     "需开放相应节点"
+    ],
+    [
+     "冲突",
+     "其他触控优化模块"
+    ]
+   ],
+   "riskNote": "中风险。参数不匹配可能导致触控漂移，卸载后重启即可恢复。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "0.9.5",
+     "date": "11-12",
+     "items": [
+      "新增按场景切换",
+      "修正部分机型上报抖动"
+     ]
+    }
+   ],
+   "hot": [
+    "触控",
+    "采样率",
+    "跟手"
+   ],
+   "asset": "templates/pulse.zip",
+   "host": "gitee",
+   "sha256": "d92f398b8c05d94796355fce8f757d1443ccebdb052dd35618af1408fc64e63b",
+   "bytes": 1399
+  },
+  {
+   "id": "inkfont",
+   "name": "墨迹字体",
+   "en": "INKFONT PACK",
+   "author": "letterpress",
+   "cat": "ui",
+   "ver": "2.6.2",
+   "size": "1.5 KB",
+   "dl": 63700,
+   "stars": 1540,
+   "date": "11-25",
+   "risk": "low",
+   "req": "Magisk 26+ · Android 12+",
+   "g": "墨",
+   "c": "#C9A6F2",
+   "desc": "全局字体替换模板，含字重校准与行高修正。",
+   "about": [
+    "直接换字体最容易出的问题是字重断层和行高溢出——标题过粗、正文挤在一起。这个模板除了字体文件，还带了一份 font_cfg 覆盖，把常用字重映射到实际存在的实例。",
+    "目前附带三套字体：思源宋体、思源黑体、等宽阅读体。每套都有中文与拉丁的配对方案。"
+   ],
+   "inc": [
+    "三套字体文件",
+    "字重映射配置",
+    "行高修正配置",
+    "恢复默认字体脚本"
+   ],
+   "comp": [
+    [
+     "系统",
+     "Android 12 及以上"
+    ],
+    [
+     "安装器",
+     "Magisk 26+"
+    ],
+    [
+     "冲突",
+     "其他字体模块、主题商店字体"
+    ]
+   ],
+   "riskNote": "低风险。字体缺失会导致部分界面回退系统字体，不影响功能。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.6.2",
+     "date": "11-25",
+     "items": [
+      "修正锁屏时钟的字体溢出",
+      "新增等宽阅读体"
+     ]
+    },
+    {
+     "v": "2.5.0",
+     "date": "11-03",
+     "items": [
+      "字重映射改为按语言区分"
+     ]
+    }
+   ],
+   "hot": [
+    "字体",
+    "思源",
+    "排版"
+   ],
+   "asset": "templates/inkfont.zip",
+   "host": "gitee",
+   "sha256": "c916860000156641f30ca83b27ea3512f99d8a0cc42666f2ba061393bb611ccb",
+   "bytes": 1497
+  },
+  {
+   "id": "olddream",
+   "name": "旧梦开机动画",
+   "en": "OLDDREAM BOOT",
+   "author": "frame24",
+   "cat": "ui",
+   "ver": "1.0.0",
+   "size": "1.4 KB",
+   "dl": 18900,
+   "stars": 430,
+   "date": "10-30",
+   "risk": "low",
+   "req": "Magisk 26+ · 1080P 竖屏",
+   "g": "梦",
+   "c": "#C9A6F2",
+   "desc": "开机动画与关机动画包，1080P 竖屏适配。",
+   "about": [
+    "一段 8 秒的循环动画，压到 24MB，帧率 30fps。分辨率按 1080×2400 裁切，其他比例会自动居中留黑。",
+    "只替换 /system/media 下的 bootanimation.zip，不改动开机流程，也不会影响开机速度。"
+   ],
+   "inc": [
+    "bootanimation.zip",
+    "关机动画包",
+    "分辨率适配说明"
+   ],
+   "comp": [
+    [
+     "屏幕",
+     "1080P 竖屏最佳"
+    ],
+    [
+     "系统",
+     "Android 10 及以上"
+    ],
+    [
+     "冲突",
+     "其他开机动画模块"
+    ]
+   ],
+   "riskNote": "低风险。动画文件损坏会导致开机黑屏但系统仍能启动，删除模块即可恢复。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.0",
+     "date": "10-30",
+     "items": [
+      "首个版本，含开关机两套动画"
+     ]
+    }
+   ],
+   "hot": [
+    "开机动画",
+    "美化"
+   ],
+   "asset": "templates/olddream.zip",
+   "host": "gitee",
+   "sha256": "9231145e2dcbc8cd689adb7b037c03fa2b86b6c4bf45b1b443f2f3f48f437846",
+   "bytes": 1411
+  },
+  {
+   "id": "echo",
+   "name": "回声振动",
+   "en": "ECHO HAPTICS",
+   "author": "haptic.lab",
+   "cat": "ui",
+   "ver": "1.3.0",
+   "size": "1.4 KB",
+   "dl": 15600,
+   "stars": 380,
+   "date": "11-08",
+   "risk": "low",
+   "req": "Magisk / KernelSU · Android 13+",
+   "g": "声",
+   "c": "#C9A6F2",
+   "desc": "振动强度曲线模板，通知、键盘、返回手势分别调。",
+   "about": [
+    "系统只给了一个总强度滑杆，但这个模板把场景拆开：通知短振更干脆、键盘回弹更轻、返回手势给一段短促的确认。",
+    "参数写进 frameworks 的 haptic 配置，不改硬件驱动。"
+   ],
+   "inc": [
+    "分场景振动配置",
+    "强度预设两套",
+    "恢复默认脚本"
+   ],
+   "comp": [
+    [
+     "马达",
+     "线性马达效果最佳"
+    ],
+    [
+     "系统",
+     "Android 13 及以上"
+    ],
+    [
+     "冲突",
+     "其他振动模块"
+    ]
+   ],
+   "riskNote": "低风险。参数异常只会导致振感变弱或变强。",
+   "steps": [
+    {
+     "t": "下载 zip 包，不要解压",
+     "d": "模板保留原始目录结构，解压会丢失脚本权限位。"
+    },
+    {
+     "t": "打开 Magisk / KernelSU，进入「模块」",
+     "d": "确认已获取 root 权限，且模块分区可写。"
+    },
+    {
+     "t": "选择「从本地安装」，指向刚下载的 zip",
+     "d": "刷入过程中不要锁屏，也不要切换安装器。"
+    },
+    {
+     "t": "重启设备",
+     "d": "重启后模板自动挂载，可在安装器模块列表里核对版本号。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.3.0",
+     "date": "11-08",
+     "items": [
+      "新增返回手势场景",
+      "修正键盘振动过长"
+     ]
+    }
+   ],
+   "hot": [
+    "振动",
+    "触感",
+    "线性马达"
+   ],
+   "asset": "templates/echo.zip",
+   "host": "gitee",
+   "sha256": "fb6a422eb4c4f0de385de95f577c2890ad47c0c330b60598263a585a1a4608ce",
+   "bytes": 1431
+  },
+  {
+   "id": "pioneer",
+   "name": "拓荒备份",
+   "en": "PIONEER BACKUP",
+   "author": "bootkit",
+   "cat": "tool",
+   "ver": "2.1.0",
+   "size": "1.4 KB",
+   "dl": 71200,
+   "stars": 2080,
+   "date": "12-10",
+   "risk": "low",
+   "req": "Magisk 26+ / KernelSU · 全机型",
+   "g": "拓",
+   "c": "#9AA79F",
+   "desc": "刷机前先留退路：一键备份 boot / dtbo / persist。",
+   "about": [
+    "刷任何模块之前，先把这个装上。它提供三条命令：备份关键分区、列出备份、按备份回滚。备份文件写到 /sdcard/RVBackup，按时间戳分目录。",
+    "persist 分区包含传感器的校准数据，很多人刷机翻车就是因为把它覆盖了。这个脚本默认只读备份，不会写入。"
+   ],
+   "inc": [
+    "分区备份脚本",
+    "备份索引与校验",
+    "回滚脚本",
+    "分区对照表"
+   ],
+   "comp": [
+    [
+     "机型",
+     "全机型（A/B 与 A-only 均支持）"
+    ],
+    [
+     "权限",
+     "需 root"
+    ],
+    [
+     "依赖",
+     "无"
+    ]
+   ],
+   "riskNote": "低风险。脚本只读取分区并写入内置存储，不会修改系统分区。",
+   "steps": [
+    {
+     "t": "备份关键分区",
+     "d": "一次备份 boot、dtbo、persist 三个分区，并生成 sha256 校验。",
+     "cmd": "su -c pioneer backup boot dtbo persist"
+    },
+    {
+     "t": "查看已有备份",
+     "d": "按时间倒序列出，含大小与校验状态。",
+     "cmd": "su -c pioneer list"
+    },
+    {
+     "t": "需要时回滚",
+     "d": "把指定备份写回对应分区，写完自动重启。",
+     "cmd": "su -c pioneer restore boot 20261210-2142"
+    }
+   ],
+   "log": [
+    {
+     "v": "2.1.0",
+     "date": "12-10",
+     "items": [
+      "新增 sha256 校验",
+      "支持 A/B 机型的 slot 选择"
+     ]
+    },
+    {
+     "v": "2.0.0",
+     "date": "11-06",
+     "items": [
+      "重写回滚流程，写入前二次确认"
+     ]
+    }
+   ],
+   "hot": [
+    "备份",
+    "救砖",
+    "分区"
+   ],
+   "asset": "templates/pioneer.zip",
+   "host": "gitee",
+   "sha256": "b844e6dc4383cc57fecfd8f1409361083a982f665d3156d62b7bae1d44f246b4",
+   "bytes": 1441
+  },
+  {
+   "id": "forge",
+   "name": "铸炉 Zygisk 骨架",
+   "en": "FORGE ZYGISK",
+   "author": "zyg.dev",
+   "cat": "dev",
+   "ver": "1.5.0",
+   "size": "1.4 KB",
+   "dl": 12400,
+   "stars": 890,
+   "date": "12-01",
+   "risk": "low",
+   "req": "Android Studio / NDK · Magisk 26+",
+   "g": "炉",
+   "c": "#E3C36B",
+   "desc": "可直接编译的 Zygisk 模块骨架，含 hook 示例与日志封装。",
+   "about": [
+    "给模块作者的起点：CMake 工程已经配好，入口、模块声明、日志封装、hook 示例都在，clone 下来改包名就能编。",
+    "示例 hook 选了一个无副作用的系统方法，方便验证链路是否打通。日志统一走 zygisk 的 plog，不会污染 logcat。"
+   ],
+   "inc": [
+    "完整 CMake 工程",
+    "Zygisk 入口与模块声明",
+    "hook 示例（含卸载）",
+    "日志封装"
+   ],
+   "comp": [
+    [
+     "工具链",
+     "NDK r26+"
+    ],
+    [
+     "安装器",
+     "Magisk 26+"
+    ],
+    [
+     "语言",
+     "C++17"
+    ]
+   ],
+   "riskNote": "低风险。开发模板，不改变系统行为；示例 hook 仅作用于测试进程。",
+   "steps": [
+    {
+     "t": "编译",
+     "d": "首次编译需要配置 NDK 路径。",
+     "cmd": "./gradlew :module:assembleRelease"
+    },
+    {
+     "t": "推送并启用",
+     "d": "把产物推到设备后重启。",
+     "cmd": "adb push module.zip /sdcard/Download/ && adb shell su -c \"magisk --install-module /sdcard/Download/module.zip\""
+    },
+    {
+     "t": "看日志",
+     "d": "确认 zygisk 已加载模块。",
+     "cmd": "adb logcat -s ForgeZygisk"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.5.0",
+     "date": "12-01",
+     "items": [
+      "升级到 NDK r26",
+      "新增 hook 卸载示例"
+     ]
+    }
+   ],
+   "hot": [
+    "Zygisk",
+    "开发",
+    "C++",
+    "模板"
+   ],
+   "asset": "templates/forge.zip",
+   "host": "gitee",
+   "sha256": "79094e96856c2f02294887feaba2bb408f72920011b2cd91f7be96ccff2662ec",
+   "bytes": 1461
+  },
+  {
+   "id": "minimal",
+   "name": "最小模块模板",
+   "en": "MINIMAL MAGISK MODULE",
+   "author": "magisk.community",
+   "cat": "dev",
+   "ver": "3.2.0",
+   "size": "1.5 KB",
+   "dl": 26800,
+   "stars": 1460,
+   "date": "12-07",
+   "risk": "low",
+   "req": "任意文本编辑器 · Magisk 24+",
+   "g": "模",
+   "c": "#E3C36B",
+   "desc": "Magisk 模块的最小可运行骨架，四个文件起步。",
+   "about": [
+    "如果你只想改一个 prop、换一个文件，不需要 Zygisk 那一套。这个模板只有 module.prop、customize.sh、post-fs-data.sh 和一个 service.sh，读五分钟就能改。",
+    "customize.sh 里带了一段最小化的兼容性检查，会拦住不支持的架构和过低的 Magisk 版本。"
+   ],
+   "inc": [
+    "module.prop 模板",
+    "customize.sh（含校验）",
+    "post-fs-data / service 脚本",
+    "打包脚本"
+   ],
+   "comp": [
+    [
+     "安装器",
+     "Magisk 24+ / KernelSU"
+    ],
+    [
+     "依赖",
+     "无"
+    ],
+    [
+     "体积",
+     "26 KB"
+    ]
+   ],
+   "riskNote": "低风险。骨架本身不改系统，风险取决于你往里写了什么。",
+   "steps": [
+    {
+     "t": "改 module.prop",
+     "d": "id 一旦发布就不要改，否则会被识别成新模块。"
+    },
+    {
+     "t": "写安装逻辑",
+     "d": "把所有写入放在 $MODPATH 下，不要直接改 /system。"
+    },
+    {
+     "t": "打包",
+     "d": "保持 zip 根目录结构，不要多包一层文件夹。",
+     "cmd": "zip -r minimal.zip . -x \"*.git*\""
+    }
+   ],
+   "log": [
+    {
+     "v": "3.2.0",
+     "date": "12-07",
+     "items": [
+      "兼容 KernelSU 的安装路径",
+      "加入架构检查"
+     ]
+    }
+   ],
+   "hot": [
+    "Magisk",
+    "模块",
+    "模板",
+    "入门"
+   ],
+   "asset": "templates/minimal.zip",
+   "host": "gitee",
+   "sha256": "964bcfaf88ea1c2d23604d7d2be40f76ca825b81fd23e3bb1f7a7743da809778",
+   "bytes": 1488
+  },
+  {
+   "id": "ksukit",
+   "name": "KernelSU 模块套件",
+   "en": "KSU MODULE KIT",
+   "author": "kernelsu.cn",
+   "cat": "dev",
+   "ver": "1.2.1",
+   "size": "1.4 KB",
+   "dl": 9800,
+   "stars": 520,
+   "date": "11-27",
+   "risk": "low",
+   "req": "KernelSU 1.0+ · Android 12+",
+   "g": "核",
+   "c": "#E3C36B",
+   "desc": "KernelSU 专用骨架，带 WebUI 配置页与版本校验。",
+   "about": [
+    "KernelSU 的模块接口和 Magisk 有细微差别，尤其是 WebUI 与内核版本校验。这个套件把这些差异都封装好了，附一个可用的配置页。",
+    "WebUI 用原生 HTML 写，不依赖任何前端框架，改两行就能接自己的参数。"
+   ],
+   "inc": [
+    "KSU 模块骨架",
+    "WebUI 配置页",
+    "内核版本校验脚本",
+    "action.sh 示例"
+   ],
+   "comp": [
+    [
+     "安装器",
+     "KernelSU 1.0+"
+    ],
+    [
+     "系统",
+     "Android 12 及以上"
+    ],
+    [
+     "依赖",
+     "busybox（内置）"
+    ]
+   ],
+   "riskNote": "低风险。开发模板，默认不修改系统行为。",
+   "steps": [
+    {
+     "t": "确认 KernelSU 版本",
+     "d": "低于 1.0 不支持 WebUI 接口。",
+     "cmd": "su -c ksud -V"
+    },
+    {
+     "t": "刷入并打开 WebUI",
+     "d": "在 KernelSU 管理器里点击模块即可打开配置页。"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.2.1",
+     "date": "11-27",
+     "items": [
+      "WebUI 支持参数持久化",
+      "修正内核版本比较逻辑"
+     ]
+    }
+   ],
+   "hot": [
+    "KernelSU",
+    "WebUI",
+    "开发"
+   ],
+   "asset": "templates/ksukit.zip",
+   "host": "gitee",
+   "sha256": "b1adb3172259658c32409717baa91093cacc4ead1091e22fe570611652096400",
+   "bytes": 1419
+  },
+  {
+   "id": "tortoise",
+   "name": "龟壳防砖",
+   "en": "TORTOISE GUARD",
+   "author": "safeboot",
+   "cat": "tool",
+   "ver": "1.0.3",
+   "size": "1.4 KB",
+   "dl": 34600,
+   "stars": 830,
+   "date": "11-15",
+   "risk": "mid",
+   "req": "Magisk 26+ · 需可用 fastboot",
+   "g": "龟",
+   "c": "#9AA79F",
+   "desc": "刷入前的分区校验与自动回滚模板，给操作包一层保险。",
+   "about": [
+    "在刷入前比对目标分区的哈希与机型信息，不匹配就中止；刷入失败时自动从备份恢复上一次可用状态。",
+    "它不是万能的：如果 bootloader 被锁或者分区表被改，仍然需要线刷。"
+   ],
+   "inc": [
+    "分区校验脚本",
+    "失败自动回滚",
+    "机型白名单",
+    "操作日志"
+   ],
+   "comp": [
+    [
+     "机型",
+     "需提供机型白名单"
+    ],
+    [
+     "依赖",
+     "fastboot / adb"
+    ],
+    [
+     "冲突",
+     "其他自动刷写工具"
+    ]
+   ],
+   "riskNote": "中风险。自动回滚依赖备份完整性，首次使用请先手动备份一次。",
+   "steps": [
+    {
+     "t": "首次初始化",
+     "d": "建立基线快照，后续校验都以它为参照。",
+     "cmd": "su -c tortoise init"
+    },
+    {
+     "t": "带保护刷入",
+     "d": "校验通过才会继续，失败自动回滚。",
+     "cmd": "su -c tortoise flash /sdcard/Download/module.zip"
+    }
+   ],
+   "log": [
+    {
+     "v": "1.0.3",
+     "date": "11-15",
+     "items": [
+      "新增机型白名单校验",
+      "回滚日志写入独立分区"
+     ]
+    }
+   ],
+   "hot": [
+    "防砖",
+    "回滚",
+    "校验"
+   ],
+   "asset": "templates/tortoise.zip",
+   "host": "gitee",
+   "sha256": "e188d62eed3e9514bafb1148177dbec8dc3f5faa65feecde6894be5fa2d621b0",
+   "bytes": 1451
+  }
+ ],
+ "mirrors": [
+  {
+   "id": "gitee",
+   "name": "Direct Gitee",
+   "desc": "官方直连 · 无中转",
+   "prefix": "https://gitee.com/zongzeyu01/rootvault/raw/master/",
+   "host": "gitee",
+   "official": true,
+   "probe": "https://gitee.com/zongzeyu01/rootvault/raw/master/mirrors.txt"
+  },
+  {
+   "id": "ghfast",
+   "name": "ghfast.top",
+   "desc": "GitHub 加速节点",
+   "prefix": "https://ghfast.top/https://github.com/",
+   "host": "github",
+   "probe": "https://ghfast.top/"
+  },
+  {
+   "id": "moeyy",
+   "name": "github.moeyy.xyz",
+   "desc": "GitHub 加速节点",
+   "prefix": "https://github.moeyy.xyz/https://github.com/",
+   "host": "github",
+   "probe": "https://github.moeyy.xyz/"
+  },
+  {
+   "id": "ghproxy",
+   "name": "gh-proxy.com",
+   "desc": "GitHub 加速节点",
+   "prefix": "https://gh-proxy.com/https://github.com/",
+   "host": "github",
+   "probe": "https://gh-proxy.com/"
+  },
+  {
+   "id": "ghps",
+   "name": "ghps.cc",
+   "desc": "GitHub 加速节点",
+   "prefix": "https://ghps.cc/https://github.com/",
+   "host": "github",
+   "probe": "https://ghps.cc/"
+  },
+  {
+   "id": "jsdelivr",
+   "name": "fastly.jsdelivr.net",
+   "desc": "GitHub CDN · 静态资源",
+   "prefix": "https://fastly.jsdelivr.net/gh/",
+   "host": "github",
+   "probe": "https://fastly.jsdelivr.net/"
+  }
+ ]
+}
