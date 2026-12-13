@@ -104,7 +104,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "b9d1a532bd47bf76f3b24ad68929ad8e82103e78fe88143ef1feac64bab8098b",
+   "sha256": "72f3e03ca8fa7c0c89fce411591dba531f0543f215d18a49cc1906aea1a0ebc0",
    "bytes": 3862
   },
   {
@@ -199,7 +199,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "cc92776ad46e4924c5b530a63dadadbf0a97100ff1bf1d79c59dca5bfad2311f",
+   "sha256": "2152efb4a9dc36a2384e90c49d9a4ae827661fe8186c42ac5bb91a15891813d0",
    "bytes": 2712
   },
   {
@@ -291,7 +291,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "bd423efa14a57680c9c480d54f20a8116d142e2d4f04d660e3c9cbe1aae0ae00",
+   "sha256": "b88feff657cc87f42e745a4ed6852ef92fda3b18ad44edc1d317e84af07eebdb",
    "bytes": 2655
   },
   {
@@ -385,7 +385,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "2f45563f2b596b955ffc9c89ddea6d7d7f0e7db0e302efffc567907580282fa0",
+   "sha256": "412be5f2b47e0e00135e7f54cb71cd9421db2a06f5d58e50c68cdbe72da9656d",
    "bytes": 2531
   },
   {
@@ -470,7 +470,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "a2b2b03cac82fee9254145ca2720b4a2a59719d1dedef5b1a826536b3176ca78",
+   "sha256": "e09592bb1a47140ebab7ca3d143301375590633c55e3b817c2f69528e8cf39b1",
    "bytes": 2543
   },
   {
@@ -563,7 +563,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "f61be5ba28d4f5f61e68a7de7dff9b02246a3602ad27ba3ec0befc49d3e3f344",
+   "sha256": "04aff21267320e2df079423432ccf1a1e8c2ad1a575728a25e97241f0dd9d8f4",
    "bytes": 2575
   },
   {
@@ -649,7 +649,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "179306be4db42c6c56974543b44da42d8c4ed4cd886a02d054861d10c44442fc",
+   "sha256": "51dbbe6155d653b88b239e08cae4d397921489aa1bfc683e11549bb535a52f51",
    "bytes": 3721
   },
   {
@@ -735,7 +735,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "acd7798cd1d4fa1c593e81fe8f840769a64989307e73a090556e4895d65963a2",
+   "sha256": "044a8254d37a9f5e21ed3450ac56ad421ce9841386649be5c0d37368c96c1d59",
    "bytes": 2549
   },
   {
@@ -821,7 +821,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "61daee91c1a875605105fb20be46ee577a9f9d5a9ecbfa7797d3963faaf13a33",
+   "sha256": "42bc3221579b637e1f10388b1137b5b92e121b741766c3a550ec8487eacb0c5a",
    "bytes": 3671
   },
   {
@@ -907,7 +907,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "33bf9deea56937887fd739807a55931e4905e7aa9bbc70bc443f515150eaf96f",
+   "sha256": "8f2587b62c0c2b9aa0f2ee2dd22e201df6a59b996e9005d7f3b498d86bf9c84d",
    "bytes": 3636
   },
   {
@@ -1001,7 +1001,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "d1361f05cf847bcb8e8157e57f0ee735994962662e42019d5ddd72a1732b75ee",
+   "sha256": "4925dabaaf2970b0e0019972e241ca29a78776122f9c678b4e337f00bc961a5b",
    "bytes": 2639
   },
   {
@@ -1085,7 +1085,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "bd7563e19debb9df10ee5ccb56e509904b6b71c5f458210315fbc210be7458c2",
+   "sha256": "c20fce27816b654cfa0dd7ab9430b4aa53e51e6621f284adeab75dc23ac6ff68",
    "bytes": 2584
   },
   {
@@ -1171,7 +1171,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "dfbb465a6f2c083a78bdfaf4245c08056eac9b0d99a2269cdf7e18f5849bc094",
+   "sha256": "755d36032f90eb6df2ad0fdcc2c9a9d10e525155a0788780dfd9406dc8c8daa8",
    "bytes": 2540
   },
   {
@@ -1264,7 +1264,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "3f6e0afc642f5be5592380844a800d4c7599d125135f5a32e3870ced171655f0",
+   "sha256": "cc1733613466a5ec0cb6afcf2375c6e245237065ca1c610cd392022f467a52b9",
    "bytes": 2478
   },
   {
@@ -1351,7 +1351,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "f7d6f530b01154937638874d62eaa87567ebd0113574a7f5590d30e5fe1b3cf4",
+   "sha256": "9486bbd9ac6ee778da2fba1d753ab1cfd4316625b7982c3f2d2d357c8b90733a",
    "bytes": 2548
   },
   {
@@ -1436,7 +1436,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "9161e3375e3dd93d0b0ee9c72e731353e8764b05884aa5b2fed33124337c936b",
+   "sha256": "3175db623b1b10a16ec1f93ba128b6e9f2c4d2b8f663289e2d48ac22ef86e766",
    "bytes": 2540
   },
   {
@@ -1516,7 +1516,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "0dfc5003563be996e4844e3b74d93a773bde338e0607d41e1cef1b06099bf20e",
+   "sha256": "e512cae6e8382ae4e66cdc97d2b04d05cb692be140c908c540079670d3f1b807",
    "bytes": 2489
   },
   {
@@ -1597,7 +1597,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "801656f943becc0e9af2aea418a387dc06792d4776b99f7bab7fbfac84f5a9f8",
+   "sha256": "7bc6a3ccdb590fc390ad26a3d56d5b04d8798b1f7d5cff644ba4107729a879f2",
    "bytes": 2469
   },
   {
@@ -1685,7 +1685,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "2c8a94f381f73a171f3a29f763cb26e64b91c68e0f3082aba9a8103d59aa2b02",
+   "sha256": "5cad29e65286e0b832c3ef4fd519962fcc3ad1f3d5fa35e10bc190183c3f1ab9",
    "bytes": 3687
   },
   {
@@ -1773,7 +1773,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "be8fe6ebbf9dfaeda7d985c320e0eb2845281b5929dadea995ac37ae0be9c629",
+   "sha256": "5a95eb24fbb29e006e6195ccb0d5bc083e799f200b3a00f935d340d1b5f73d5b",
    "bytes": 3697
   },
   {
@@ -1861,7 +1861,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "66aa95d3d594894b3c42c851dee96525b195ba3f57eb0a38f075c5a2ad2dc64c",
+   "sha256": "057bba5a7b3859e5642949995dc6b61c078fdf8d335b7f731329d45231977c9d",
    "bytes": 3642
   },
   {
@@ -1949,7 +1949,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "1a8b10024b7c83df71bb11c7439692f451e115e38412af02a8775cadade32e37",
+   "sha256": "d08c545088c83f4affa43097255c6107b054a47a0595b9337ba340550fbba8a8",
    "bytes": 3631
   },
   {
@@ -2037,7 +2037,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "ccd76c7607196767d820d1cb6142242434156dbda0071ad1234b08e39a1d6c1a",
+   "sha256": "3e89207b4715d3553271cd32314a7564ab570f271603025f25487b2c8a35cca8",
    "bytes": 3627
   },
   {
@@ -2125,7 +2125,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "aa941fc9b4d071038531212edd989a6ec1cb60b01c1caf222b5697e07d1b35c0",
+   "sha256": "6bd00cf1011513b8ad047aa7c7ab7f206d41910b42eb22a638da42dd66a8f6c7",
    "bytes": 2549
   },
   {
@@ -2213,7 +2213,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "beacb3411c76d86bd2184f4ff4922e0dc98af89130ffa9001bb8ab56dd6559f2",
+   "sha256": "a62f8ea12e34fa461a38cf5ab623c9b49e1ca32e3555a7e0cc3a1bcaf26b17ae",
    "bytes": 2498
   },
   {
@@ -2301,7 +2301,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "3d3fab792ff1a1100d7a9116dfbc1340fceabd0bd148aa47b25a6b65de65eff8",
+   "sha256": "3325cd4b9df88b9f838a363cdfbd8ff5493cc785db03c44b715bdaefc08f9be3",
    "bytes": 2521
   },
   {
@@ -2389,7 +2389,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "b874d279a51f9ba7b18103be25a224afff656664b2ab6a6734af512bf95ca78c",
+   "sha256": "06e855b5c495810fec9fa6f9bfb6ff9420b2e6eb317b4269ffc4d2e716ab4d77",
    "bytes": 2476
   },
   {
@@ -2477,7 +2477,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "abcbb129314a7d76d3d2c617f642ac47e720891732ebeb0a43387c1462ab4275",
+   "sha256": "b0e46c2a0642edd2539d0d2dff2402d71f93ce59639d99dc95a05c203d54a71e",
    "bytes": 2489
   },
   {
@@ -2565,7 +2565,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "d09337b6d569c33cb02972b08f9779102a744744a711cd7a83512b68f90f2cd9",
+   "sha256": "eeb2efc18ce268c06f7dc1f4e69933cbae88d918c53db969ea6c6a69f49870dd",
    "bytes": 2531
   },
   {
@@ -2653,7 +2653,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "9b1d01112b979dd8467f32e208e5584bdd657a540913e33257705c6271799d29",
+   "sha256": "0804d57d462f2428e9440cf9d6fc5f4017a66d9dd4e315698cd9ddec0565e3e5",
    "bytes": 2534
   },
   {
@@ -2741,7 +2741,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "abbf496b320b4e8305b9d3bd3e41561bcf2bcbafd30c5a8b32e01afaff38f8b2",
+   "sha256": "7e1e2aa53c6ab60b2269cb8263d6aef4662217cedc25ef27f0c7443a37a1446f",
    "bytes": 2474
   },
   {
@@ -2829,7 +2829,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "a5dbb1241e90172fad8f87e4ffe8c80f5b06868f8e10ad878518af506cae8a3b",
+   "sha256": "de6b0ae0059b4eed0284baf44dcef30b486d9b80168201555c5ddcdfe8cbe7cb",
    "bytes": 2486
   },
   {
@@ -2917,7 +2917,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "d15385160509a31d602629d22dd7521bc3515d7b4a83e82dcf107786ba067704",
+   "sha256": "bceb83f843433a04f81452e9a70295a23ea0755984eb27c4f5869424c159ab9f",
    "bytes": 2480
   },
   {
@@ -3005,7 +3005,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "2975d3da262ec7566532d4cace1f8662ac82b8b3657a051c388c7bf14624d6b1",
+   "sha256": "a11daa4f0e399bd87045760679fd70b6b61c4625ec01ad24ecf76ea2ce952117",
    "bytes": 2439
   },
   {
@@ -3093,7 +3093,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "2cfa05cca513a174e6a8aa64003bfc0ede5e2193c0091748d2cecbf4faa4193c",
+   "sha256": "26465fed55ffcab7997bf364f401ce4b9281d9c596d7296e768d58653ea46d16",
    "bytes": 2411
   },
   {
@@ -3181,7 +3181,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "39837ef31fb7e277d715ba62710635e169b68f9eebc4259f424b3a892450bb02",
+   "sha256": "4d4eb9c7cdbde35caa9f1bb7fef9f1d12868948fd0e3d90eb698f7530c6192fd",
    "bytes": 2348
   },
   {
@@ -3269,7 +3269,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "31c290767377865b0efc171af06830ebd3cf0787aad20b157483192f9abf6617",
+   "sha256": "91d706c92b985cf9a67587f17a11d1ec5999e634f8c6b91c0210e612e892b5e1",
    "bytes": 2384
   },
   {
@@ -3357,7 +3357,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "1a2e5dc17454fd2718a2b69c4bf4858a9dd0ab6072c6fcfb17d03e74431c121a",
+   "sha256": "91d2f65c5152efdaebe4334127552379a9c70f5612873e6f43f0f2ebad66e6af",
    "bytes": 2437
   },
   {
@@ -3445,7 +3445,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "a9fdedd4591518b523255700059238f32f35b943457ababa9b3a8f9ebf5c7a88",
+   "sha256": "12c26b58bca92bb1d0ae689d933d30923cb8ffd731ebd6cf187c59cbaf0062c4",
    "bytes": 2411
   },
   {
@@ -3533,7 +3533,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "5d23872f04c74b51a6e34cda89d9aa98802afd5ceb7d58d912a8a8bcb200dee5",
+   "sha256": "bceb1ac7f3a288519702de1d93ffdeae2419f587b968bda312ccc43bd5fb0502",
    "bytes": 2458
   },
   {
@@ -3621,7 +3621,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "7b40e02229d94cf7fd06d2eb83dfb6c6181803f23a364fb922d1eba47f2199ed",
+   "sha256": "1f53b9b8fdc02d584d781aa9623089d8fc83b5b06864c516096414ec48bfe4ce",
    "bytes": 2426
   },
   {
@@ -3709,7 +3709,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "102670540a8da3653c26619daf9156d135304af24e45bfc516f263a4397edacc",
+   "sha256": "ef31a3810385fecc2ba6ff944a37613bd7761728984281a83960161b6da90210",
    "bytes": 2398
   },
   {
@@ -3797,7 +3797,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "6160a4b17aa160c66659ce6d04f31200f1c202f75af29f4242cab39102af4c06",
+   "sha256": "2c8f8da709737ae400b34444ce979b9f2c927c4431c26b2fadc2489501eaf356",
    "bytes": 2421
   },
   {
@@ -3885,7 +3885,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "596d08e1e51441a72a2d879e1e588d9ad5b44aef72bcc62c9ba4ddcd0b96a3fc",
+   "sha256": "e76d7898a1a668b0208aad21b99ae37266279c5d20bd1a835299bfe1942357a5",
    "bytes": 2369
   },
   {
@@ -3973,7 +3973,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "1803de73124b27a7e589b0177eb10a7aea7e11c2cc60988c3a9216814efa51bd",
+   "sha256": "fa9f7744de44e1e140c543f8d92ee522fe8918cc886515bea85808d3fe7c3727",
    "bytes": 2422
   },
   {
@@ -4061,7 +4061,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "f4772f1df6731c92ec68e404ede25e141059dbf6ee5aec16c6131e0fe4923dae",
+   "sha256": "bf54b3181640b441980f555165cfca839af2a76b8fc707384a90e5fb49d223a4",
    "bytes": 2379
   },
   {
@@ -4149,7 +4149,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "29653827ebb3055d27a852b0aa61dae1c37a8fb918a265f8f1271f208b284ab1",
+   "sha256": "7458c4a61ef0b1a9cf27716ca3c929af91de3f97b2a0cc26daf59906ec9791f8",
    "bytes": 2375
   },
   {
@@ -4237,7 +4237,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "fbc9853e0a71ae10de0907f55c41864c3b199a1a19c55b1b51294a8f5077914f",
+   "sha256": "1e78b25387c0188c2ed66ff9b984cd8fc2f938ee6a94bf861d442701ed5303cf",
    "bytes": 2366
   },
   {
@@ -4325,7 +4325,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "70395f4684531b633bc9d4ea5e282688060ea2c66e7f1ce18fd32bbc53358d2a",
+   "sha256": "e735564c3048d029c64966fad321e78f796cbeec1de8cfeaa9f0e2c23bebbc64",
    "bytes": 2364
   },
   {
@@ -4413,7 +4413,7 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "1ea965fe5c60587755380690fb8579572691927e6a3a1d1e6c177febc464e3f9",
+   "sha256": "844f273d0f0da0a4f6eaddfc6e77090cefa89fc612a201a3212391c7f1f3686e",
    "bytes": 2421
   },
   {
@@ -4423,7 +4423,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.2.0",
-   "size": "3.8 KB",
+   "size": "3.9 KB",
    "dl": 86400,
    "stars": 3180,
    "date": "2026-12-13",
@@ -4503,8 +4503,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "fc695ff902191bebd479436591ab62e429cb0ea96b039abb049903cebf62efb0",
-   "bytes": 3906
+   "sha256": "d38eb72b2422c81739ccfc23bf3d1f9598ff807ae6e50a7297b9ba365091a7cb",
+   "bytes": 4030
   },
   {
    "id": "mali-steady",
@@ -4513,7 +4513,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.1.0",
-   "size": "3.8 KB",
+   "size": "3.9 KB",
    "dl": 71200,
    "stars": 2640,
    "date": "2026-12-13",
@@ -4594,8 +4594,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "5965bed70809b0530e94b1342c0d3317b92239017e177b354ca4276ff171bb7f",
-   "bytes": 3863
+   "sha256": "1fcc2892fb1bc8e8a3c64aaa2b50de22594ccab3fba72511755c2b7ea5c6e3e1",
+   "bytes": 3977
   },
   {
    "id": "dt-thermal",
@@ -4604,7 +4604,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.3",
-   "size": "3.8 KB",
+   "size": "3.9 KB",
    "dl": 59300,
    "stars": 2210,
    "date": "2026-12-13",
@@ -4685,8 +4685,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "777271d05a5e6ff7a7da19fdcbc8f39567487ea49d0b1a3cb79d49202de9665f",
-   "bytes": 3842
+   "sha256": "c3a9eb24d15b7ce4cc36a964a652fdef9932583b96715842d6761932389b294e",
+   "bytes": 3956
   },
   {
    "id": "mem24",
@@ -4695,7 +4695,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.4",
-   "size": "3.9 KB",
+   "size": "4.0 KB",
    "dl": 64800,
    "stars": 2380,
    "date": "2026-12-13",
@@ -4774,8 +4774,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "1da7026d87cf13de8a391c6d55f1f7763c27954fc54b5927bc7298c7d7b73e45",
-   "bytes": 3960
+   "sha256": "af1a2444e7b012699a0243ae1b2b7b0f904bdb8b6cfdd50bbcf7996f24015db9",
+   "bytes": 4086
   },
   {
    "id": "refresh144",
@@ -4784,7 +4784,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.2",
-   "size": "3.6 KB",
+   "size": "3.8 KB",
    "dl": 52100,
    "stars": 1960,
    "date": "2026-12-13",
@@ -4862,8 +4862,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "7f5d6dc6890bf08fa6320e94fadf1afc0076a569830a0cd6986edc5d0f136bff",
-   "bytes": 3707
+   "sha256": "abf0284075571db3377344dffe0a939eb88a7cfeb99f4027fd9838d3ffacd0d3",
+   "bytes": 3885
   },
   {
    "id": "doze-off",
@@ -4872,7 +4872,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.1.1",
-   "size": "3.5 KB",
+   "size": "3.6 KB",
    "dl": 47600,
    "stars": 1740,
    "date": "2026-12-13",
@@ -4947,8 +4947,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "a6ab3164973f5bae6a05da46373d5d85c18e9024eb57c991e03aa249d3c769af",
-   "bytes": 3604
+   "sha256": "dcce6a3fd2677270af68a921d681089e6b3e2780de6b88511de792a9be216d26",
+   "bytes": 3730
   },
   {
    "id": "bypass-charge",
@@ -4957,7 +4957,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "0.9.4",
-   "size": "3.6 KB",
+   "size": "3.7 KB",
    "dl": 38900,
    "stars": 1420,
    "date": "2026-12-13",
@@ -5036,8 +5036,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "adee20ffa89d1ca062b0ddb46c384ad72eb41f031d761783b3642303ee5c77f6",
-   "bytes": 3681
+   "sha256": "3ea53e34fdaca619f2c4a95e6090ce793bbdd16504877e4df3d7602a28f1560a",
+   "bytes": 3805
   },
   {
    "id": "wifi-stable",
@@ -5046,7 +5046,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.1",
-   "size": "3.6 KB",
+   "size": "3.7 KB",
    "dl": 41200,
    "stars": 1510,
    "date": "2026-12-13",
@@ -5119,8 +5119,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "354fcc6750a79f784afa00769295a694b78b251fa2c6dd35e592dbab3d0f0ca7",
-   "bytes": 3711
+   "sha256": "3f6e93148d414a9fe5a855bf79858f51af9f482fa2b96b2d10c42e1dde1ecf6b",
+   "bytes": 3839
   },
   {
    "id": "dnd-game",
@@ -5129,7 +5129,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.0",
-   "size": "3.4 KB",
+   "size": "3.5 KB",
    "dl": 36400,
    "stars": 1280,
    "date": "2026-12-13",
@@ -5202,8 +5202,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "20368afdd35fea491a040c8fe3bc0e34ab011112829958757236df410d9c9a68",
-   "bytes": 3488
+   "sha256": "7e211dfa45844d9afa2b862f349fe5a418850e96bf7f58ce3ed3352af2e88b47",
+   "bytes": 3606
   },
   {
    "id": "io-boost",
@@ -5212,7 +5212,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.2",
-   "size": "3.5 KB",
+   "size": "3.6 KB",
    "dl": 33800,
    "stars": 1090,
    "date": "2026-12-13",
@@ -5290,8 +5290,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "c5cfa8cddbec8de42ff745a5b5682720f1f8668f55ef3b46364662ff9f1f11b8",
-   "bytes": 3588
+   "sha256": "ab518639b7ac7636560bd9749c3508dcd79df86b312b24917edb132d0edacf52",
+   "bytes": 3712
   },
   {
    "id": "dex-game",
@@ -5300,7 +5300,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.1",
-   "size": "3.6 KB",
+   "size": "3.8 KB",
    "dl": 45900,
    "stars": 1620,
    "date": "2026-12-13",
@@ -5378,8 +5378,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "299ec5a49346dd655830ac0e79add25c3c3c493cc4baf6f24a4d01bfc73f9b3a",
-   "bytes": 3729
+   "sha256": "11c8e1c91dbc0cdcb87177519b791c26f435d3cc116b7df60afe45508b3be678",
+   "bytes": 3855
   },
   {
    "id": "bg-keep",
@@ -5388,7 +5388,7 @@
    "author": "rootvault.mtk",
    "cat": "mtk",
    "ver": "1.0.2",
-   "size": "3.6 KB",
+   "size": "3.7 KB",
    "dl": 39700,
    "stars": 1340,
    "date": "2026-12-13",
@@ -5462,8 +5462,8 @@
    "host": "github",
    "repo": "189412453/rootvault-mirror",
    "tag": "v1.2.2",
-   "sha256": "609ed0560c83e59167be2571ce108dd7a44c7eb6fd9803231a7c77efbd6fd72b",
-   "bytes": 3636
+   "sha256": "ccb80423964ee5ee019fd7e21805736d72d4d2c679f30c3d132d0746f4897ed3",
+   "bytes": 3762
   }
  ],
  "mirrors": [

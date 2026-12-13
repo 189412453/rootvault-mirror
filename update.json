@@ -5,10 +5,10 @@
  "channel": "stable",
  "force": false,
  "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.12.apk",
- "size": "105 KB",
+ "size": "109 KB",
  "notes": [
-  "修复关键缺陷：每次开机重新备份会把「原值」覆盖成已改后的值，导致卸载还原失效",
-  "144Hz 卸载现在稳定回到刷入前的值（含出厂 null 的情况用 delete 还原）",
-  "Wi-Fi、免打扰同步修复；还原会顺手打开 Wi-Fi 省电"
+  "新增「立即还原」按钮：不用卸载就能把写入的值按备份还原",
+  "还原后自动重跑一次生效验证，直接看值有没有回到原样",
+  "修复从未执行过 apply 时还原会误删系统设置的问题"
  ]
 }
