@@ -1,14 +1,14 @@
 {
- "versionCode": 19,
- "versionName": "1.0.18",
+ "versionCode": 20,
+ "versionName": "1.0.19",
  "date": "2026-12-13",
  "channel": "stable",
  "force": false,
- "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.18.apk",
- "size": "113 KB",
+ "apkUrl": "https://gitee.com/zongzeyu01/rootvault/raw/master/release/ROOTVAULT-1.0.19.apk",
+ "size": "117 KB",
  "notes": [
-  "修复「软重启」导致黑屏/看起来关机：旧的 stop/start 会杀掉 App 自身进程，start 永远没执行",
-  "重启方式改为三档：重启界面（kill systemui，约 5 秒）/ 重启框架（setprop ctl.restart zygote，黑屏 30–60 秒）/ 完全重启",
-  "默认仍是不重启，避免误触"
+  "完全重启移出自动流程：它是硬重启，会让临时 root 消失，现在只能手动点两次确认",
+  "新增「开机重放」：就地执行过的模板会记住，重启后 root 一回来，首页出现横幅，一键把 N 项重新写回系统",
+  "刷入成功后只剩 不重启 / 重启界面 / 重启框架，三档都不碰内核，root 不会掉"
  ]
 }

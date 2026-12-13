@@ -637,7 +637,7 @@ const HERO_IMG = 'https://aka.doubaocdn.com/s/wA3bma4ckM';
 const LAYER_IMG = 'https://aka.doubaocdn.com/s/X7vjOBtjdW';
 
 /* ===== 存储 ===== */
-const KEY_FAV = 'rv.fav.v1', KEY_INS = 'rv.installed.v1', KEY_UI = 'rv.ui.v1';
+const KEY_FAV = 'rv.fav.v1', KEY_INS = 'rv.installed.v1', KEY_UI = 'rv.ui.v1', KEY_AP = 'rv.applied.v1';
 const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
@@ -1191,14 +1191,14 @@ function payloadBlock(it){
     + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="payload-apply" data-id="' + it.id + '"' + (busy ? ' disabled' : '') + '>立即生效</button>'
     + '<button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="payload-restore" data-id="' + it.id + '"' + (busy ? ' disabled' : '') + '>就地还原</button>'
     + '</span></div>'
-    + '<div class="note" style="margin-top:10px"><span class="nh">' + ic('info',13) + ' 适配临时 root</span><p>临时 root 一重启就掉，模块装进去也等不到开机挂载。这条路完全跳过模块管理器：下载 zip → 解到缓存 → <b>su 执行 bin/apply.sh</b>，立即生效；「就地还原」跑同包的脚本还原。缺点是不跨重启，重启后需要再点一次。</p></div>'
+    + '<div class="note" style="margin-top:10px"><span class="nh">' + ic('info',13) + ' 适配临时 root</span><p>临时 root 一重启就掉，模块装进去也等不到开机挂载。这条路完全跳过模块管理器：下载 zip → 解到缓存 → <b>su 执行 bin/apply.sh</b>，立即生效；「就地还原」跑同包的脚本还原。缺点是不跨重启：重启后首页会出现「一键重放」，点一下把这几项重新写回去。</p></div>'
     + '</div>';
 }
 function payloadRun(id, action){
   if (!NATIVE || !NATIVE.runPayload){ toast('要在 APK 里执行'); return; }
   const it = byId(id);
   const key = state.payload[id] && state.payload[id].zip;
-  state.payload[id] = Object.assign({}, state.payload[id] || {}, {busy: true});
+  state.payload[id] = Object.assign({}, state.payload[id] || {}, {busy: true, lastAction: action});
   paint();
   if (key){
     try { NATIVE.runPayload(key, id, action, 'pl_' + id + '_' + Date.now()); } catch (e){ finishPayload(id, 'ERR 调用失败'); }
@@ -1208,9 +1208,58 @@ function payloadRun(id, action){
   try { NATIVE.download(buildUrl(it), it.id + '-' + it.ver + '.zip', false); }
   catch (e){ finishPayload(id, 'ERR 下载失败'); }
 }
+function markApplied(id, on){
+  const m = readJSON(KEY_AP, {});
+  if (on) m[id] = Date.now(); else delete m[id];
+  writeJSON(KEY_AP, m);
+  state.applied = m;
+}
+function appliedIds(){ return Object.keys(readJSON(KEY_AP, {})); }
+function appliedValid(){ return appliedIds().filter(function(id){ return byId(id) && (CHECKS[id] || []).length; }); }
+state.replay = null;
+function replayAll(){
+  const ids = appliedValid();
+  if (!ids.length){ toast('没有需要重放的项'); return; }
+  state.replay = {ids: ids, i: 0, ok: 0, fail: 0};
+  toast('开始重放 ' + ids.length + ' 项');
+  paint();
+  replayStep();
+}
+function replayStep(){
+  const r = state.replay;
+  if (!r) return;
+  if (r.i >= r.ids.length){
+    const done = r; state.replay = null;
+    if (!done.fail){ writeJSON(KEY_AP, {}); toast('重放完成：' + done.ok + ' 项已写回系统'); }
+    else toast('重放完成：' + done.ok + ' 成功，' + done.fail + ' 失败（失败的留在待重放里）');
+    paint(); return;
+  }
+  const id = r.ids[r.i], it = byId(id);
+  state.pendingPayload = {id: id, action: 'apply'};
+  state.payload[id] = Object.assign({}, state.payload[id] || {}, {busy: true, lastAction: 'apply'});
+  try { NATIVE.download(buildUrl(it), it.id + '-' + it.ver + '.zip', false); }
+  catch (e){ r.fail++; r.i++; setTimeout(replayStep, 300); }
+}
+function replayBanner(){
+  const ids = appliedValid();
+  if (!ids.length) return '';
+  let root = false;
+  try { root = !!(NATIVE && NATIVE.hasRoot && NATIVE.hasRoot()); } catch (e){ root = false; }
+  if (!root) return '';
+  const busy = state.replay;
+  return '<div class="panel-b" style="margin:0 0 16px;padding:16px 16px 14px">'
+    + '<div style="font:10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#FF6B35">TEMP ROOT / REPLAY</div>'
+    + '<b style="display:block;margin-top:8px;font-size:16px;line-height:1.4">' + (busy ? '正在重放 ' + (state.replay.i + 1) + ' / ' + ids.length : 'root 回来了，' + ids.length + ' 项待重放') + '</b>'
+    + '<p style="margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#A8A29A">临时 root 一重启就掉，这几项上次就地执行的设置已经不在系统里了。</p>'
+    + '<button class="btn btn-primary" style="margin-top:12px;width:100%;min-height:40px" data-act="replay"' + (busy ? ' disabled' : '') + '>一键重放' + (busy ? '' : '（' + ids.length + ' 项）') + '</button>'
+    + '</div>';
+}
 function finishPayload(id, out){
   const t = String(out || '').trim();
   const bad = /^ERR/.test(t);
+  const act = (state.payload[id] && state.payload[id].lastAction) || 'apply';
+  if (!bad) markApplied(id, act === 'apply');
+  if (state.replay){ if (bad) state.replay.fail++; else state.replay.ok++; state.replay.i++; setTimeout(replayStep, 400); }
   state.payload[id] = Object.assign({}, state.payload[id] || {}, {
     busy: false,
     last: bad ? ('失败：' + t.slice(4, 60)) : ('已完成 · ' + new Date().toLocaleTimeString('zh-CN', {hour12: false}))
@@ -1256,14 +1305,14 @@ function setAuto(id, mode, minutes){
 let rbTimer = null;
 function afterFlashMode(){
   const m = state.ui && state.ui.afterFlash;
-  if (m === 'ui' || m === 'framework' || m === 'full') return m;
+  if (m === 'ui' || m === 'framework') return m;
   return 'none';
 }
 function setAfterFlash(mode){
   state.ui.afterFlash = mode;
   writeJSON(KEY_UI, state.ui);
   paint();
-  toast(mode === 'ui' ? '刷入后将重启界面（约 5 秒，不黑屏）' : mode === 'framework' ? '刷入后将重启应用框架（黑屏 30–60 秒，属正常）' : mode === 'full' ? '刷入后将完全重启' : '刷入后不自动重启');
+  toast(mode === 'ui' ? '刷入后将重启界面（约 5 秒，不黑屏）' : mode === 'framework' ? '刷入后将重启应用框架（黑屏 30–60 秒，属正常）' : '刷入后不自动重启');
 }
 function scheduleRestart(){
   const mode = afterFlashMode();
@@ -1615,6 +1664,7 @@ function viewHome(){
   const tab = (id,label) => '<button class="tab" role="tab" aria-selected="'+(state.sort===id)+'" data-act="sort" data-sort="'+id+'">'+label+'</button>';
   return ''
   + (ann ? noticeHTML(ann) : '')
+  + replayBanner()
   + '<section class="hero">'
   +   '<img class="hero-img" src="'+HERO_IMG+'" alt="主板与芯片的微距特写">'
   +   '<div class="hero-in">'
@@ -1840,10 +1890,12 @@ function viewLibrary(){
     +   '<div class="setting"><div class="s-l"><b>运行设备</b><span>' + devText + '</span></div><span class="meta">' + (NATIVE ? 'NATIVE' : 'WEB') + '</span></div>'
     +   '<div class="setting"><div class="s-l"><b>模块管理器</b><span>' + installerText() + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="check-installer">检测</button></div>'
     +   '<div class="setting"><div class="s-l"><b>模板源</b><span>' + (state.online ? '在线索引 · ' : '内置快照 · ') + DB.length + ' 个模板 · ' + (state.src === 'mirror' ? 'GitHub 镜像' : 'Gitee 主源') + '</span></div><button class="btn btn-ghost" style="min-height:32px;padding:0 11px;font-size:11.5px" data-act="open-src">管理</button></div>'
-    +   '<div class="setting" style="display:block"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'ui' ? '重启界面 · 只重启 SystemUI，约 5 秒' : afterFlashMode() === 'framework' ? '重启框架 · 黑屏 30–60 秒，不重新挂载模块' : afterFlashMode() === 'full' ? '完全重启 · 新模块才会挂载' : '不做动作，由你手动重启') + '</span></div>'
+    +   '<div class="setting" style="display:block"><div class="s-l"><b>刷入成功后</b><span>' + (afterFlashMode() === 'ui' ? '重启界面 · 只重启 SystemUI，约 5 秒，root 不丢' : afterFlashMode() === 'framework' ? '重启框架 · 黑屏 30–60 秒，root 不丢' : '不做动作，由你手动决定') + '</span></div>'
     +     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'
-    +     ['none:不重启','ui:重启界面','framework:重启框架','full:完全重启'].map(function(x){var a=x.split(':');return '<button class="btn btn-ghost" style="min-height:30px;padding:0 8px;font-size:11px'+(afterFlashMode()===a[0]?';border-color:#FF6B35;color:#FF6B35':'')+'" data-act="after-flash" data-mode="'+a[0]+'">'+a[1]+'</button>';}).join('')
+    +     ['none:不重启','ui:重启界面','framework:重启框架'].map(function(x){var a=x.split(':');return '<button class="btn btn-ghost" style="min-height:30px;padding:0 8px;font-size:11px'+(afterFlashMode()===a[0]?';border-color:#FF6B35;color:#FF6B35':'')+'" data-act="after-flash" data-mode="'+a[0]+'">'+a[1]+'</button>';}).join('')
     +     '</div></div>'
+    +   '<div class="setting" style="display:block"><div class="s-l"><b style="color:#FF6B35">完全重启 = 硬重启，会丢临时 root</b><span>本机临时 root 一重启就没了，所以这档不进自动流程</span></div>'
+    +     '<button class="btn btn-ghost" style="margin-top:10px;width:100%;min-height:38px;font-size:12px' + (state.hardArmed ? ';border-color:#FF6B35;color:#FF6B35' : '') + '" data-act="hard-reboot">' + (state.hardArmed ? '再点一次确认：会丢 root' : '完全重启') + '</button></div>'
     +   '<div class="setting"><div class="s-l"><b>已弃用 stop/start</b><span>旧版会杀掉 App 自身进程，导致停在黑屏</span></div></div>'
     +   '<div class="setting"><div class="s-l"><b>自动检查更新</b><span>后台每周检查一次</span></div><button class="switch" role="switch" aria-checked="'+!!state.ui.autoUpdate+'" aria-label="自动检查更新" data-act="toggle-auto"></button></div>'
     +   '<div class="setting"><div class="s-l"><b>清空本地记录</b><span>只清除本机收藏与安装标记</span></div><button class="danger-txt" data-act="reset">清空</button></div>'
@@ -2154,6 +2206,13 @@ document.addEventListener('click', function(e){
   else if (act === 'auto-set'){ setAuto(el.dataset.id, el.dataset.mode, parseInt(el.dataset.min || '0', 10)); }
   else if (act === 'batch-run'){ batchStart(); }
   else if (act === 'after-flash'){ setAfterFlash(el.dataset.mode); }
+  else if (act === 'replay'){ replayAll(); }
+  else if (act === 'hard-reboot'){
+    if (!state.hardArmed){ state.hardArmed = true; paint(); toast('重启后临时 root 会消失，需要重新授权。再点一次确认'); return; }
+    state.hardArmed = false;
+    try { NATIVE.systemRestart('full', 'rb1'); toast('正在完全重启…'); } catch (e){ toast('重启调用失败'); }
+    paint();
+  }
   else if (act === 'rb-cancel'){ cancelRestart(); }
   else if (act === 'restore-all'){ restoreAll(); }
   else if (act === 'mod-verify'){ verifyNow(el.dataset.id); }
